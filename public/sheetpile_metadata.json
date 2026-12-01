@@ -12,33 +12,37 @@
     "sheet_piles_case_a": {
       "model": "JIS FSP-III (SP-3)",
       "length_m": 13.5,
-      "excavation_el_m": -3.8,
+      "excavation_el_m": -3.65,
       "count": 90,
       "straight": 88,
       "corner": 2,
-      "weight_ton": 72.9
+      "weight_ton": 72.9,
+      "design_max_el_m": -3.8,
+      "zone_label": "F18A / Core 2A (East)"
     },
     "sheet_piles_case_b": {
       "model": "JIS FSP-III (SP-3)",
       "length_m": 12,
-      "excavation_el_m": -2.9,
+      "excavation_el_m": -2.75,
       "count": 52,
       "straight": 50,
       "corner": 2,
-      "weight_ton": 37.44
+      "weight_ton": 37.44,
+      "design_max_el_m": -2.9,
+      "zone_label": "F20A / Core 1A (West)"
     },
     "sheet_piles_total_weight_ton": 110.34,
     "sheet_piles_perimeter_m": 55.2,
     "sheet_piles_perimeter_incl_corners_m": 56.8,
-    "waler_perimeter_m": 54.48,
+    "waler_perimeter_m": 53.08,
     "brackets_count": 20,
     "packing_concrete_perimeter_m": 54.82,
-    "packing_concrete_total_m3": 3.752,
+    "packing_concrete_total_m3": 5.848,
     "packing_concrete_segments": 28,
     "excavation_split_x_m": 15.7426,
-    "excavation_depth_case_b_m": 2.9,
-    "excavation_depth_case_a_m": 3.8,
-    "excavation_total_m3": 571.79,
+    "excavation_depth_case_b_m": 2.75,
+    "excavation_depth_case_a_m": 3.65,
+    "excavation_total_m3": 546.97,
     "excavation_stages": [
       {
         "id": "Excavation_Stage1_L1_0_to_-1.5m",
@@ -57,22 +61,34 @@
         "vol_m3": 165.44
       },
       {
-        "id": "Excavation_Stage3a_All_-2.5_to_-2.9m",
-        "label": "Stage 3a: L3a ดินเหนียวอ่อน (-2.50 → -2.90 ม. ครบระดับ Case B / F18)",
+        "id": "Excavation_Stage3a_All_-2.5_to_-2.75m",
+        "label": "Stage 3a: L3a ดินเหนียวอ่อน (-2.50 → -2.75 ม. ครบระดับ Case B / F20A)",
         "z_top": -2.5,
-        "z_bot": -2.9,
+        "z_bot": -2.75,
         "area_m2": 165.44,
-        "vol_m3": 66.18
+        "vol_m3": 41.36
       },
       {
-        "id": "Excavation_Stage3b_CaseA_-2.9_to_-3.8m",
-        "label": "Stage 3b: L3a โซนขวา Case A / F20 (-2.90 → -3.80 ม.)",
-        "z_top": -2.9,
-        "z_bot": -3.8,
+        "id": "Excavation_Stage3b_CaseA_-2.75_to_-3.65m",
+        "label": "Stage 3b: L3a โซนขวา Case A / F18A (-2.75 → -3.65 ม.)",
+        "z_top": -2.75,
+        "z_bot": -3.65,
         "area_m2": 102.23,
         "vol_m3": 92.01
       }
-    ]
+    ],
+    "strut_main_m": 12.94,
+    "corner_brace_m": 25.62,
+    "strut_and_corner_m": 38.56,
+    "spreader_beam_m": 6,
+    "h350_total_m": 97.64,
+    "bracing_total_weight_ton": 17.95,
+    "jacks_count": 2,
+    "packing_concrete_gap_m3": 3.752,
+    "packing_concrete_inweb_m3": 2.096,
+    "packing_concrete_inweb_pockets": 20,
+    "excavation_design_max_case_b_m": 2.9,
+    "excavation_design_max_case_a_m": 3.8
   },
   "items": [
     {
@@ -1929,7 +1945,7 @@
     {
       "id": "WALER_West",
       "category": "waler",
-      "length_m": 8.62
+      "length_m": 7.92
     },
     {
       "id": "WALER_North",
@@ -1939,47 +1955,65 @@
     {
       "id": "WALER_East",
       "category": "waler",
-      "length_m": 8.62
+      "length_m": 7.92
     },
     {
       "id": "JACK_01_West",
       "category": "jack",
-      "length_m": 1
+      "length_m": 0.75,
+      "model": "UJ-N40 (40t)"
     },
     {
       "id": "JACK_02_East",
       "category": "jack",
-      "length_m": 1
+      "length_m": 0.75,
+      "model": "UJ-N40 (40t)"
     },
     {
       "id": "STRUT_01_West",
       "category": "strut",
-      "length_m": 8.4
+      "length_m": 6.47,
+      "spreader_m": 3,
+      "bars": 1
     },
     {
       "id": "STRUT_02_East",
       "category": "strut",
-      "length_m": 8.4
+      "length_m": 6.47,
+      "spreader_m": 3,
+      "bars": 1
     },
     {
       "id": "CORNER_NW",
       "category": "strut",
-      "length_m": 5
+      "length_m": 6.405,
+      "inner_m": 1.701,
+      "outer_m": 4.704,
+      "bars": 2
     },
     {
       "id": "CORNER_SW",
       "category": "strut",
-      "length_m": 5
+      "length_m": 6.405,
+      "inner_m": 1.701,
+      "outer_m": 4.704,
+      "bars": 2
     },
     {
       "id": "CORNER_NE",
       "category": "strut",
-      "length_m": 5
+      "length_m": 6.405,
+      "inner_m": 1.701,
+      "outer_m": 4.704,
+      "bars": 2
     },
     {
       "id": "CORNER_SE",
       "category": "strut",
-      "length_m": 5
+      "length_m": 6.405,
+      "inner_m": 1.701,
+      "outer_m": 4.704,
+      "bars": 2
     },
     {
       "id": "BRACKETS_ALL",
@@ -1992,8 +2026,10 @@
       "side": "South",
       "index": 1,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2154,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_S_02",
@@ -2001,8 +2037,10 @@
       "side": "South",
       "index": 2,
       "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3
+      "vol_m3": 0.2466,
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_S_03",
@@ -2011,7 +2049,9 @@
       "index": 3,
       "length_m": 2.09,
       "vol_m3": 0.1557,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_S_04",
@@ -2019,8 +2059,10 @@
       "side": "South",
       "index": 4,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2848,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.1603
     },
     {
       "id": "PC_S_05",
@@ -2029,7 +2071,9 @@
       "index": 5,
       "length_m": 2.09,
       "vol_m3": 0.1557,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_S_06",
@@ -2037,8 +2081,10 @@
       "side": "South",
       "index": 6,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2848,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.1603
     },
     {
       "id": "PC_S_07",
@@ -2047,7 +2093,9 @@
       "index": 7,
       "length_m": 2.09,
       "vol_m3": 0.1557,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_S_08",
@@ -2055,8 +2103,10 @@
       "side": "South",
       "index": 8,
       "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3
+      "vol_m3": 0.2466,
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_S_09",
@@ -2064,8 +2114,10 @@
       "side": "South",
       "index": 9,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2154,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_N_01",
@@ -2073,8 +2125,10 @@
       "side": "North",
       "index": 1,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2154,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_N_02",
@@ -2082,8 +2136,10 @@
       "side": "North",
       "index": 2,
       "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3
+      "vol_m3": 0.2466,
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_N_03",
@@ -2092,7 +2148,9 @@
       "index": 3,
       "length_m": 2.09,
       "vol_m3": 0.1557,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_N_04",
@@ -2100,8 +2158,10 @@
       "side": "North",
       "index": 4,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2848,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.1603
     },
     {
       "id": "PC_N_05",
@@ -2110,7 +2170,9 @@
       "index": 5,
       "length_m": 2.09,
       "vol_m3": 0.1557,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_N_06",
@@ -2118,8 +2180,10 @@
       "side": "North",
       "index": 6,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2848,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.1603
     },
     {
       "id": "PC_N_07",
@@ -2128,7 +2192,9 @@
       "index": 7,
       "length_m": 2.09,
       "vol_m3": 0.1557,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_N_08",
@@ -2136,8 +2202,10 @@
       "side": "North",
       "index": 8,
       "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3
+      "vol_m3": 0.2466,
+      "plugs": 3,
+      "vol_gap_m3": 0.1557,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_N_09",
@@ -2145,8 +2213,10 @@
       "side": "North",
       "index": 9,
       "length_m": 2.09,
-      "vol_m3": 0.1245,
-      "plugs": 2
+      "vol_m3": 0.2154,
+      "plugs": 2,
+      "vol_gap_m3": 0.1245,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_W_01",
@@ -2155,7 +2225,9 @@
       "index": 1,
       "length_m": 1.72,
       "vol_m3": 0.1449,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1449,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_W_02",
@@ -2163,8 +2235,10 @@
       "side": "West",
       "index": 2,
       "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2
+      "vol_m3": 0.2046,
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_W_03",
@@ -2172,8 +2246,10 @@
       "side": "West",
       "index": 3,
       "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2
+      "vol_m3": 0.2955,
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0.1818
     },
     {
       "id": "PC_W_04",
@@ -2181,8 +2257,10 @@
       "side": "West",
       "index": 4,
       "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2
+      "vol_m3": 0.2046,
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_W_05",
@@ -2191,7 +2269,9 @@
       "index": 5,
       "length_m": 1.72,
       "vol_m3": 0.1137,
-      "plugs": 2
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_E_01",
@@ -2200,7 +2280,9 @@
       "index": 1,
       "length_m": 1.72,
       "vol_m3": 0.1449,
-      "plugs": 3
+      "plugs": 3,
+      "vol_gap_m3": 0.1449,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_E_02",
@@ -2208,8 +2290,10 @@
       "side": "East",
       "index": 2,
       "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2
+      "vol_m3": 0.2046,
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_E_03",
@@ -2217,8 +2301,10 @@
       "side": "East",
       "index": 3,
       "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2
+      "vol_m3": 0.2955,
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0.1818
     },
     {
       "id": "PC_E_04",
@@ -2226,8 +2312,10 @@
       "side": "East",
       "index": 4,
       "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2
+      "vol_m3": 0.2046,
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_E_05",
@@ -2236,7 +2324,9 @@
       "index": 5,
       "length_m": 1.72,
       "vol_m3": 0.1137,
-      "plugs": 2
+      "plugs": 2,
+      "vol_gap_m3": 0.1137,
+      "vol_inweb_m3": 0
     }
   ]
 }
