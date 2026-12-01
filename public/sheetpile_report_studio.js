@@ -639,7 +639,7 @@
         `🛡️ 2. งานป้องกันดิน Sheet Pile & งานขุดดิน (รวม ${st.overallSpPct}%)`,
         `   • 2.1 งานกดชีตไพล์ รุ่น JIS FSP-III (SP-3 · SY295 · 60 กก./ม.): ${st.sp.done} / ${st.sp.total} แผ่น (${st.sp.pct}%)`,
         `     - Case A (ยาว 13.50 ม.): ${st.sp.caseA.done}/${st.sp.caseA.total} แผ่น (${st.sp.caseA.pct}%) | Case B (ยาว 12.00 ม.): ${st.sp.caseB.done}/${st.sp.caseB.total} แผ่น (${st.sp.caseB.pct}%)`,
-        `     - Grid A–B: ${st.sp.sides.N.done}/${st.sp.sides.N.total} | Grid E: ${st.sp.sides.S.done}/${st.sp.sides.S.total} | Grid 3–4: ${st.sp.sides.W.done}/${st.sp.sides.W.total} | Grid 7: ${st.sp.sides.E.done}/${st.sp.sides.E.total} | มุม: ${st.sp.sides.C.done}/${st.sp.sides.C.total}`,
+        `     - Grid A–B: ${st.sp.sides.N.done}/${st.sp.sides.N.total} | Grid E: ${st.sp.sides.S.done}/${st.sp.sides.S.total} | Grid 3–4: ${st.sp.sides.W.done}/${st.sp.sides.W.total} | Grid 7: ${st.sp.sides.E.done}/${st.sp.sides.E.total}`,
         `   • 2.2 งานติดตั้ง Waler / Strut / Preload & เท Packing Concrete: ${st.bracing.pct}%`,
         `     - Waler H-350: ${st.bracing.walerDoneM} / ${st.bracing.walerTotalM} ม. | Strut & Corner: ${st.bracing.strutDone} / 6 ชุด (${st.bracing.strutDoneM}/${st.bracing.strutTotalM} ม.)`,
         `     - Packing Concrete: ${st.bracing.pcDoneM} / ${st.bracing.pcTotalM} ม. (${st.bracing.pcDoneVol}/${st.bracing.pcTotalVol} ม³) | Preload Jack: ${st.bracing.jackDone} / 2 จุด`,
