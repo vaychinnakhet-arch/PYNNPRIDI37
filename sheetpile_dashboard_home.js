@@ -68,14 +68,13 @@
     const reportDate = state.reportDate || todayIso();
 
     const sides = {
-      N: { key: 'N', label: 'แนว Grid A–B (เหนือ)', short: 'Grid A–B', spec: 'FSP-3 · 12ม.(14)+13.5ม.(33)', total: 47, done: 0, today: 0, progress: 0, items: [] },
-      S: { key: 'S', label: 'แนว Grid E (ใต้)', short: 'Grid E', spec: 'FSP-3 · 12ม.(14)+13.5ม.(33)', total: 47, done: 0, today: 0, progress: 0, items: [] },
-      W: { key: 'W', label: 'แนว Grid 3–4 (ตะวันตก)', short: 'Grid 3–4', spec: 'FSP-3 · 12.00 ม. (Case B)', total: 22, done: 0, today: 0, progress: 0, items: [] },
-      E: { key: 'E', label: 'แนว Grid 7 (ตะวันออก)', short: 'Grid 7', spec: 'FSP-3 · 13.50 ม. (Case A)', total: 22, done: 0, today: 0, progress: 0, items: [] },
-      C: { key: 'C', label: 'แผ่นยันมุม 4 มุม (NW/SW/NE/SE)', short: '4 มุม', spec: 'FSP-3 · 12ม.(2)+13.5ม.(2)', total: 4, done: 0, today: 0, progress: 0, items: [] },
+      N: { key: 'N', label: 'แนว Grid A–B (เหนือ)', short: 'Grid A–B', spec: 'FSP-3 · 12ม.(15)+13.5ม.(33)', total: 48, done: 0, today: 0, progress: 0, items: [] },
+      S: { key: 'S', label: 'แนว Grid E (ใต้)', short: 'Grid E', spec: 'FSP-3 · 12ม.(15)+13.5ม.(33)', total: 48, done: 0, today: 0, progress: 0, items: [] },
+      W: { key: 'W', label: 'แนว Grid 3–4 (ตะวันตก)', short: 'Grid 3–4', spec: 'FSP-3 · 12.00 ม. (Case B)', total: 24, done: 0, today: 0, progress: 0, items: [] },
+      E: { key: 'E', label: 'แนว Grid 7 (ตะวันออก)', short: 'Grid 7', spec: 'FSP-3 · 13.50 ม. (Case A)', total: 24, done: 0, today: 0, progress: 0, items: [] },
     };
     const caseA = { total: 90, done: 0, lengthM: 13.5, weightTon: 72.9 };
-    const caseB = { total: 52, done: 0, lengthM: 12.0, weightTon: 37.5 };
+    const caseB = { total: 54, done: 0, lengthM: 12.0, weightTon: 38.88 };
 
     const spItems = items.filter((x) => x.category === 'sheetpile');
     if (spItems.length > 0) {
@@ -112,17 +111,17 @@
     caseA.pct = caseA.total ? Math.round((caseA.done / caseA.total) * 100) : 0;
     caseB.pct = caseB.total ? Math.round((caseB.done / caseB.total) * 100) : 0;
 
-    const spTotal = Object.values(sides).reduce((a, s) => a + s.total, 0) || 142;
+    const spTotal = Object.values(sides).reduce((a, s) => a + s.total, 0) || 144;
     const spDone = Object.values(sides).reduce((a, s) => a + s.done, 0);
     const spToday = Object.values(sides).reduce((a, s) => a + s.today, 0);
     const spMeters = +(spDone * 0.4).toFixed(1);
     const spPct = Math.round((spDone / spTotal) * 100);
 
     const walerDefs = [
-      { id: 'WALER_North', label: 'Waler แนว Grid A–B (H-350)', len: 18.62 },
-      { id: 'WALER_South', label: 'Waler แนว Grid E (H-350)', len: 18.62 },
-      { id: 'WALER_West', label: 'Waler แนว Grid 3–4 (H-350)', len: 7.92 },
-      { id: 'WALER_East', label: 'Waler แนว Grid 7 (H-350)', len: 7.92 },
+      { id: 'WALER_North', label: 'Waler แนว Grid A–B (H-350)', len: 18.92 },
+      { id: 'WALER_South', label: 'Waler แนว Grid E (H-350)', len: 18.92 },
+      { id: 'WALER_West', label: 'Waler แนว Grid 3–4 (H-350)', len: 8.02 },
+      { id: 'WALER_East', label: 'Waler แนว Grid 7 (H-350)', len: 8.02 },
     ];
     let walerDoneM = 0;
     walerDefs.forEach((w) => {
@@ -130,8 +129,8 @@
     });
 
     const strutDefs = [
-      { id: 'STRUT_01_West', len: 6.47 },
-      { id: 'STRUT_02_East', len: 6.47 },
+      { id: 'STRUT_01_West', len: 6.57 },
+      { id: 'STRUT_02_East', len: 6.57 },
       { id: 'CORNER_NW', len: 6.405 },
       { id: 'CORNER_NE', len: 6.405 },
       { id: 'CORNER_SW', len: 6.405 },
@@ -139,7 +138,7 @@
     ];
     const strutDone = strutDefs.filter((x) => statuses[x.id] === 'done').length;
     const strutDoneM = +strutDefs.reduce((a, x) => a + (statuses[x.id] === 'done' ? x.len : 0), 0).toFixed(2);
-    const strutTotalM = 38.56;
+    const strutTotalM = 38.76;
     const bkDone = statuses['BRACKETS_ALL'] === 'done';
     const jackIds = ['JACK_01_West', 'JACK_02_East'];
     const jackDone = jackIds.filter((id) => statuses[id] === 'done').length;
@@ -159,25 +158,25 @@
         pcDoneVol += v;
       }
     });
-    if (pcTotalM === 0) pcTotalM = 54.82;
-    if (pcTotalVol === 0) pcTotalVol = 5.848;
+    if (pcTotalM === 0) pcTotalM = 55.62;
+    if (pcTotalVol === 0) pcTotalVol = 5.936;
 
     const bracingPct = Math.round(
-      ((walerDoneM / 53.08) * 0.35 + (strutDone / 6) * 0.25 + (bkDone ? 0.1 : 0) + (pcDoneM / pcTotalM) * 0.2 + (jackDone / 2) * 0.1) * 100
+      ((walerDoneM / 53.88) * 0.35 + (strutDone / 6) * 0.25 + (bkDone ? 0.1 : 0) + (pcDoneM / pcTotalM) * 0.2 + (jackDone / 2) * 0.1) * 100
     );
 
     const depth = Math.max(0, Math.min(3.65, Number(state.excavationDepth) || 0));
     const stages = [
-      { name: 'Stage 1 · ดินถม L1 (0.00 → -1.50 ม.)', top: 0, bot: 1.5, vol: 248.16 },
-      { name: 'Stage 2 · ดินเหนียวปนซิลท์ L2 (-1.50 → -2.50 ม.)', top: 1.5, bot: 2.5, vol: 165.44 },
-      { name: 'Stage 3a · ดินเหนียวอ่อน (-2.50 → -2.75 ม. · Case B / F20A)', top: 2.5, bot: 2.75, vol: 41.36 },
-      { name: 'Stage 3b · โซนขวา F18A (-2.75 → -3.65 ม. · Case A)', top: 2.75, bot: 3.65, vol: 92.01 },
+      { name: 'Stage 1 · ดินถม L1 (0.00 → -1.50 ม.)', top: 0, bot: 1.5, vol: 255.01 },
+      { name: 'Stage 2 · ดินเหนียวปนซิลท์ L2 (-1.50 → -2.50 ม.)', top: 1.5, bot: 2.5, vol: 170.01 },
+      { name: 'Stage 3a · ดินเหนียวอ่อน (-2.50 → -2.75 ม. · Case B / F20A)', top: 2.5, bot: 2.75, vol: 42.50 },
+      { name: 'Stage 3b · โซนขวา F18A (-2.75 → -3.65 ม. · Case A)', top: 2.75, bot: 3.65, vol: 93.05 },
     ].map((st) => {
       const th = st.bot - st.top;
       const dug = Math.max(0, Math.min(th, depth - st.top));
       return { ...st, pct: Math.round((dug / th) * 100), dugVol: +(st.vol * (dug / th)).toFixed(2) };
     });
-    const exTotalVol = 546.97;
+    const exTotalVol = 560.57;
     const exDugVol = +stages.reduce((a, x) => a + x.dugVol, 0).toFixed(2);
     const exPct = Math.min(100, Math.round((exDugVol / exTotalVol) * 100));
 
@@ -188,7 +187,7 @@
       sp: { sides, caseA, caseB, total: spTotal, done: spDone, today: spToday, meters: spMeters, pct: spPct },
       bracing: {
         walerDoneM: +walerDoneM.toFixed(2),
-        walerTotalM: 53.08,
+        walerTotalM: 53.88,
         strutDone,
         strutTotal: 6,
         strutDoneM,
@@ -229,27 +228,33 @@
     };
 
     let pileRects = '';
-    // Top wall: Grid A-B (55 piles)
-    const wH = pitW / 55;
-    for (let i = 0; i < 55; i++) {
-      const c = getPileColor('N', i, 55);
-      pileRects += `<rect x="${(pitX + i * wH).toFixed(1)}" y="${pitY - 12}" width="${(wH - 0.6).toFixed(1)}" height="12" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
+    const nN = s.sp.sides.N.total || 48;
+    const nS = s.sp.sides.S.total || 48;
+    const nW = s.sp.sides.W.total || 24;
+    const nE = s.sp.sides.E.total || 24;
+    // Top wall: Grid A-B (48 piles)
+    const wN_step = pitW / nN;
+    for (let i = 0; i < nN; i++) {
+      const c = getPileColor('N', i, nN);
+      pileRects += `<rect x="${(pitX + i * wN_step).toFixed(1)}" y="${pitY - 12}" width="${(wN_step - 0.6).toFixed(1)}" height="12" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
     }
-    // Bottom wall: Grid E (55 piles)
-    for (let i = 0; i < 55; i++) {
-      const c = getPileColor('S', i, 55);
-      pileRects += `<rect x="${(pitX + i * wH).toFixed(1)}" y="${pitY + pitH}" width="${(wH - 0.6).toFixed(1)}" height="12" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
+    // Bottom wall: Grid E (48 piles)
+    const wS_step = pitW / nS;
+    for (let i = 0; i < nS; i++) {
+      const c = getPileColor('S', i, nS);
+      pileRects += `<rect x="${(pitX + i * wS_step).toFixed(1)}" y="${pitY + pitH}" width="${(wS_step - 0.6).toFixed(1)}" height="12" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
     }
-    // Left wall: Grid 3-4 (16 piles)
-    const hV = pitH / 16;
-    for (let i = 0; i < 16; i++) {
-      const c = getPileColor('W', i, 16);
-      pileRects += `<rect x="${pitX - 12}" y="${(pitY + i * hV).toFixed(1)}" width="12" height="${(hV - 0.6).toFixed(1)}" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
+    // Left wall: Grid 3-4 (24 piles)
+    const hW_step = pitH / nW;
+    for (let i = 0; i < nW; i++) {
+      const c = getPileColor('W', i, nW);
+      pileRects += `<rect x="${pitX - 12}" y="${(pitY + i * hW_step).toFixed(1)}" width="12" height="${(hW_step - 0.6).toFixed(1)}" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
     }
-    // Right wall: Grid 7 (16 piles)
-    for (let i = 0; i < 16; i++) {
-      const c = getPileColor('E', i, 16);
-      pileRects += `<rect x="${pitX + pitW}" y="${(pitY + i * hV).toFixed(1)}" width="12" height="${(hV - 0.6).toFixed(1)}" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
+    // Right wall: Grid 7 (24 piles)
+    const hE_step = pitH / nE;
+    for (let i = 0; i < nE; i++) {
+      const c = getPileColor('E', i, nE);
+      pileRects += `<rect x="${pitX + pitW}" y="${(pitY + i * hE_step).toFixed(1)}" width="12" height="${(hE_step - 0.6).toFixed(1)}" fill="${c}" stroke="#1D2B45" stroke-width="0.7" />`;
     }
 
     const wN = getStatusColor('WALER_North', stMap, dtMap, rDate);
@@ -293,7 +298,7 @@
           <text x="24" y="${g.y + 3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#1D2B45">${g.label}</text>
         `).join('')}
 
-        <!-- 142 Individual Sheet Piles -->
+        <!-- 144 Individual Sheet Piles -->
         ${pileRects}
 
         <!-- 4 Waler Beams (H-350) -->
@@ -315,7 +320,7 @@
         <!-- Center Pit Label -->
         <rect x="${pitX + pitW / 2 - 76}" y="${pitY + pitH / 2 - 22}" width="152" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#1D2B45" stroke-width="1.4" />
         <text x="${pitX + pitW / 2}" y="${pitY + pitH / 2 - 3}" text-anchor="middle" font-size="11" font-weight="800" fill="#1D2B45">Sheet Pile ${s.sp.done}/${s.sp.total} แผ่น (${s.sp.pct}%)</text>
-        <text x="${pitX + pitW / 2}" y="${pitY + pitH / 2 + 13}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284C7">บ่อขุด 18.80 × 8.80 ม. · EL.-${s.ex.depth.toFixed(2)} ม.</text>
+        <text x="${pitX + pitW / 2}" y="${pitY + pitH / 2 + 13}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284C7">บ่อขุด 19.10 × 8.90 ม. · EL.-${s.ex.depth.toFixed(2)} ม.</text>
 
         <!-- 4 Wall Progress Badges -->
         <rect x="${pitX + pitW / 2 - 78}" y="52" width="156" height="20" rx="4" fill="#FAF5EE" stroke="#1D2B45" stroke-width="1.1" />
@@ -381,7 +386,7 @@
         <polygon points="132,22 139,18 139,26" fill="#1D2B45" />
         <polygon points="408,22 401,18 401,26" fill="#1D2B45" />
         <rect x="172" y="11" width="196" height="22" rx="4" fill="#FFFFFF" stroke="#1D2B45" stroke-width="1.2" />
-        <text x="270" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#1D2B45">บ่อ 18.80 ม. (F20A: -2.75 · F18A: -3.65)</text>
+        <text x="270" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#1D2B45">บ่อ 19.10 ม. (F20A: -2.75 · F18A: -3.65)</text>
         <line x1="20" y1="64" x2="444" y2="64" stroke="#1D2B45" stroke-width="2" />
         <text x="24" y="58" font-size="10" font-weight="800" fill="#1D2B45">GL. 0.00 ม.</text>
 
@@ -424,7 +429,7 @@
         <line x1="122" y1="334" x2="235" y2="334" stroke="#0369A1" stroke-width="1.2" stroke-dasharray="4,2" />
         <line x1="235" y1="354" x2="444" y2="354" stroke="#1D2B45" stroke-width="1.2" stroke-dasharray="4,2" />
         <rect x="132" y="316" width="128" height="16" rx="3" fill="#EFF6FF" stroke="#0369A1" stroke-width="1" />
-        <text x="196" y="327" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">Case B: 52 แผ่น · 12.0 ม.</text>
+        <text x="196" y="327" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">Case B: 54 แผ่น · 12.0 ม.</text>
         <rect x="266" y="337" width="144" height="16" rx="3" fill="#FFFFFF" stroke="#1D2B45" stroke-width="1" />
         <text x="338" y="348" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1D2B45">Case A: 90 แผ่น · 13.5 ม.</text>
 
@@ -437,13 +442,13 @@
           <rect x="448" y="64" width="182" height="68" fill="#F5EFE6" stroke="#1D2B45" stroke-width="1" />
           <text x="455" y="79" font-size="8.8" font-weight="800" fill="#78350F">EL 0.00 → -1.50 ม. (Stage 1)</text>
           <text x="455" y="94" font-size="9.2" font-weight="800" fill="#1D2B45">L1 ดินถม (Fill)</text>
-          <text x="455" y="108" font-size="8.5" fill="#475569">ปริมาตรขุด 248.16 ลบ.ม.</text>
+          <text x="455" y="108" font-size="8.5" fill="#475569">ปริมาตรขุด 255.01 ลบ.ม.</text>
           <rect x="448" y="132" width="182" height="46" fill="#EDE3D5" stroke="#1D2B45" stroke-width="1" />
           <text x="455" y="146" font-size="8.8" font-weight="800" fill="#78350F">EL -1.50 → -2.50 ม. (Stage 2)</text>
-          <text x="455" y="160" font-size="9" font-weight="800" fill="#1D2B45">L2 ดินเหนียวปนซิลท์ (165.44 ม³)</text>
+          <text x="455" y="160" font-size="9" font-weight="800" fill="#1D2B45">L2 ดินเหนียวปนซิลท์ (170.01 ม³)</text>
           <rect x="448" y="178" width="182" height="80" fill="#E2E8F0" stroke="#1D2B45" stroke-width="1" />
-          <text x="455" y="193" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.50→-2.75 ม. (41.36 ม³)</text>
-          <text x="455" y="207" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -2.75→-3.65 ม. (92.01 ม³)</text>
+          <text x="455" y="193" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.50→-2.75 ม. (42.50 ม³)</text>
+          <text x="455" y="207" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -2.75→-3.65 ม. (93.05 ม³)</text>
           <text x="455" y="223" font-size="9" font-weight="800" fill="#1D2B45">L3a ดินเหนียวอ่อน (2 ระดับ)</text>
           <text x="455" y="238" font-size="8.3" fill="#475569">F20A -2.75 ม. · F18A -3.65 ม.</text>
           <rect x="448" y="258" width="182" height="96" fill="#F1F5F9" stroke="#1D2B45" stroke-width="1" />
@@ -483,19 +488,19 @@
             <tr class="bg-[#F0F9FF]/60">
               <td class="border border-[#1D2B45] px-2 py-1.5 font-bold">2. ชีตไพล์ JIS FSP-III · Case B (12.00 ม.)</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-bold text-[#0369A1]">${s.sp.caseB.done} แผ่น</td>
-              <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">${s.sp.caseB.total} แผ่น (37.5 ตัน)</td>
+              <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">${s.sp.caseB.total} แผ่น (38.9 ตัน)</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-black">${s.sp.caseB.pct}%</td>
             </tr>
             <tr class="bg-[#FAF5EE]/60">
               <td class="border border-[#1D2B45] px-2 py-1.5 font-bold">3. ค้ำยัน Waler H-350 / Strut &amp; Packing</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">Waler ${s.bracing.walerDoneM}ม. · Strut ${s.bracing.strutDone}/6 · PC ${s.bracing.pcDoneVol}ม³</td>
-              <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">53.08ม. · 38.56ม. · ${s.bracing.pcTotalVol} ม³</td>
+              <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">53.88ม. · 38.76ม. · ${s.bracing.pcTotalVol} ม³</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-black">${s.bracing.pct}%</td>
             </tr>
             <tr>
               <td class="border border-[#1D2B45] px-2 py-1.5 font-bold">4. ขุดดิน 2 ระดับ (F20A -2.75 / F18A -3.65 ม.)</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-bold text-[#0284C7]">EL.-${s.ex.depth.toFixed(2)} ม. (${s.ex.dugVol} ม³)</td>
-              <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">546.97 ม³</td>
+              <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">560.57 ม³</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-black">${s.ex.pct}%</td>
             </tr>
           </tbody>
@@ -532,7 +537,7 @@
             }).join('')}
             <tr class="bg-slate-100 font-extrabold">
               <td class="border border-[#1D2B45] px-2 py-1">รวมทั้งหมด (SY295)</td>
-              <td class="border border-[#1D2B45] px-2 py-1 font-mono text-[10px]">13.5ม.(90) · 12ม.(52) · 110.4ตัน</td>
+              <td class="border border-[#1D2B45] px-2 py-1 font-mono text-[10px]">13.5ม.(90) · 12ม.(54) · 111.8ตัน</td>
               <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${s.sp.total}</td>
               <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono text-[#065F46]">${s.sp.done}</td>
               <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono text-[#E64C3C]">${s.sp.total - s.sp.done}</td>
@@ -681,7 +686,7 @@
     const initial = window.location.hash === '#piling' ? 'piling' : 'sheetpile';
     window.switchHomePhase(initial);
 
-    fetch('sheetpile_metadata.json?v=20261201_v2')
+    fetch('sheetpile_metadata.json?v=20261201_v3')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data) {

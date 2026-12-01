@@ -110,9 +110,9 @@
       solutions: '',
       materials: [
         { label: 'Sheet Pile JIS FSP-III ยาว 13.50 ม. (Case A)', count: 90, unit: 'แผ่น' },
-        { label: 'Sheet Pile JIS FSP-III ยาว 12.00 ม. (Case B)', count: 52, unit: 'แผ่น' },
-        { label: 'เหล็ก H-Beam 350×350 (Waler 53.08 + Strut/Corner 38.56 + Spreader 6.00)', count: 97.64, unit: 'ม.' },
-        { label: 'คอนกรีต Packing Concrete (ช่องว่าง 3.75 + ในร่อง H-350 2.10)', count: 5.85, unit: 'ม³' },
+        { label: 'Sheet Pile JIS FSP-III ยาว 12.00 ม. (Case B)', count: 54, unit: 'แผ่น' },
+        { label: 'เหล็ก H-Beam 350×350 (Waler 53.88 + Strut/Corner 38.76 + Spreader 6.00)', count: 98.64, unit: 'ม.' },
+        { label: 'คอนกรีต Packing Concrete (ช่องว่าง+มุม 3.84 + ในร่อง H-350 2.10)', count: 5.94, unit: 'ม³' },
         { label: 'เหล็ก Bracket H-200BL', count: 20, unit: 'ชุด' },
         { label: 'Hydraulic Jack Preload (UJ-N40)', count: 2, unit: 'ชุด' },
       ],
@@ -152,9 +152,12 @@
       const raw = localStorage.getItem(CONFIG_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        // Auto-migrate legacy 142×13.5m material row to exact JIS FSP-III Case A (90×13.5m) + Case B (52×12.0m)
+        // Auto-migrate legacy v1 (142×13.5m) or v2 (52 Case B / 97.64m H-350 / 5.85m3 PC) material list to expanded v3 (144 pcs / 98.64m / 5.94m3)
         const parsedMats = parsed.materials;
-        const isLegacyMat = Array.isArray(parsedMats) && parsedMats[0]?.label === 'แผ่น Sheet Pile ยาว 13.50 ม.' && Number(parsedMats[0]?.count) === 142;
+        const isLegacyMat = Array.isArray(parsedMats) && (
+          (parsedMats[0]?.label === 'แผ่น Sheet Pile ยาว 13.50 ม.' && Number(parsedMats[0]?.count) === 142) ||
+          (Number(parsedMats[1]?.count) === 52 && Number(parsedMats[2]?.count) === 97.64)
+        );
         merged = {
           ...merged,
           ...parsed,
@@ -230,18 +233,17 @@
     const statusDates = state.statusDates || {};
     const reportDate = state.reportDate || todayIso();
 
-    // 1. Sheet Pile by 4 Gridline Walls + 4 Corners (Exact Hirose CAD: N=47, S=47, W=22, E=22, C=4 -> Total 142)
-    //    Model: JIS A 5528 FSP-III (SP-3), SY295, 400×125×13mm (60 kg/m)
-    //    Case A = 13.50m (90 pcs: 88 straight + 2 corners) | Case B = 12.00m (52 pcs: 50 straight + 2 corners)
+    // 1. Sheet Pile by 4 Gridline Walls (Expanded Site Layout 19.10×8.90m: N=48, S=48, W=24, E=24 -> Total 144)
+    //    Model: JIS A 5528 FSP-III (SP-3), SY295, 400×125×13mm (60 kg/m) · incl. 2 Flat-Lip corner locks (NW & SE)
+    //    Case A = 13.50m (90 pcs: 72.90 ton) | Case B = 12.00m (54 pcs: 38.88 ton) -> Total 111.78 ton
     const sides = {
-      N: { label: 'แนว Grid A–B (เหนือ)', short: 'Grid A–B', spec: 'FSP-3 · 12ม.(14)+13.5ม.(33)', total: 47, done: 0, today: 0, progress: 0, aTotal: 33, bTotal: 14 },
-      S: { label: 'แนว Grid E (ใต้)', short: 'Grid E', spec: 'FSP-3 · 12ม.(14)+13.5ม.(33)', total: 47, done: 0, today: 0, progress: 0, aTotal: 33, bTotal: 14 },
-      W: { label: 'แนว Grid 3–4 (ตะวันตก)', short: 'Grid 3–4', spec: 'FSP-3 · 12.00 ม. (Case B)', total: 22, done: 0, today: 0, progress: 0, aTotal: 0, bTotal: 22 },
-      E: { label: 'แนว Grid 7 (ตะวันออก)', short: 'Grid 7', spec: 'FSP-3 · 13.50 ม. (Case A)', total: 22, done: 0, today: 0, progress: 0, aTotal: 22, bTotal: 0 },
-      C: { label: 'แผ่นยันมุม 4 มุม (NW/SW/NE/SE)', short: '4 มุม', spec: 'FSP-3 · 12ม.(2)+13.5ม.(2)', total: 4, done: 0, today: 0, progress: 0, aTotal: 2, bTotal: 2 },
+      N: { label: 'แนว Grid A–B (เหนือ)', short: 'Grid A–B', spec: 'FSP-3 · 12ม.(15)+13.5ม.(33)', total: 48, done: 0, today: 0, progress: 0, aTotal: 33, bTotal: 15 },
+      S: { label: 'แนว Grid E (ใต้)', short: 'Grid E', spec: 'FSP-3 · 12ม.(15)+13.5ม.(33)', total: 48, done: 0, today: 0, progress: 0, aTotal: 33, bTotal: 15 },
+      W: { label: 'แนว Grid 3–4 (ตะวันตก)', short: 'Grid 3–4', spec: 'FSP-3 · 12.00 ม. (Case B)', total: 24, done: 0, today: 0, progress: 0, aTotal: 0, bTotal: 24 },
+      E: { label: 'แนว Grid 7 (ตะวันออก)', short: 'Grid 7', spec: 'FSP-3 · 13.50 ม. (Case A)', total: 24, done: 0, today: 0, progress: 0, aTotal: 24, bTotal: 0 },
     };
-    const caseA = { model: 'JIS FSP-III (SP-3)', lengthM: 13.5, total: 90, straight: 88, corner: 2, done: 0, today: 0, weightTon: 72.9 };
-    const caseB = { model: 'JIS FSP-III (SP-3)', lengthM: 12.0, total: 52, straight: 50, corner: 2, done: 0, today: 0, weightTon: 37.5 };
+    const caseA = { model: 'JIS FSP-III (SP-3)', lengthM: 13.5, total: 90, straight: 89, corner: 1, done: 0, today: 0, weightTon: 72.9 };
+    const caseB = { model: 'JIS FSP-III (SP-3)', lengthM: 12.0, total: 54, straight: 53, corner: 1, done: 0, today: 0, weightTon: 38.88 };
 
     const spItems = items.filter((x) => x.category === 'sheetpile');
     if (spItems.length > 0) {
@@ -275,7 +277,7 @@
     }
     caseA.pct = caseA.total ? Math.round((caseA.done / caseA.total) * 100) : 0;
     caseB.pct = caseB.total ? Math.round((caseB.done / caseB.total) * 100) : 0;
-    const spTotal = Object.values(sides).reduce((a, s) => a + s.total, 0) || 142;
+    const spTotal = Object.values(sides).reduce((a, s) => a + s.total, 0) || 144;
     const spDone = Object.values(sides).reduce((a, s) => a + s.done, 0);
     const spToday = Object.values(sides).reduce((a, s) => a + s.today, 0);
     const spTodayMeters = +(spToday * 0.4).toFixed(1);
@@ -285,10 +287,10 @@
 
     // 2. Waler / Strut / Bracket / Jack & Packing Concrete (Gridline-based)
     const walerDefs = [
-      { id: 'WALER_North', label: 'Waler แนว Grid A–B (H-350)', len: 18.62 },
-      { id: 'WALER_South', label: 'Waler แนว Grid E (H-350)', len: 18.62 },
-      { id: 'WALER_West', label: 'Waler แนว Grid 3–4 (H-350)', len: 7.92 },
-      { id: 'WALER_East', label: 'Waler แนว Grid 7 (H-350)', len: 7.92 },
+      { id: 'WALER_North', label: 'Waler แนว Grid A–B (H-350)', len: 18.92 },
+      { id: 'WALER_South', label: 'Waler แนว Grid E (H-350)', len: 18.92 },
+      { id: 'WALER_West', label: 'Waler แนว Grid 3–4 (H-350)', len: 8.02 },
+      { id: 'WALER_East', label: 'Waler แนว Grid 7 (H-350)', len: 8.02 },
     ];
     let walerDoneM = 0;
     const walerRows = walerDefs.map((w) => {
@@ -298,8 +300,8 @@
     });
 
     const strutDefs = [
-      { id: 'STRUT_01_West', len: 6.47 },
-      { id: 'STRUT_02_East', len: 6.47 },
+      { id: 'STRUT_01_West', len: 6.57 },
+      { id: 'STRUT_02_East', len: 6.57 },
       { id: 'CORNER_NW', len: 6.405 },
       { id: 'CORNER_NE', len: 6.405 },
       { id: 'CORNER_SW', len: 6.405 },
@@ -309,7 +311,7 @@
     const strutRows = strutDefs.map((x) => ({ id: x.id, len: x.len, status: statuses[x.id] || 'pending' }));
     const strutDone = strutRows.filter((r) => r.status === 'done').length;
     const strutDoneM = +strutRows.reduce((a, r) => a + (r.status === 'done' ? r.len : 0), 0).toFixed(2);
-    const strutTotalM = 38.56;
+    const strutTotalM = 38.76;
 
     const bkStatus = statuses['BRACKETS_ALL'] || 'pending';
     const jackIds = ['JACK_01_West', 'JACK_02_East'];
@@ -329,20 +331,20 @@
         pcDoneVol += v;
       }
     });
-    if (pcTotalM === 0) pcTotalM = 54.82;
-    if (pcTotalVol === 0) pcTotalVol = 5.848;
+    if (pcTotalM === 0) pcTotalM = 55.62;
+    if (pcTotalVol === 0) pcTotalVol = 5.936;
 
     const bracingPct = Math.round(
-      ((walerDoneM / 53.08) * 0.35 + (strutDone / 6) * 0.25 + (bkStatus === 'done' ? 0.1 : 0) + (pcDoneM / pcTotalM) * 0.2 + (jackDone / 2) * 0.1) * 100
+      ((walerDoneM / 53.88) * 0.35 + (strutDone / 6) * 0.25 + (bkStatus === 'done' ? 0.1 : 0) + (pcDoneM / pcTotalM) * 0.2 + (jackDone / 2) * 0.1) * 100
     );
 
-    // 3. Excavation (2-Level Design: Case B West / F20A = -2.75m, Case A East / F18A = -3.65m · Total 546.97 m³)
+    // 3. Excavation (2-Level Design: Case B West / F20A = -2.75m, Case A East / F18A = -3.65m · Expanded Pit 19.10×8.90m · Total 560.57 m³)
     const depth = Math.max(0, Math.min(3.65, Number(state.excavationDepth) || 0));
     const stages = [
-      { name: 'Stage 1 · ดินถม L1 (0.00 → -1.50 ม.)', top: 0, bot: 1.5, vol: 248.16 },
-      { name: 'Stage 2 · ดินเหนียวปนซิลท์ L2 (-1.50 → -2.50 ม.)', top: 1.5, bot: 2.5, vol: 165.44 },
-      { name: 'Stage 3a · ดินเหนียวอ่อน (-2.50 → -2.75 ม. · Case B / F20A)', top: 2.5, bot: 2.75, vol: 41.36 },
-      { name: 'Stage 3b · โซนขวา F18A (-2.75 → -3.65 ม. · Case A)', top: 2.75, bot: 3.65, vol: 92.01 },
+      { name: 'Stage 1 · ดินถม L1 (0.00 → -1.50 ม.)', top: 0, bot: 1.5, vol: 255.01 },
+      { name: 'Stage 2 · ดินเหนียวปนซิลท์ L2 (-1.50 → -2.50 ม.)', top: 1.5, bot: 2.5, vol: 170.01 },
+      { name: 'Stage 3a · ดินเหนียวอ่อน (-2.50 → -2.75 ม. · Case B / F20A)', top: 2.5, bot: 2.75, vol: 42.50 },
+      { name: 'Stage 3b · โซนขวา F18A (-2.75 → -3.65 ม. · Case A)', top: 2.75, bot: 3.65, vol: 93.05 },
     ].map((st) => {
       const thickness = st.bot - st.top;
       const dug = Math.max(0, Math.min(thickness, depth - st.top));
@@ -350,7 +352,7 @@
       const dugVol = +(st.vol * (dug / thickness)).toFixed(2);
       return { ...st, pct, dugVol };
     });
-    const exTotalVol = 546.97;
+    const exTotalVol = 560.57;
     const exDugVol = +stages.reduce((a, s) => a + s.dugVol, 0).toFixed(2);
     const exPct = Math.min(100, Math.round((exDugVol / exTotalVol) * 100));
 
@@ -362,9 +364,9 @@
 
     return {
       reportDate,
-      sp: { sides, caseA, caseB, total: spTotal, done: spDone, today: spToday, todayMeters: spTodayMeters, progress: spProg, meters: spMeters, pct: spPct, totalWeightTon: 110.4 },
+      sp: { sides, caseA, caseB, total: spTotal, done: spDone, today: spToday, todayMeters: spTodayMeters, progress: spProg, meters: spMeters, pct: spPct, totalWeightTon: 111.8 },
       bracing: {
-        walerRows, walerDoneM: +walerDoneM.toFixed(2), walerTodayM, walerTotalM: 53.08,
+        walerRows, walerDoneM: +walerDoneM.toFixed(2), walerTodayM, walerTotalM: 53.88,
         strutRows, strutDone, strutToday, strutTotal: 6, strutDoneM, strutTotalM,
         bkStatus, jackDone, jackTotal: 2, jackTons,
         pcDoneCount, pcTotalCount: pcItems.length || 28,
@@ -525,7 +527,7 @@
         <polygon points="132,22 139,18 139,26" fill="#1D2B45" />
         <polygon points="408,22 401,18 401,26" fill="#1D2B45" />
         <rect x="172" y="11" width="196" height="22" rx="4" fill="#FFFFFF" stroke="#1D2B45" stroke-width="1.2" />
-        <text x="270" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#1D2B45">บ่อ 18.80 ม. (F20A: -2.75 · F18A: -3.65)</text>
+        <text x="270" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#1D2B45">บ่อ 19.10 ม. (F20A: -2.75 · F18A: -3.65)</text>
         <line x1="20" y1="64" x2="444" y2="64" stroke="#1D2B45" stroke-width="2" />
         <text x="24" y="58" font-size="10" font-weight="800" fill="#1D2B45">GL. 0.00 ม.</text>
 
@@ -572,7 +574,7 @@
         <line x1="122" y1="334" x2="235" y2="334" stroke="#0369A1" stroke-width="1.2" stroke-dasharray="4,2" />
         <line x1="235" y1="354" x2="444" y2="354" stroke="#1D2B45" stroke-width="1.2" stroke-dasharray="4,2" />
         <rect x="132" y="316" width="128" height="16" rx="3" fill="#EFF6FF" stroke="#0369A1" stroke-width="1" />
-        <text x="196" y="327" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">Case B: 52 แผ่น · 12.0 ม.</text>
+        <text x="196" y="327" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">Case B: 54 แผ่น · 12.0 ม.</text>
         <rect x="266" y="337" width="144" height="16" rx="3" fill="#FFFFFF" stroke="#1D2B45" stroke-width="1" />
         <text x="338" y="348" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1D2B45">Case A: 90 แผ่น · 13.5 ม.</text>
 
@@ -585,13 +587,13 @@
           <rect x="448" y="64" width="182" height="68" fill="#F5EFE6" stroke="#1D2B45" stroke-width="1" />
           <text x="455" y="79" font-size="8.8" font-weight="800" fill="#78350F">EL 0.00 → -1.50 ม. (Stage 1)</text>
           <text x="455" y="94" font-size="9.2" font-weight="800" fill="#1D2B45">L1 ดินถม (Fill)</text>
-          <text x="455" y="108" font-size="8.5" fill="#475569">ปริมาตรขุด 248.16 ลบ.ม.</text>
+          <text x="455" y="108" font-size="8.5" fill="#475569">ปริมาตรขุด 255.01 ลบ.ม.</text>
           <rect x="448" y="132" width="182" height="46" fill="#EDE3D5" stroke="#1D2B45" stroke-width="1" />
           <text x="455" y="146" font-size="8.8" font-weight="800" fill="#78350F">EL -1.50 → -2.50 ม. (Stage 2)</text>
-          <text x="455" y="160" font-size="9" font-weight="800" fill="#1D2B45">L2 ดินเหนียวปนซิลท์ (165.44 ม³)</text>
+          <text x="455" y="160" font-size="9" font-weight="800" fill="#1D2B45">L2 ดินเหนียวปนซิลท์ (170.01 ม³)</text>
           <rect x="448" y="178" width="182" height="80" fill="#E2E8F0" stroke="#1D2B45" stroke-width="1" />
-          <text x="455" y="193" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.50→-2.75 ม. (41.36 ม³)</text>
-          <text x="455" y="207" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -2.75→-3.65 ม. (92.01 ม³)</text>
+          <text x="455" y="193" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.50→-2.75 ม. (42.50 ม³)</text>
+          <text x="455" y="207" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -2.75→-3.65 ม. (93.05 ม³)</text>
           <text x="455" y="223" font-size="9" font-weight="800" fill="#1D2B45">L3a ดินเหนียวอ่อน (2 ระดับ)</text>
           <text x="455" y="238" font-size="8.3" fill="#475569">F20A -2.75 ม. · F18A -3.65 ม.</text>
           <rect x="448" y="258" width="182" height="96" fill="#F1F5F9" stroke="#1D2B45" stroke-width="1" />
@@ -803,10 +805,10 @@
                   <td class="border border-slate-900 text-center font-mono font-black py-0.5">2</td>
                   <td class="border border-slate-900 px-1.5 py-0.5 font-black whitespace-nowrap">งานป้องกันดิน Sheet Pile (JIS FSP-III / SP-3) &amp; งานขุดดิน</td>
                   <td class="border border-slate-900 text-center py-0.5">บ่อฐานราก</td>
-                  <td class="border border-slate-900 text-center font-mono py-0.5">142 แผ่น</td>
+                  <td class="border border-slate-900 text-center font-mono py-0.5">144 แผ่น</td>
                   <td class="border border-slate-900 text-center font-mono font-bold py-0.5">สะสมรวม</td>
                   <td class="border border-slate-900 text-center font-mono font-black py-0.5 ${s.overallSpPct === 100 ? 'text-emerald-700 bg-emerald-50/70' : 'text-slate-900'}">${s.overallSpPct}%</td>
-                  <td class="border border-slate-900 px-1 py-0.5 text-[9.5px] text-slate-600">SY295 · 110.4 ตัน</td>
+                  <td class="border border-slate-900 px-1 py-0.5 text-[9.5px] text-slate-600">SY295 · 111.8 ตัน</td>
                 </tr>
 
                 <!-- 2.1 งานกดชีตไพล์ Case A (FSP-3 ยาว 13.50 ม.) -->
@@ -817,7 +819,7 @@
                   <td class="border border-slate-900 text-center font-mono py-0.5">${s.sp.caseA.total} แผ่น</td>
                   <td class="border border-slate-900 text-center font-mono font-bold py-0.5">${s.sp.caseA.done} แผ่น</td>
                   <td class="border border-slate-900 text-center font-mono font-black py-0.5 ${s.sp.caseA.pct === 100 ? 'text-emerald-700 bg-emerald-50/70' : 'text-slate-900'}">${s.sp.caseA.pct}%</td>
-                  <td class="border border-slate-900 px-1 py-0.5"><input type="text" data-cfg="remarks21" value="${esc(cfg.remarks21)}" placeholder="88ตรง+2มุม" class="w-full bg-transparent outline-none text-[9.5px]" /></td>
+                  <td class="border border-slate-900 px-1 py-0.5"><input type="text" data-cfg="remarks21" value="${esc(cfg.remarks21)}" placeholder="89มาตรฐาน+1มุมSE" class="w-full bg-transparent outline-none text-[9.5px]" /></td>
                 </tr>
 
                 <!-- 2.2 งานกดชีตไพล์ Case B (FSP-3 ยาว 12.00 ม.) -->
@@ -828,7 +830,7 @@
                   <td class="border border-slate-900 text-center font-mono py-0.5">${s.sp.caseB.total} แผ่น</td>
                   <td class="border border-slate-900 text-center font-mono font-bold py-0.5">${s.sp.caseB.done} แผ่น</td>
                   <td class="border border-slate-900 text-center font-mono font-black py-0.5 ${s.sp.caseB.pct === 100 ? 'text-emerald-700 bg-emerald-50/70' : 'text-slate-900'}">${s.sp.caseB.pct}%</td>
-                  <td class="border border-slate-900 px-1 py-0.5"><input type="text" data-cfg="remarks24" value="${esc(cfg.remarks24 || '')}" placeholder="50ตรง+2มุม" class="w-full bg-transparent outline-none text-[9.5px]" /></td>
+                  <td class="border border-slate-900 px-1 py-0.5"><input type="text" data-cfg="remarks24" value="${esc(cfg.remarks24 || '')}" placeholder="53มาตรฐาน+1มุมNW" class="w-full bg-transparent outline-none text-[9.5px]" /></td>
                 </tr>
 
                 <!-- 2.3 งานติดตั้ง Waler / Strut & เท Packing Concrete -->
@@ -836,7 +838,7 @@
                   <td class="border border-slate-900 text-center font-mono font-bold py-0.5">2.3</td>
                   <td class="border border-slate-900 px-1.5 pl-3 py-0.5 font-semibold whitespace-nowrap">ติดตั้ง Waler / Strut H-350 &amp; Packing Concrete (-1.00 ม.)</td>
                   <td class="border border-slate-900 text-center py-0.5">บ่อฐานราก</td>
-                  <td class="border border-slate-900 text-center font-mono py-0.5 text-[9.5px] whitespace-nowrap">53.08ม.·38.56ม.·5.85ม³</td>
+                  <td class="border border-slate-900 text-center font-mono py-0.5 text-[9.5px] whitespace-nowrap">53.88ม.·38.76ม.·5.94ม³</td>
                   <td class="border border-slate-900 text-center font-mono font-bold py-0.5 text-[9.5px] whitespace-nowrap">${s.bracing.walerDoneM}ม.·${s.bracing.strutDone}/6·${s.bracing.pcDoneVol}ม³</td>
                   <td class="border border-slate-900 text-center font-mono font-black py-0.5 ${s.bracing.pct === 100 ? 'text-emerald-700 bg-emerald-50/70' : 'text-slate-900'}">${s.bracing.pct}%</td>
                   <td class="border border-slate-900 px-1 py-0.5"><input type="text" data-cfg="remarks22" value="${esc(cfg.remarks22)}" class="w-full bg-transparent outline-none text-[9.5px]" /></td>
@@ -1089,19 +1091,19 @@
               <tr>
                 <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.1 ชีตไพล์ JIS FSP-III (SP-3) · Case A ยาว 13.50 ม.</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-bold text-[#065F46]">${s.sp.caseA.done} แผ่น</td>
-                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">${s.sp.caseA.total} แผ่น (88ตรง+2มุม · 72.9ตัน)</td>
+                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">${s.sp.caseA.total} แผ่น (89+1มุมSE · 72.9ตัน)</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-black">${s.sp.caseA.pct}%</td>
               </tr>
               <tr class="bg-[#F0F9FF]/60">
                 <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.2 ชีตไพล์ JIS FSP-III (SP-3) · Case B ยาว 12.00 ม.</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-bold text-[#0369A1]">${s.sp.caseB.done} แผ่น</td>
-                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">${s.sp.caseB.total} แผ่น (50ตรง+2มุม · 37.5ตัน)</td>
+                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">${s.sp.caseB.total} แผ่น (53+1มุมNW · 38.9ตัน)</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-black">${s.sp.caseB.pct}%</td>
               </tr>
               <tr class="bg-[#FAF5EE]/60">
                 <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.3 ค้ำยัน Waler / Strut H-350 &amp; Packing Concrete (-1.00 ม.)</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">Waler ${s.bracing.walerDoneM}ม. · Strut ${s.bracing.strutDone}/6 (${s.bracing.strutDoneM}ม.) · PC ${s.bracing.pcDoneVol}ม³</td>
-                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">53.08ม. · 38.56ม. · ${s.bracing.pcTotalVol} ม³</td>
+                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">53.88ม. · 38.76ม. · ${s.bracing.pcTotalVol} ม³</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-black">${s.bracing.pct}%</td>
               </tr>
               <tr>
@@ -1144,7 +1146,7 @@
                   }).join('')}
                   <tr class="bg-slate-100 font-extrabold">
                     <td class="border border-[#1D2B45] px-1.5 py-0.5">รวมทั้งหมด (SY295)</td>
-                    <td class="border border-[#1D2B45] px-1.5 py-0.5 font-mono text-[9px]">13.5ม.(90) · 12ม.(52)</td>
+                    <td class="border border-[#1D2B45] px-1.5 py-0.5 font-mono text-[9px]">13.5ม.(90) · 12ม.(54)</td>
                     <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${s.sp.total}</td>
                     <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono text-[#065F46]">${s.sp.done}</td>
                     <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono text-[#E64C3C]">${s.sp.total - s.sp.done}</td>

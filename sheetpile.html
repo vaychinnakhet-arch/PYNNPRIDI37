@@ -30,7 +30,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="html-to-image.min.js?v=20261128"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script defer src="sheetpile_report_studio.js?v=20261201_v2"></script>
+    <script defer src="sheetpile_report_studio.js?v=20261201_v3"></script>
     <script type="importmap">
       {
         "imports": {
@@ -517,7 +517,7 @@
           <div class="sp-kpi-col pr-3 border-r border-[#E2D9CC]">
             <span class="sp-kpi-k"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span>SHEET PILE</span>
             <span class="sp-kpi-v">
-              <span id="kpi-sp-pcs" class="text-[#10B981]">0</span><span class="text-[#64748B] font-bold text-[11.5px]">/142</span>
+              <span id="kpi-sp-pcs" class="text-[#10B981]">0</span><span class="text-[#64748B] font-bold text-[11.5px]">/144</span>
               <span id="kpi-sp-pct" class="sp-kpi-extra text-[10.5px] text-[#475569] font-bold ml-0.5">(0%)</span>
               <span class="hidden" id="kpi-sp-m">0.0</span>
             </span>
@@ -535,7 +535,7 @@
           <div class="sp-kpi-col sp-kpi-waler pr-3 border-r border-[#E2D9CC]">
             <span class="sp-kpi-k">WALER</span>
             <span class="sp-kpi-v">
-              <span id="kpi-waler-m">0.0</span><span class="text-[#64748B] font-bold text-[11px]">/53.1ม.</span>
+              <span id="kpi-waler-m">0.0</span><span class="text-[#64748B] font-bold text-[11px]">/53.9ม.</span>
               <span class="hidden" id="kpi-strut-cnt">0</span>
               <span class="hidden" id="kpi-bk-status">รอ</span>
               <span class="hidden" id="kpi-br-pct">0%</span>
@@ -545,8 +545,8 @@
           <div class="sp-kpi-col sp-kpi-packing pr-3 border-r border-[#E2D9CC]">
             <span class="sp-kpi-k">PACKING</span>
             <span class="sp-kpi-v">
-              <span id="kpi-pc-m">0.0</span><span class="text-[#64748B] font-bold text-[11px]">/54.8ม.</span>
-              <span class="sp-kpi-extra text-[10.5px] text-[#475569] font-bold ml-0.5">(<span id="kpi-pc-vol">0.00</span>/5.85ม³)</span>
+              <span id="kpi-pc-m">0.0</span><span class="text-[#64748B] font-bold text-[11px]">/55.6ม.</span>
+              <span class="sp-kpi-extra text-[10.5px] text-[#475569] font-bold ml-0.5">(<span id="kpi-pc-vol">0.00</span>/5.94ม³)</span>
               <span class="hidden" id="kpi-pc-pct">0%</span>
               <span class="hidden" id="kpi-jk-cnt">0</span>
               <span class="hidden" id="kpi-jk-ton">0</span>
@@ -1083,10 +1083,10 @@
             <div class="p-3 bg-[#F7F6F2] border border-[#DFDDD6] rounded-[10px]">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-semibold text-[#181A1F]">1) กด/ตอก Sheet Pile</span>
-                <span id="form-sp-badge" class="pynn-mono-id text-[11px] font-semibold text-[#175CD3]">0 / 142 แผ่น</span>
+                <span id="form-sp-badge" class="pynn-mono-id text-[11px] font-semibold text-[#175CD3]">0 / 144 แผ่น</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="input-sp-count" type="number" min="0" max="142" value="0" aria-label="จำนวนแผ่น Sheet Pile" class="w-20 min-h-[38px] px-2 py-1 bg-white border border-[#828791] rounded-[8px] pynn-mono-id text-sm font-semibold text-center text-[#181A1F]" />
+                <input id="input-sp-count" type="number" min="0" max="144" value="0" aria-label="จำนวนแผ่น Sheet Pile" class="w-20 min-h-[38px] px-2 py-1 bg-white border border-[#828791] rounded-[8px] pynn-mono-id text-sm font-semibold text-center text-[#181A1F]" />
                 <button type="button" id="btn-sp-add5" class="pynn-btn text-xs min-h-[38px] px-2.5">+5</button>
                 <button type="button" id="btn-sp-add10" class="pynn-btn text-xs min-h-[38px] px-2.5">+10</button>
                 <button type="button" id="btn-sp-apply" class="pynn-btn pynn-btn-primary text-xs min-h-[38px] ml-auto">อัปเดต</button>
@@ -1113,10 +1113,10 @@
             <div class="p-3 bg-[#F7F6F2] border border-[#DFDDD6] rounded-[10px]">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-semibold text-[#181A1F]">3) เท Packing Concrete</span>
-                <span id="form-pc-badge" class="pynn-mono-id text-[11px] font-semibold text-[#1F513F]">0.0 / 54.8 ม.</span>
+                <span id="form-pc-badge" class="pynn-mono-id text-[11px] font-semibold text-[#1F513F]">0.0 / 55.6 ม.</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="input-pc-meters" type="number" min="0" max="54.82" step="1" value="0" aria-label="ความยาว Packing Concrete (เมตร)" class="w-20 min-h-[38px] px-2 py-1 bg-white border border-[#828791] rounded-[8px] pynn-mono-id text-sm font-semibold text-center text-[#181A1F]" />
+                <input id="input-pc-meters" type="number" min="0" max="55.62" step="1" value="0" aria-label="ความยาว Packing Concrete (เมตร)" class="w-20 min-h-[38px] px-2 py-1 bg-white border border-[#828791] rounded-[8px] pynn-mono-id text-sm font-semibold text-center text-[#181A1F]" />
                 <span class="text-xs font-semibold text-[#4B525E]">ม.</span>
                 <button type="button" id="btn-pc-add5" class="pynn-btn text-xs min-h-[38px] px-2.5">+5 ม.</button>
                 <button type="button" id="btn-pc-apply" class="pynn-btn pynn-btn-primary text-xs min-h-[38px] ml-auto">อัปเดต</button>
@@ -1156,7 +1156,7 @@
                 สรุปรายการคำนวณระบบป้องกันดิน (ERSS · Sheet Pile &amp; Bracing)
               </h2>
               <p class="text-[10.5px] sm:text-[11px] font-semibold text-[#475569] truncate">
-                Hirose (Thailand) Ltd. · วันที่ 18–19 พ.ย. 2569 · มาตรฐาน AIJ (ญี่ปุ่น) · บ่อ 18.80 × 8.80 ม.
+                Hirose (Thailand) Ltd. · มาตรฐาน AIJ (ญี่ปุ่น) · บ่อขยายหน้างาน 19.10 × 8.90 ม. (แบบเดิม 18.80 × 8.80 ม.)
               </p>
             </div>
           </div>
@@ -1168,7 +1168,7 @@
           <div class="bg-white border-[1.5px] border-[#1D2B45] rounded-xl p-2.5 shadow-[2px_2px_0px_#1D2B45]">
             <div class="text-[9.5px] font-mono font-bold text-[#64748B] uppercase">Sheet Pile (SP-3)</div>
             <div class="font-display text-xs sm:text-sm font-black text-[#1D2B45] mt-0.5">Case A: 13.5ม. / B: 12ม.</div>
-            <div class="text-[10px] text-[#475569] font-semibold">88 + 50 = 138 แผ่น (SY295)</div>
+            <div class="text-[10px] text-[#475569] font-semibold">90 + 54 = 144 แผ่น (หน้างาน · SY295)</div>
           </div>
           <div class="bg-white border-[1.5px] border-[#1D2B45] rounded-xl p-2.5 shadow-[2px_2px_0px_#1D2B45]">
             <div class="text-[9.5px] font-mono font-bold text-[#64748B] uppercase">ค้ำยัน 1 ชั้น @ -1.00 ม.</div>
@@ -1514,8 +1514,8 @@
               <p class="text-[11px] text-[#0C4A6E] mt-1">ต้องทำกำแพงกันดินชนดินเดิมก่อน แล้วถอนช้าๆ พร้อมกรอกทรายผสมน้ำ หรือ Cement Bentonite ทดแทนช่องว่าง</p>
             </div>
             <div class="bg-white border-[1.5px] border-[#1D2B45] rounded-xl p-3">
-              <div class="font-display font-black text-xs text-[#1D2B45]">6. เช็กจำนวนแผ่น (138 vs 142) &amp; ลายเซ็นวิศวกร Hirose</div>
-              <p class="text-[11px] text-[#334155] mt-1">แบบ Hirose ใช้ 138 แผ่น (13.5ม.×88 + 12ม.×50) ส่วนหน้างาน/3D เดิม 142 แผ่น 13.5ม. ทั้งหมด (ปลอดภัยกว่า) และควรขอฉบับลงนามวิศวกรรับรอง</p>
+              <div class="font-display font-black text-xs text-[#1D2B45]">6. เช็กจำนวนแผ่นขยายบ่อหน้างาน (144 แผ่น) &amp; ลายเซ็นวิศวกร Hirose</div>
+              <p class="text-[11px] text-[#334155] mt-1">แบบคำนวณ Hirose เดิม 138 แผ่น (18.80×8.80 ม.) → หน้างานขยายบ่อด้านตะวันตก +0.30 ม. และใต้ +0.10 ม. เป็น 19.10×8.90 ม. ใช้จริง 144 แผ่น (Case A 13.5ม.×90 + Case B 12.0ม.×54 · เข้ามุม Flat-Lip 2 จุด) ควรขอฉบับลงนามรับรอง</p>
             </div>
           </div>
         </div>
@@ -2094,7 +2094,7 @@
 
         loadGridlines();
         try {
-          const metaRes = await fetch('./sheetpile_metadata.json?v=20261201_v2');
+          const metaRes = await fetch('./sheetpile_metadata.json?v=20261201_v3');
           if (!metaRes.ok) throw new Error('HTTP ' + metaRes.status);
           metadata = await metaRes.json();
         } catch (e) {
@@ -2104,7 +2104,7 @@
         const progEl = document.getElementById('loading-progress');
         const loader = new GLTFLoader();
         loader.load(
-          './sheetpile.glb?v=20261126_fsp3',
+          './sheetpile.glb?v=20261201_v3',
           (gltf) => {
             isLoadingModel = false;
             try {
@@ -2781,10 +2781,10 @@
       // ==========================================
       function calcTwoLevelExVol(depth) {
         const d = Math.max(0, Math.min(3.65, Number(depth) || 0));
-        const s1 = Math.max(0, Math.min(1.5, d)) * 165.44;
-        const s2 = Math.max(0, Math.min(1.0, d - 1.5)) * 165.44;
-        const s3a = Math.max(0, Math.min(0.25, d - 2.5)) * 165.44;
-        const s3b = Math.max(0, Math.min(0.9, d - 2.75)) * 102.234;
+        const s1 = Math.max(0, Math.min(1.5, d)) * 170.01;
+        const s2 = Math.max(0, Math.min(1.0, d - 1.5)) * 170.01;
+        const s3a = Math.max(0, Math.min(0.25, d - 2.5)) * 170.01;
+        const s3b = Math.max(0, Math.min(0.9, d - 2.75)) * 103.39;
         return +(s1 + s2 + s3a + s3b).toFixed(2);
       }
 
@@ -2796,32 +2796,32 @@
         const spDoneA = spDoneItems.filter((x) => x.case === 'A' || x.depth_m === 13.5).length;
         const spDoneB = spDoneItems.filter((x) => x.case === 'B' || x.depth_m === 12.0).length;
         const spMeters = +(spDone * 0.4).toFixed(1);
-        const spPct = Math.round((spDone / 142) * 100);
+        const spPct = Math.round((spDone / 144) * 100);
 
         const d = Math.max(0, Math.min(3.65, Number(state.excavationDepth) || 0));
         const exVol = calcTwoLevelExVol(d);
-        const exTotalVol = 546.97;
+        const exTotalVol = 560.57;
         const exPct = Math.min(100, Math.round((exVol / exTotalVol) * 100));
 
-        const walerLens = { WALER_South: 18.62, WALER_North: 18.62, WALER_West: 7.92, WALER_East: 7.92 };
+        const walerLens = { WALER_South: 18.92, WALER_North: 18.92, WALER_West: 8.02, WALER_East: 8.02 };
         let walerM = 0;
         Object.keys(walerLens).forEach((id) => { if (state.statuses[id] === 'done') walerM += walerLens[id]; });
-        const strutLens = { STRUT_01_West: 6.47, STRUT_02_East: 6.47, CORNER_NW: 6.405, CORNER_NE: 6.405, CORNER_SW: 6.405, CORNER_SE: 6.405 };
+        const strutLens = { STRUT_01_West: 6.57, STRUT_02_East: 6.57, CORNER_NW: 6.405, CORNER_NE: 6.405, CORNER_SW: 6.405, CORNER_SE: 6.405 };
         const strutIds = Object.keys(strutLens);
         const strutDone = strutIds.filter((id) => state.statuses[id] === 'done').length;
         const strutM = +strutIds.reduce((a, id) => a + (state.statuses[id] === 'done' ? strutLens[id] : 0), 0).toFixed(2);
         const bkDone = state.statuses['BRACKETS_ALL'] === 'done';
-        const brPct = Math.round(((walerM / 53.08) * 0.6 + (strutDone / 6) * 0.3 + (bkDone ? 0.1 : 0)) * 100);
+        const brPct = Math.round(((walerM / 53.88) * 0.6 + (strutDone / 6) * 0.3 + (bkDone ? 0.1 : 0)) * 100);
 
         let pcM = 0, pcVol = 0, pcTotalVol = 0;
         items.filter((x) => x.category === 'packing_concrete').forEach((it) => {
           pcTotalVol += it.vol_m3 || 0;
           if (state.statuses[it.id] === 'done') { pcM += it.length_m || 0; pcVol += it.vol_m3 || 0; }
         });
-        const pcPct = Math.min(100, Math.round((pcM / 54.82) * 100));
+        const pcPct = Math.min(100, Math.round((pcM / 55.62) * 100));
         const jkDone = ['JACK_01_West', 'JACK_02_East'].filter((id) => state.statuses[id] === 'done').length;
         const jkPct = Math.round((jkDone / 2) * 100);
-        return { spDone, spDoneA, spDoneB, spMeters, spPct, depth: d, exVol, exTotalVol, exPct, walerM: +walerM.toFixed(1), strutDone, strutM, bkDone, brPct, pcM: +pcM.toFixed(1), pcVol: +pcVol.toFixed(2), pcTotalVol: +(pcTotalVol || 5.848).toFixed(2), pcPct, jkDone, jkPct };
+        return { spDone, spDoneA, spDoneB, spMeters, spPct, depth: d, exVol, exTotalVol, exPct, walerM: +walerM.toFixed(1), strutDone, strutM, bkDone, brPct, pcM: +pcM.toFixed(1), pcVol: +pcVol.toFixed(2), pcTotalVol: +(pcTotalVol || 5.936).toFixed(2), pcPct, jkDone, jkPct };
       }
 
       function updateDashboardUI() {
@@ -2829,7 +2829,7 @@
         document.getElementById('kpi-sp-pcs').textContent = k.spDone;
         document.getElementById('kpi-sp-m').textContent = k.spMeters.toFixed(1);
         document.getElementById('kpi-sp-pct').textContent = `${k.spPct}%`;
-        document.getElementById('form-sp-badge').textContent = `${k.spDone} / 142 แผ่น`;
+        document.getElementById('form-sp-badge').textContent = `${k.spDone} / 144 แผ่น`;
         document.getElementById('input-sp-count').value = k.spDone;
 
         document.getElementById('kpi-ex-el').textContent = k.depth === 0 ? '0.00' : `-${k.depth.toFixed(2)}`;
@@ -2842,8 +2842,8 @@
           slider.style.background = `linear-gradient(to right, #F26B2A 0%, #F26B2A ${pct}%, #E2E8F0 ${pct}%, #E2E8F0 100%)`;
         }
         const elZoneTag = k.depth === 0 ? 'EL. 0.00 ม. (ดินเต็ม)'
-          : k.depth <= 2.75 ? `EL. -${k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)} / 547.0 ม³)`
-          : `Case B -2.75ม. / Case A -${k.depth.toFixed(2)}ม. (${k.exVol.toFixed(1)} / 547.0 ม³)`;
+          : k.depth <= 2.75 ? `EL. -${k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)} / 560.6 ม³)`
+          : `Case B -2.75ม. / Case A -${k.depth.toFixed(2)}ม. (${k.exVol.toFixed(1)} / 560.6 ม³)`;
         document.getElementById('slider-el-label').textContent = elZoneTag;
 
         document.getElementById('kpi-waler-m').textContent = k.walerM.toFixed(1);
@@ -2854,7 +2854,7 @@
         document.getElementById('kpi-pc-m').textContent = k.pcM.toFixed(1);
         document.getElementById('kpi-pc-vol').textContent = k.pcVol.toFixed(2);
         document.getElementById('kpi-pc-pct').textContent = `${k.pcPct}%`;
-        document.getElementById('form-pc-badge').textContent = `${k.pcM.toFixed(1)} / 54.8 ม.`;
+        document.getElementById('form-pc-badge').textContent = `${k.pcM.toFixed(1)} / 55.6 ม.`;
         document.getElementById('input-pc-meters').value = k.pcM;
 
         document.getElementById('kpi-jk-cnt').textContent = k.jkDone;
@@ -3028,11 +3028,11 @@
         const today = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
         const txt = [
           `📊 รายงานความก้าวหน้า PYNN EKKAMAI 12 (${today})`,
-          `1. กด/ตอก Sheet Pile (JIS FSP-III / SP-3): ${k.spDone}/142 แผ่น (${k.spPct}%)`,
-          `   • Case A (ยาว 13.50 ม.): ${k.spDoneA}/90 แผ่น | Case B (ยาว 12.00 ม.): ${k.spDoneB}/52 แผ่น`,
-          `2. ขุดดิน 2 ระดับ (Case B F20A -2.75ม. / Case A F18A -3.65ม.): EL. ${k.depth === 0 ? '0.00' : '-' + k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)}/547.0 ลบ.ม. · ${k.exPct}%)`,
-          `3. Waler & Strut (H-350): Waler ${k.walerM.toFixed(1)}/53.08 ม. · Strut/Corner ${k.strutDone}/6 (${k.strutM.toFixed(1)}/38.56 ม.)`,
-          `4. คอนกรีตอุดช่องว่าง (Packing Concrete): ${k.pcM.toFixed(1)}/54.8 ม. (${k.pcVol.toFixed(2)}/${k.pcTotalVol} ลบ.ม. · ${k.pcPct}%)`,
+          `1. กด/ตอก Sheet Pile (JIS FSP-III / SP-3): ${k.spDone}/144 แผ่น (${k.spPct}%)`,
+          `   • Case A (ยาว 13.50 ม.): ${k.spDoneA}/90 แผ่น | Case B (ยาว 12.00 ม.): ${k.spDoneB}/54 แผ่น`,
+          `2. ขุดดิน 2 ระดับ (Case B F20A -2.75ม. / Case A F18A -3.65ม.): EL. ${k.depth === 0 ? '0.00' : '-' + k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)}/560.6 ลบ.ม. · ${k.exPct}%)`,
+          `3. Waler & Strut (H-350): Waler ${k.walerM.toFixed(1)}/53.88 ม. · Strut/Corner ${k.strutDone}/6 (${k.strutM.toFixed(1)}/38.76 ม.)`,
+          `4. คอนกรีตอุดช่องว่าง (Packing Concrete): ${k.pcM.toFixed(1)}/55.6 ม. (${k.pcVol.toFixed(2)}/${k.pcTotalVol} ลบ.ม. · ${k.pcPct}%)`,
           `5. Preload Jack (UJ-N40): ${k.jkDone}/2 จุด (${k.jkDone * 40} ตัน)`
         ].join('\n');
         copyTextWithFallback(txt);

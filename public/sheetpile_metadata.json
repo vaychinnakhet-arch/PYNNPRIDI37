@@ -6,16 +6,19 @@
   ],
   "summary": {
     "sheet_pile_spec": "JIS A 5528 FSP-III (SP-3) · SY295 · 400×125×13.0 mm · 60.0 kg/m",
-    "sheet_piles_count": 142,
-    "sheet_piles_straight_count": 138,
-    "sheet_piles_corner_count": 4,
+    "pit_width_m": 19.1,
+    "pit_length_m": 8.9,
+    "pit_area_m2": 170.01,
+    "sheet_piles_count": 144,
+    "sheet_piles_straight_count": 142,
+    "sheet_piles_corner_count": 2,
     "sheet_piles_case_a": {
       "model": "JIS FSP-III (SP-3)",
       "length_m": 13.5,
       "excavation_el_m": -3.65,
       "count": 90,
-      "straight": 88,
-      "corner": 2,
+      "straight": 89,
+      "corner": 1,
       "weight_ton": 72.9,
       "design_max_el_m": -3.8,
       "zone_label": "F18A / Core 2A (East)"
@@ -24,67 +27,67 @@
       "model": "JIS FSP-III (SP-3)",
       "length_m": 12,
       "excavation_el_m": -2.75,
-      "count": 52,
-      "straight": 50,
-      "corner": 2,
-      "weight_ton": 37.44,
+      "count": 54,
+      "straight": 53,
+      "corner": 1,
+      "weight_ton": 38.88,
       "design_max_el_m": -2.9,
       "zone_label": "F20A / Core 1A (West)"
     },
-    "sheet_piles_total_weight_ton": 110.34,
-    "sheet_piles_perimeter_m": 55.2,
-    "sheet_piles_perimeter_incl_corners_m": 56.8,
-    "waler_perimeter_m": 53.08,
+    "sheet_piles_total_weight_ton": 111.78,
+    "sheet_piles_perimeter_m": 56.8,
+    "sheet_piles_perimeter_incl_corners_m": 57.6,
+    "waler_perimeter_m": 53.88,
     "brackets_count": 20,
-    "packing_concrete_perimeter_m": 54.82,
-    "packing_concrete_total_m3": 5.848,
+    "packing_concrete_perimeter_m": 55.62,
+    "packing_concrete_total_m3": 5.936,
     "packing_concrete_segments": 28,
     "excavation_split_x_m": 15.7426,
     "excavation_depth_case_b_m": 2.75,
     "excavation_depth_case_a_m": 3.65,
-    "excavation_total_m3": 546.97,
+    "excavation_total_m3": 560.57,
     "excavation_stages": [
       {
         "id": "Excavation_Stage1_L1_0_to_-1.5m",
         "label": "Stage 1: L1 ดินถม + คอนกรีตเดิม (0.00 → -1.50 ม. เต็มบ่อ)",
         "z_top": 0,
         "z_bot": -1.5,
-        "area_m2": 165.44,
-        "vol_m3": 248.16
+        "area_m2": 170.01,
+        "vol_m3": 255.01
       },
       {
         "id": "Excavation_Stage2_L2_-1.5_to_-2.5m",
         "label": "Stage 2: L2 ดินเหนียวปนซิลท์ (-1.50 → -2.50 ม. เต็มบ่อ)",
         "z_top": -1.5,
         "z_bot": -2.5,
-        "area_m2": 165.44,
-        "vol_m3": 165.44
+        "area_m2": 170.01,
+        "vol_m3": 170.01
       },
       {
         "id": "Excavation_Stage3a_All_-2.5_to_-2.75m",
         "label": "Stage 3a: L3a ดินเหนียวอ่อน (-2.50 → -2.75 ม. ครบระดับ Case B / F20A)",
         "z_top": -2.5,
         "z_bot": -2.75,
-        "area_m2": 165.44,
-        "vol_m3": 41.36
+        "area_m2": 170.01,
+        "vol_m3": 42.5
       },
       {
         "id": "Excavation_Stage3b_CaseA_-2.75_to_-3.65m",
         "label": "Stage 3b: L3a โซนขวา Case A / F18A (-2.75 → -3.65 ม.)",
         "z_top": -2.75,
         "z_bot": -3.65,
-        "area_m2": 102.23,
-        "vol_m3": 92.01
+        "area_m2": 103.39,
+        "vol_m3": 93.05
       }
     ],
-    "strut_main_m": 12.94,
+    "strut_main_m": 13.14,
     "corner_brace_m": 25.62,
-    "strut_and_corner_m": 38.56,
+    "strut_and_corner_m": 38.76,
     "spreader_beam_m": 6,
-    "h350_total_m": 97.64,
-    "bracing_total_weight_ton": 17.95,
+    "h350_total_m": 98.64,
+    "bracing_total_weight_ton": 18.09,
     "jacks_count": 2,
-    "packing_concrete_gap_m3": 3.752,
+    "packing_concrete_gap_m3": 3.84,
     "packing_concrete_inweb_m3": 2.096,
     "packing_concrete_inweb_pockets": 20,
     "excavation_design_max_case_b_m": 2.9,
@@ -98,11 +101,12 @@
       "index": 1,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.76,
-      "y": -1.37
+      "x": 8.48,
+      "y": -1.467
     },
     {
       "id": "SP_S_002",
@@ -111,11 +115,12 @@
       "index": 2,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 9.16,
-      "y": -1.47
+      "x": 8.88,
+      "y": -1.573
     },
     {
       "id": "SP_S_003",
@@ -124,11 +129,12 @@
       "index": 3,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 9.56,
-      "y": -1.37
+      "x": 9.28,
+      "y": -1.467
     },
     {
       "id": "SP_S_004",
@@ -137,11 +143,12 @@
       "index": 4,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 9.96,
-      "y": -1.47
+      "x": 9.68,
+      "y": -1.573
     },
     {
       "id": "SP_S_005",
@@ -150,11 +157,12 @@
       "index": 5,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 10.36,
-      "y": -1.37
+      "x": 10.08,
+      "y": -1.467
     },
     {
       "id": "SP_S_006",
@@ -163,11 +171,12 @@
       "index": 6,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 10.76,
-      "y": -1.47
+      "x": 10.48,
+      "y": -1.573
     },
     {
       "id": "SP_S_007",
@@ -176,11 +185,12 @@
       "index": 7,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 11.16,
-      "y": -1.37
+      "x": 10.88,
+      "y": -1.467
     },
     {
       "id": "SP_S_008",
@@ -189,11 +199,12 @@
       "index": 8,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 11.56,
-      "y": -1.47
+      "x": 11.28,
+      "y": -1.573
     },
     {
       "id": "SP_S_009",
@@ -202,11 +213,12 @@
       "index": 9,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 11.96,
-      "y": -1.37
+      "x": 11.68,
+      "y": -1.467
     },
     {
       "id": "SP_S_010",
@@ -215,11 +227,12 @@
       "index": 10,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 12.36,
-      "y": -1.47
+      "x": 12.08,
+      "y": -1.573
     },
     {
       "id": "SP_S_011",
@@ -228,11 +241,12 @@
       "index": 11,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 12.76,
-      "y": -1.37
+      "x": 12.48,
+      "y": -1.467
     },
     {
       "id": "SP_S_012",
@@ -241,11 +255,12 @@
       "index": 12,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 13.16,
-      "y": -1.47
+      "x": 12.88,
+      "y": -1.573
     },
     {
       "id": "SP_S_013",
@@ -254,11 +269,12 @@
       "index": 13,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 13.56,
-      "y": -1.37
+      "x": 13.28,
+      "y": -1.467
     },
     {
       "id": "SP_S_014",
@@ -267,24 +283,26 @@
       "index": 14,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 13.96,
-      "y": -1.47
+      "x": 13.68,
+      "y": -1.573
     },
     {
       "id": "SP_S_015",
       "category": "sheetpile",
       "side": "South",
       "index": 15,
-      "case": "A",
+      "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
-      "depth_m": 13.5,
-      "weight_kg": 810,
-      "x": 14.36,
-      "y": -1.37
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 14.08,
+      "y": -1.467
     },
     {
       "id": "SP_S_016",
@@ -293,11 +311,12 @@
       "index": 16,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 14.76,
-      "y": -1.47
+      "x": 14.48,
+      "y": -1.573
     },
     {
       "id": "SP_S_017",
@@ -306,11 +325,12 @@
       "index": 17,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 15.16,
-      "y": -1.37
+      "x": 14.88,
+      "y": -1.467
     },
     {
       "id": "SP_S_018",
@@ -319,11 +339,12 @@
       "index": 18,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 15.56,
-      "y": -1.47
+      "x": 15.28,
+      "y": -1.573
     },
     {
       "id": "SP_S_019",
@@ -332,11 +353,12 @@
       "index": 19,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 15.96,
-      "y": -1.37
+      "x": 15.68,
+      "y": -1.467
     },
     {
       "id": "SP_S_020",
@@ -345,11 +367,12 @@
       "index": 20,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 16.36,
-      "y": -1.47
+      "x": 16.08,
+      "y": -1.573
     },
     {
       "id": "SP_S_021",
@@ -358,11 +381,12 @@
       "index": 21,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 16.76,
-      "y": -1.37
+      "x": 16.48,
+      "y": -1.467
     },
     {
       "id": "SP_S_022",
@@ -371,11 +395,12 @@
       "index": 22,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 17.16,
-      "y": -1.47
+      "x": 16.88,
+      "y": -1.573
     },
     {
       "id": "SP_S_023",
@@ -384,11 +409,12 @@
       "index": 23,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 17.56,
-      "y": -1.37
+      "x": 17.28,
+      "y": -1.467
     },
     {
       "id": "SP_S_024",
@@ -397,11 +423,12 @@
       "index": 24,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 17.96,
-      "y": -1.47
+      "x": 17.68,
+      "y": -1.573
     },
     {
       "id": "SP_S_025",
@@ -410,11 +437,12 @@
       "index": 25,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 18.36,
-      "y": -1.37
+      "x": 18.08,
+      "y": -1.467
     },
     {
       "id": "SP_S_026",
@@ -423,11 +451,12 @@
       "index": 26,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 18.76,
-      "y": -1.47
+      "x": 18.48,
+      "y": -1.573
     },
     {
       "id": "SP_S_027",
@@ -436,11 +465,12 @@
       "index": 27,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 19.16,
-      "y": -1.37
+      "x": 18.88,
+      "y": -1.467
     },
     {
       "id": "SP_S_028",
@@ -449,11 +479,12 @@
       "index": 28,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 19.56,
-      "y": -1.47
+      "x": 19.28,
+      "y": -1.573
     },
     {
       "id": "SP_S_029",
@@ -462,11 +493,12 @@
       "index": 29,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 19.96,
-      "y": -1.37
+      "x": 19.68,
+      "y": -1.467
     },
     {
       "id": "SP_S_030",
@@ -475,11 +507,12 @@
       "index": 30,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 20.36,
-      "y": -1.47
+      "x": 20.08,
+      "y": -1.573
     },
     {
       "id": "SP_S_031",
@@ -488,11 +521,12 @@
       "index": 31,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 20.76,
-      "y": -1.37
+      "x": 20.48,
+      "y": -1.467
     },
     {
       "id": "SP_S_032",
@@ -501,11 +535,12 @@
       "index": 32,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 21.16,
-      "y": -1.47
+      "x": 20.88,
+      "y": -1.573
     },
     {
       "id": "SP_S_033",
@@ -514,11 +549,12 @@
       "index": 33,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 21.56,
-      "y": -1.37
+      "x": 21.28,
+      "y": -1.467
     },
     {
       "id": "SP_S_034",
@@ -527,11 +563,12 @@
       "index": 34,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 21.96,
-      "y": -1.47
+      "x": 21.68,
+      "y": -1.573
     },
     {
       "id": "SP_S_035",
@@ -540,11 +577,12 @@
       "index": 35,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 22.36,
-      "y": -1.37
+      "x": 22.08,
+      "y": -1.467
     },
     {
       "id": "SP_S_036",
@@ -553,11 +591,12 @@
       "index": 36,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 22.76,
-      "y": -1.47
+      "x": 22.48,
+      "y": -1.573
     },
     {
       "id": "SP_S_037",
@@ -566,11 +605,12 @@
       "index": 37,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 23.16,
-      "y": -1.37
+      "x": 22.88,
+      "y": -1.467
     },
     {
       "id": "SP_S_038",
@@ -579,11 +619,12 @@
       "index": 38,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 23.56,
-      "y": -1.47
+      "x": 23.28,
+      "y": -1.573
     },
     {
       "id": "SP_S_039",
@@ -592,11 +633,12 @@
       "index": 39,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 23.96,
-      "y": -1.37
+      "x": 23.68,
+      "y": -1.467
     },
     {
       "id": "SP_S_040",
@@ -605,11 +647,12 @@
       "index": 40,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 24.36,
-      "y": -1.47
+      "x": 24.08,
+      "y": -1.573
     },
     {
       "id": "SP_S_041",
@@ -618,11 +661,12 @@
       "index": 41,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 24.76,
-      "y": -1.37
+      "x": 24.48,
+      "y": -1.467
     },
     {
       "id": "SP_S_042",
@@ -631,11 +675,12 @@
       "index": 42,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 25.16,
-      "y": -1.47
+      "x": 24.88,
+      "y": -1.573
     },
     {
       "id": "SP_S_043",
@@ -644,11 +689,12 @@
       "index": 43,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 25.56,
-      "y": -1.37
+      "x": 25.28,
+      "y": -1.467
     },
     {
       "id": "SP_S_044",
@@ -657,11 +703,12 @@
       "index": 44,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 25.96,
-      "y": -1.47
+      "x": 25.68,
+      "y": -1.573
     },
     {
       "id": "SP_S_045",
@@ -670,11 +717,12 @@
       "index": 45,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 26.36,
-      "y": -1.37
+      "x": 26.08,
+      "y": -1.467
     },
     {
       "id": "SP_S_046",
@@ -683,11 +731,12 @@
       "index": 46,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 26.76,
-      "y": -1.47
+      "x": 26.48,
+      "y": -1.573
     },
     {
       "id": "SP_S_047",
@@ -696,11 +745,26 @@
       "index": 47,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.16,
-      "y": -1.37
+      "x": 26.88,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_048",
+      "category": "sheetpile",
+      "side": "South",
+      "index": 48,
+      "case": "A",
+      "model": "JIS FSP-III Flat-Lip Corner (SP-3)",
+      "is_corner_lock": true,
+      "width_m": 0.4,
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.286,
+      "y": -1.573
     },
     {
       "id": "SP_N_001",
@@ -708,12 +772,13 @@
       "side": "North",
       "index": 1,
       "case": "B",
-      "model": "JIS FSP-III (SP-3)",
+      "model": "JIS FSP-III Flat-Lip Corner (SP-3)",
+      "is_corner_lock": true,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.76,
-      "y": 7.57
+      "x": 8.333,
+      "y": 7.673
     },
     {
       "id": "SP_N_002",
@@ -722,11 +787,12 @@
       "index": 2,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 9.16,
-      "y": 7.67
+      "x": 8.738,
+      "y": 7.567
     },
     {
       "id": "SP_N_003",
@@ -735,11 +801,12 @@
       "index": 3,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 9.56,
-      "y": 7.57
+      "x": 9.138,
+      "y": 7.673
     },
     {
       "id": "SP_N_004",
@@ -748,11 +815,12 @@
       "index": 4,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 9.96,
-      "y": 7.67
+      "x": 9.538,
+      "y": 7.567
     },
     {
       "id": "SP_N_005",
@@ -761,11 +829,12 @@
       "index": 5,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 10.36,
-      "y": 7.57
+      "x": 9.938,
+      "y": 7.673
     },
     {
       "id": "SP_N_006",
@@ -774,11 +843,12 @@
       "index": 6,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 10.76,
-      "y": 7.67
+      "x": 10.338,
+      "y": 7.567
     },
     {
       "id": "SP_N_007",
@@ -787,11 +857,12 @@
       "index": 7,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 11.16,
-      "y": 7.57
+      "x": 10.738,
+      "y": 7.673
     },
     {
       "id": "SP_N_008",
@@ -800,11 +871,12 @@
       "index": 8,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 11.56,
-      "y": 7.67
+      "x": 11.138,
+      "y": 7.567
     },
     {
       "id": "SP_N_009",
@@ -813,11 +885,12 @@
       "index": 9,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 11.96,
-      "y": 7.57
+      "x": 11.538,
+      "y": 7.673
     },
     {
       "id": "SP_N_010",
@@ -826,11 +899,12 @@
       "index": 10,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 12.36,
-      "y": 7.67
+      "x": 11.938,
+      "y": 7.567
     },
     {
       "id": "SP_N_011",
@@ -839,11 +913,12 @@
       "index": 11,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 12.76,
-      "y": 7.57
+      "x": 12.338,
+      "y": 7.673
     },
     {
       "id": "SP_N_012",
@@ -852,11 +927,12 @@
       "index": 12,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 13.16,
-      "y": 7.67
+      "x": 12.738,
+      "y": 7.567
     },
     {
       "id": "SP_N_013",
@@ -865,11 +941,12 @@
       "index": 13,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 13.56,
-      "y": 7.57
+      "x": 13.138,
+      "y": 7.673
     },
     {
       "id": "SP_N_014",
@@ -878,24 +955,26 @@
       "index": 14,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 13.96,
-      "y": 7.67
+      "x": 13.538,
+      "y": 7.567
     },
     {
       "id": "SP_N_015",
       "category": "sheetpile",
       "side": "North",
       "index": 15,
-      "case": "A",
+      "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
-      "depth_m": 13.5,
-      "weight_kg": 810,
-      "x": 14.36,
-      "y": 7.57
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 13.938,
+      "y": 7.673
     },
     {
       "id": "SP_N_016",
@@ -904,11 +983,12 @@
       "index": 16,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 14.76,
-      "y": 7.67
+      "x": 14.338,
+      "y": 7.567
     },
     {
       "id": "SP_N_017",
@@ -917,11 +997,12 @@
       "index": 17,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 15.16,
-      "y": 7.57
+      "x": 14.738,
+      "y": 7.673
     },
     {
       "id": "SP_N_018",
@@ -930,11 +1011,12 @@
       "index": 18,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 15.56,
-      "y": 7.67
+      "x": 15.138,
+      "y": 7.567
     },
     {
       "id": "SP_N_019",
@@ -943,11 +1025,12 @@
       "index": 19,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 15.96,
-      "y": 7.57
+      "x": 15.538,
+      "y": 7.673
     },
     {
       "id": "SP_N_020",
@@ -956,11 +1039,12 @@
       "index": 20,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 16.36,
-      "y": 7.67
+      "x": 15.938,
+      "y": 7.567
     },
     {
       "id": "SP_N_021",
@@ -969,11 +1053,12 @@
       "index": 21,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 16.76,
-      "y": 7.57
+      "x": 16.338,
+      "y": 7.673
     },
     {
       "id": "SP_N_022",
@@ -982,11 +1067,12 @@
       "index": 22,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 17.16,
-      "y": 7.67
+      "x": 16.738,
+      "y": 7.567
     },
     {
       "id": "SP_N_023",
@@ -995,11 +1081,12 @@
       "index": 23,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 17.56,
-      "y": 7.57
+      "x": 17.138,
+      "y": 7.673
     },
     {
       "id": "SP_N_024",
@@ -1008,11 +1095,12 @@
       "index": 24,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 17.96,
-      "y": 7.67
+      "x": 17.538,
+      "y": 7.567
     },
     {
       "id": "SP_N_025",
@@ -1021,11 +1109,12 @@
       "index": 25,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 18.36,
-      "y": 7.57
+      "x": 17.938,
+      "y": 7.673
     },
     {
       "id": "SP_N_026",
@@ -1034,11 +1123,12 @@
       "index": 26,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 18.76,
-      "y": 7.67
+      "x": 18.338,
+      "y": 7.567
     },
     {
       "id": "SP_N_027",
@@ -1047,11 +1137,12 @@
       "index": 27,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 19.16,
-      "y": 7.57
+      "x": 18.738,
+      "y": 7.673
     },
     {
       "id": "SP_N_028",
@@ -1060,11 +1151,12 @@
       "index": 28,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 19.56,
-      "y": 7.67
+      "x": 19.138,
+      "y": 7.567
     },
     {
       "id": "SP_N_029",
@@ -1073,11 +1165,12 @@
       "index": 29,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 19.96,
-      "y": 7.57
+      "x": 19.538,
+      "y": 7.673
     },
     {
       "id": "SP_N_030",
@@ -1086,11 +1179,12 @@
       "index": 30,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 20.36,
-      "y": 7.67
+      "x": 19.938,
+      "y": 7.567
     },
     {
       "id": "SP_N_031",
@@ -1099,11 +1193,12 @@
       "index": 31,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 20.76,
-      "y": 7.57
+      "x": 20.338,
+      "y": 7.673
     },
     {
       "id": "SP_N_032",
@@ -1112,11 +1207,12 @@
       "index": 32,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 21.16,
-      "y": 7.67
+      "x": 20.738,
+      "y": 7.567
     },
     {
       "id": "SP_N_033",
@@ -1125,11 +1221,12 @@
       "index": 33,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 21.56,
-      "y": 7.57
+      "x": 21.138,
+      "y": 7.673
     },
     {
       "id": "SP_N_034",
@@ -1138,11 +1235,12 @@
       "index": 34,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 21.96,
-      "y": 7.67
+      "x": 21.538,
+      "y": 7.567
     },
     {
       "id": "SP_N_035",
@@ -1151,11 +1249,12 @@
       "index": 35,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 22.36,
-      "y": 7.57
+      "x": 21.938,
+      "y": 7.673
     },
     {
       "id": "SP_N_036",
@@ -1164,11 +1263,12 @@
       "index": 36,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 22.76,
-      "y": 7.67
+      "x": 22.338,
+      "y": 7.567
     },
     {
       "id": "SP_N_037",
@@ -1177,11 +1277,12 @@
       "index": 37,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 23.16,
-      "y": 7.57
+      "x": 22.738,
+      "y": 7.673
     },
     {
       "id": "SP_N_038",
@@ -1190,11 +1291,12 @@
       "index": 38,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 23.56,
-      "y": 7.67
+      "x": 23.138,
+      "y": 7.567
     },
     {
       "id": "SP_N_039",
@@ -1203,11 +1305,12 @@
       "index": 39,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 23.96,
-      "y": 7.57
+      "x": 23.538,
+      "y": 7.673
     },
     {
       "id": "SP_N_040",
@@ -1216,11 +1319,12 @@
       "index": 40,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 24.36,
-      "y": 7.67
+      "x": 23.938,
+      "y": 7.567
     },
     {
       "id": "SP_N_041",
@@ -1229,11 +1333,12 @@
       "index": 41,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 24.76,
-      "y": 7.57
+      "x": 24.338,
+      "y": 7.673
     },
     {
       "id": "SP_N_042",
@@ -1242,11 +1347,12 @@
       "index": 42,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 25.16,
-      "y": 7.67
+      "x": 24.738,
+      "y": 7.567
     },
     {
       "id": "SP_N_043",
@@ -1255,11 +1361,12 @@
       "index": 43,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 25.56,
-      "y": 7.57
+      "x": 25.138,
+      "y": 7.673
     },
     {
       "id": "SP_N_044",
@@ -1268,11 +1375,12 @@
       "index": 44,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 25.96,
-      "y": 7.67
+      "x": 25.538,
+      "y": 7.567
     },
     {
       "id": "SP_N_045",
@@ -1281,11 +1389,12 @@
       "index": 45,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 26.36,
-      "y": 7.57
+      "x": 25.938,
+      "y": 7.673
     },
     {
       "id": "SP_N_046",
@@ -1294,11 +1403,12 @@
       "index": 46,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 26.76,
-      "y": 7.67
+      "x": 26.338,
+      "y": 7.567
     },
     {
       "id": "SP_N_047",
@@ -1307,11 +1417,26 @@
       "index": 47,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.16,
-      "y": 7.57
+      "x": 26.738,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_048",
+      "category": "sheetpile",
+      "side": "North",
+      "index": 48,
+      "case": "A",
+      "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
+      "width_m": 0.4,
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.138,
+      "y": 7.567
     },
     {
       "id": "SP_W_001",
@@ -1320,11 +1445,12 @@
       "index": 1,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": -1.1
+      "x": 8.191,
+      "y": -1.415
     },
     {
       "id": "SP_W_002",
@@ -1333,11 +1459,12 @@
       "index": 2,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": -0.7
+      "x": 8.085,
+      "y": -1.015
     },
     {
       "id": "SP_W_003",
@@ -1346,11 +1473,12 @@
       "index": 3,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": -0.3
+      "x": 8.191,
+      "y": -0.615
     },
     {
       "id": "SP_W_004",
@@ -1359,11 +1487,12 @@
       "index": 4,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 0.1
+      "x": 8.085,
+      "y": -0.215
     },
     {
       "id": "SP_W_005",
@@ -1372,11 +1501,12 @@
       "index": 5,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 0.5
+      "x": 8.191,
+      "y": 0.185
     },
     {
       "id": "SP_W_006",
@@ -1385,11 +1515,12 @@
       "index": 6,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 0.9
+      "x": 8.085,
+      "y": 0.585
     },
     {
       "id": "SP_W_007",
@@ -1398,11 +1529,12 @@
       "index": 7,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 1.3
+      "x": 8.191,
+      "y": 0.985
     },
     {
       "id": "SP_W_008",
@@ -1411,11 +1543,12 @@
       "index": 8,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 1.7
+      "x": 8.085,
+      "y": 1.385
     },
     {
       "id": "SP_W_009",
@@ -1424,11 +1557,12 @@
       "index": 9,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 2.1
+      "x": 8.191,
+      "y": 1.785
     },
     {
       "id": "SP_W_010",
@@ -1437,11 +1571,12 @@
       "index": 10,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 2.5
+      "x": 8.085,
+      "y": 2.185
     },
     {
       "id": "SP_W_011",
@@ -1450,11 +1585,12 @@
       "index": 11,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 2.9
+      "x": 8.191,
+      "y": 2.585
     },
     {
       "id": "SP_W_012",
@@ -1463,11 +1599,12 @@
       "index": 12,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 3.3
+      "x": 8.085,
+      "y": 2.985
     },
     {
       "id": "SP_W_013",
@@ -1476,11 +1613,12 @@
       "index": 13,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 3.7
+      "x": 8.191,
+      "y": 3.385
     },
     {
       "id": "SP_W_014",
@@ -1489,11 +1627,12 @@
       "index": 14,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 4.1
+      "x": 8.085,
+      "y": 3.785
     },
     {
       "id": "SP_W_015",
@@ -1502,11 +1641,12 @@
       "index": 15,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 4.5
+      "x": 8.191,
+      "y": 4.185
     },
     {
       "id": "SP_W_016",
@@ -1515,11 +1655,12 @@
       "index": 16,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 4.9
+      "x": 8.085,
+      "y": 4.585
     },
     {
       "id": "SP_W_017",
@@ -1528,11 +1669,12 @@
       "index": 17,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 5.3
+      "x": 8.191,
+      "y": 4.985
     },
     {
       "id": "SP_W_018",
@@ -1541,11 +1683,12 @@
       "index": 18,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 5.7
+      "x": 8.085,
+      "y": 5.385
     },
     {
       "id": "SP_W_019",
@@ -1554,11 +1697,12 @@
       "index": 19,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 6.1
+      "x": 8.191,
+      "y": 5.785
     },
     {
       "id": "SP_W_020",
@@ -1567,11 +1711,12 @@
       "index": 20,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 6.5
+      "x": 8.085,
+      "y": 6.185
     },
     {
       "id": "SP_W_021",
@@ -1580,11 +1725,12 @@
       "index": 21,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.39,
-      "y": 6.9
+      "x": 8.191,
+      "y": 6.585
     },
     {
       "id": "SP_W_022",
@@ -1593,11 +1739,40 @@
       "index": 22,
       "case": "B",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 12,
       "weight_kg": 720,
-      "x": 8.49,
-      "y": 7.3
+      "x": 8.085,
+      "y": 6.985
+    },
+    {
+      "id": "SP_W_023",
+      "category": "sheetpile",
+      "side": "West",
+      "index": 23,
+      "case": "B",
+      "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
+      "width_m": 0.4,
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 7.385
+    },
+    {
+      "id": "SP_W_024",
+      "category": "sheetpile",
+      "side": "West",
+      "index": 24,
+      "case": "B",
+      "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
+      "width_m": 0.4,
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.077,
+      "y": 7.826
     },
     {
       "id": "SP_E_001",
@@ -1606,11 +1781,12 @@
       "index": 1,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": -1.1
+      "x": 27.541,
+      "y": -1.725
     },
     {
       "id": "SP_E_002",
@@ -1619,11 +1795,12 @@
       "index": 2,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": -0.7
+      "x": 27.427,
+      "y": -1.285
     },
     {
       "id": "SP_E_003",
@@ -1632,11 +1809,12 @@
       "index": 3,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": -0.3
+      "x": 27.533,
+      "y": -0.884
     },
     {
       "id": "SP_E_004",
@@ -1645,11 +1823,12 @@
       "index": 4,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 0.1
+      "x": 27.427,
+      "y": -0.484
     },
     {
       "id": "SP_E_005",
@@ -1658,11 +1837,12 @@
       "index": 5,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 0.5
+      "x": 27.533,
+      "y": -0.084
     },
     {
       "id": "SP_E_006",
@@ -1671,11 +1851,12 @@
       "index": 6,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 0.9
+      "x": 27.427,
+      "y": 0.316
     },
     {
       "id": "SP_E_007",
@@ -1684,11 +1865,12 @@
       "index": 7,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 1.3
+      "x": 27.533,
+      "y": 0.716
     },
     {
       "id": "SP_E_008",
@@ -1697,11 +1879,12 @@
       "index": 8,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 1.7
+      "x": 27.427,
+      "y": 1.116
     },
     {
       "id": "SP_E_009",
@@ -1710,11 +1893,12 @@
       "index": 9,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 2.1
+      "x": 27.533,
+      "y": 1.516
     },
     {
       "id": "SP_E_010",
@@ -1723,11 +1907,12 @@
       "index": 10,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 2.5
+      "x": 27.427,
+      "y": 1.916
     },
     {
       "id": "SP_E_011",
@@ -1736,11 +1921,12 @@
       "index": 11,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 2.9
+      "x": 27.533,
+      "y": 2.315
     },
     {
       "id": "SP_E_012",
@@ -1749,11 +1935,12 @@
       "index": 12,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 3.3
+      "x": 27.427,
+      "y": 2.716
     },
     {
       "id": "SP_E_013",
@@ -1762,11 +1949,12 @@
       "index": 13,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 3.7
+      "x": 27.533,
+      "y": 3.116
     },
     {
       "id": "SP_E_014",
@@ -1775,11 +1963,12 @@
       "index": 14,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 4.1
+      "x": 27.427,
+      "y": 3.516
     },
     {
       "id": "SP_E_015",
@@ -1788,11 +1977,12 @@
       "index": 15,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 4.5
+      "x": 27.533,
+      "y": 3.916
     },
     {
       "id": "SP_E_016",
@@ -1801,11 +1991,12 @@
       "index": 16,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 4.9
+      "x": 27.427,
+      "y": 4.316
     },
     {
       "id": "SP_E_017",
@@ -1814,11 +2005,12 @@
       "index": 17,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 5.3
+      "x": 27.533,
+      "y": 4.716
     },
     {
       "id": "SP_E_018",
@@ -1827,11 +2019,12 @@
       "index": 18,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 5.7
+      "x": 27.427,
+      "y": 5.116
     },
     {
       "id": "SP_E_019",
@@ -1840,11 +2033,12 @@
       "index": 19,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 6.1
+      "x": 27.533,
+      "y": 5.516
     },
     {
       "id": "SP_E_020",
@@ -1853,11 +2047,12 @@
       "index": 20,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 6.5
+      "x": 27.427,
+      "y": 5.916
     },
     {
       "id": "SP_E_021",
@@ -1866,11 +2061,12 @@
       "index": 21,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.53,
-      "y": 6.9
+      "x": 27.533,
+      "y": 6.316
     },
     {
       "id": "SP_E_022",
@@ -1879,83 +2075,60 @@
       "index": 22,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.43,
-      "y": 7.3
+      "x": 27.427,
+      "y": 6.716
     },
     {
-      "id": "SP_C_SW",
+      "id": "SP_E_023",
       "category": "sheetpile",
-      "side": "Corner",
-      "index": 1,
-      "case": "B",
-      "model": "JIS FSP-III (SP-3)",
-      "width_m": 0.4,
-      "depth_m": 12,
-      "weight_kg": 720,
-      "x": 8.43,
-      "y": -1.4
-    },
-    {
-      "id": "SP_C_SE",
-      "category": "sheetpile",
-      "side": "Corner",
-      "index": 1,
+      "side": "East",
+      "index": 23,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.49,
-      "y": -1.4
+      "x": 27.533,
+      "y": 7.116
     },
     {
-      "id": "SP_C_NW",
+      "id": "SP_E_024",
       "category": "sheetpile",
-      "side": "Corner",
-      "index": 1,
-      "case": "B",
-      "model": "JIS FSP-III (SP-3)",
-      "width_m": 0.4,
-      "depth_m": 12,
-      "weight_kg": 720,
-      "x": 8.52,
-      "y": 7.54
-    },
-    {
-      "id": "SP_C_NE",
-      "category": "sheetpile",
-      "side": "Corner",
-      "index": 1,
+      "side": "East",
+      "index": 24,
       "case": "A",
       "model": "JIS FSP-III (SP-3)",
+      "is_corner_lock": false,
       "width_m": 0.4,
       "depth_m": 13.5,
       "weight_kg": 810,
-      "x": 27.4,
-      "y": 7.54
+      "x": 27.427,
+      "y": 7.516
     },
     {
       "id": "WALER_South",
       "category": "waler",
-      "length_m": 18.62
+      "length_m": 18.92
     },
     {
       "id": "WALER_West",
       "category": "waler",
-      "length_m": 7.92
+      "length_m": 8.02
     },
     {
       "id": "WALER_North",
       "category": "waler",
-      "length_m": 18.62
+      "length_m": 18.92
     },
     {
       "id": "WALER_East",
       "category": "waler",
-      "length_m": 7.92
+      "length_m": 8.02
     },
     {
       "id": "JACK_01_West",
@@ -1972,14 +2145,14 @@
     {
       "id": "STRUT_01_West",
       "category": "strut",
-      "length_m": 6.47,
+      "length_m": 6.57,
       "spreader_m": 3,
       "bars": 1
     },
     {
       "id": "STRUT_02_East",
       "category": "strut",
-      "length_m": 6.47,
+      "length_m": 6.57,
       "spreader_m": 3,
       "bars": 1
     },
@@ -2025,98 +2198,10 @@
       "category": "packing_concrete",
       "side": "South",
       "index": 1,
-      "length_m": 2.09,
-      "vol_m3": 0.2154,
+      "length_m": 2.121,
+      "vol_m3": 0.2194,
       "plugs": 2,
-      "vol_gap_m3": 0.1245,
-      "vol_inweb_m3": 0.0909
-    },
-    {
-      "id": "PC_S_02",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 2,
-      "length_m": 2.09,
-      "vol_m3": 0.2466,
-      "plugs": 3,
-      "vol_gap_m3": 0.1557,
-      "vol_inweb_m3": 0.0909
-    },
-    {
-      "id": "PC_S_03",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 3,
-      "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3,
-      "vol_gap_m3": 0.1557,
-      "vol_inweb_m3": 0
-    },
-    {
-      "id": "PC_S_04",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 4,
-      "length_m": 2.09,
-      "vol_m3": 0.2848,
-      "plugs": 2,
-      "vol_gap_m3": 0.1245,
-      "vol_inweb_m3": 0.1603
-    },
-    {
-      "id": "PC_S_05",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 5,
-      "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3,
-      "vol_gap_m3": 0.1557,
-      "vol_inweb_m3": 0
-    },
-    {
-      "id": "PC_S_06",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 6,
-      "length_m": 2.09,
-      "vol_m3": 0.2848,
-      "plugs": 2,
-      "vol_gap_m3": 0.1245,
-      "vol_inweb_m3": 0.1603
-    },
-    {
-      "id": "PC_S_07",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 7,
-      "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3,
-      "vol_gap_m3": 0.1557,
-      "vol_inweb_m3": 0
-    },
-    {
-      "id": "PC_S_08",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 8,
-      "length_m": 2.09,
-      "vol_m3": 0.2466,
-      "plugs": 3,
-      "vol_gap_m3": 0.1557,
-      "vol_inweb_m3": 0.0909
-    },
-    {
-      "id": "PC_S_09",
-      "category": "packing_concrete",
-      "side": "South",
-      "index": 9,
-      "length_m": 2.09,
-      "vol_m3": 0.2154,
-      "plugs": 2,
-      "vol_gap_m3": 0.1245,
+      "vol_gap_m3": 0.1285,
       "vol_inweb_m3": 0.0909
     },
     {
@@ -2124,10 +2209,21 @@
       "category": "packing_concrete",
       "side": "North",
       "index": 1,
-      "length_m": 2.09,
-      "vol_m3": 0.2154,
+      "length_m": 2.121,
+      "vol_m3": 0.2451,
       "plugs": 2,
-      "vol_gap_m3": 0.1245,
+      "vol_gap_m3": 0.1542,
+      "vol_inweb_m3": 0.0909
+    },
+    {
+      "id": "PC_S_02",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 2,
+      "length_m": 2.121,
+      "vol_m3": 0.2476,
+      "plugs": 3,
+      "vol_gap_m3": 0.1567,
       "vol_inweb_m3": 0.0909
     },
     {
@@ -2135,76 +2231,153 @@
       "category": "packing_concrete",
       "side": "North",
       "index": 2,
-      "length_m": 2.09,
-      "vol_m3": 0.2466,
+      "length_m": 2.121,
+      "vol_m3": 0.2476,
       "plugs": 3,
-      "vol_gap_m3": 0.1557,
+      "vol_gap_m3": 0.1567,
       "vol_inweb_m3": 0.0909
+    },
+    {
+      "id": "PC_S_03",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 3,
+      "length_m": 2.121,
+      "vol_m3": 0.1567,
+      "plugs": 3,
+      "vol_gap_m3": 0.1567,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_N_03",
       "category": "packing_concrete",
       "side": "North",
       "index": 3,
-      "length_m": 2.09,
-      "vol_m3": 0.1557,
-      "plugs": 3,
-      "vol_gap_m3": 0.1557,
+      "length_m": 2.121,
+      "vol_m3": 0.1255,
+      "plugs": 2,
+      "vol_gap_m3": 0.1255,
       "vol_inweb_m3": 0
+    },
+    {
+      "id": "PC_S_04",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 4,
+      "length_m": 2.121,
+      "vol_m3": 0.2858,
+      "plugs": 2,
+      "vol_gap_m3": 0.1255,
+      "vol_inweb_m3": 0.1603
     },
     {
       "id": "PC_N_04",
       "category": "packing_concrete",
       "side": "North",
       "index": 4,
-      "length_m": 2.09,
-      "vol_m3": 0.2848,
-      "plugs": 2,
-      "vol_gap_m3": 0.1245,
+      "length_m": 2.121,
+      "vol_m3": 0.317,
+      "plugs": 3,
+      "vol_gap_m3": 0.1567,
       "vol_inweb_m3": 0.1603
+    },
+    {
+      "id": "PC_S_05",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 5,
+      "length_m": 2.121,
+      "vol_m3": 0.1567,
+      "plugs": 3,
+      "vol_gap_m3": 0.1567,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_N_05",
       "category": "packing_concrete",
       "side": "North",
       "index": 5,
-      "length_m": 2.09,
-      "vol_m3": 0.1557,
+      "length_m": 2.121,
+      "vol_m3": 0.1567,
       "plugs": 3,
-      "vol_gap_m3": 0.1557,
+      "vol_gap_m3": 0.1567,
       "vol_inweb_m3": 0
+    },
+    {
+      "id": "PC_S_06",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 6,
+      "length_m": 2.121,
+      "vol_m3": 0.317,
+      "plugs": 3,
+      "vol_gap_m3": 0.1567,
+      "vol_inweb_m3": 0.1603
     },
     {
       "id": "PC_N_06",
       "category": "packing_concrete",
       "side": "North",
       "index": 6,
-      "length_m": 2.09,
-      "vol_m3": 0.2848,
+      "length_m": 2.121,
+      "vol_m3": 0.2858,
       "plugs": 2,
-      "vol_gap_m3": 0.1245,
+      "vol_gap_m3": 0.1255,
       "vol_inweb_m3": 0.1603
+    },
+    {
+      "id": "PC_S_07",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 7,
+      "length_m": 2.121,
+      "vol_m3": 0.1255,
+      "plugs": 2,
+      "vol_gap_m3": 0.1255,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_N_07",
       "category": "packing_concrete",
       "side": "North",
       "index": 7,
-      "length_m": 2.09,
-      "vol_m3": 0.1557,
+      "length_m": 2.121,
+      "vol_m3": 0.1567,
       "plugs": 3,
-      "vol_gap_m3": 0.1557,
+      "vol_gap_m3": 0.1567,
       "vol_inweb_m3": 0
+    },
+    {
+      "id": "PC_S_08",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 8,
+      "length_m": 2.121,
+      "vol_m3": 0.2476,
+      "plugs": 3,
+      "vol_gap_m3": 0.1567,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_N_08",
       "category": "packing_concrete",
       "side": "North",
       "index": 8,
-      "length_m": 2.09,
-      "vol_m3": 0.2466,
+      "length_m": 2.121,
+      "vol_m3": 0.2476,
       "plugs": 3,
-      "vol_gap_m3": 0.1557,
+      "vol_gap_m3": 0.1567,
+      "vol_inweb_m3": 0.0909
+    },
+    {
+      "id": "PC_S_09",
+      "category": "packing_concrete",
+      "side": "South",
+      "index": 9,
+      "length_m": 2.121,
+      "vol_m3": 0.2451,
+      "plugs": 2,
+      "vol_gap_m3": 0.1542,
       "vol_inweb_m3": 0.0909
     },
     {
@@ -2212,10 +2385,10 @@
       "category": "packing_concrete",
       "side": "North",
       "index": 9,
-      "length_m": 2.09,
-      "vol_m3": 0.2154,
+      "length_m": 2.121,
+      "vol_m3": 0.2194,
       "plugs": 2,
-      "vol_gap_m3": 0.1245,
+      "vol_gap_m3": 0.1285,
       "vol_inweb_m3": 0.0909
     },
     {
@@ -2223,54 +2396,10 @@
       "category": "packing_concrete",
       "side": "West",
       "index": 1,
-      "length_m": 1.72,
-      "vol_m3": 0.1449,
-      "plugs": 3,
-      "vol_gap_m3": 0.1449,
-      "vol_inweb_m3": 0
-    },
-    {
-      "id": "PC_W_02",
-      "category": "packing_concrete",
-      "side": "West",
-      "index": 2,
-      "length_m": 1.72,
-      "vol_m3": 0.2046,
+      "length_m": 1.744,
+      "vol_m3": 0.1143,
       "plugs": 2,
-      "vol_gap_m3": 0.1137,
-      "vol_inweb_m3": 0.0909
-    },
-    {
-      "id": "PC_W_03",
-      "category": "packing_concrete",
-      "side": "West",
-      "index": 3,
-      "length_m": 1.72,
-      "vol_m3": 0.2955,
-      "plugs": 2,
-      "vol_gap_m3": 0.1137,
-      "vol_inweb_m3": 0.1818
-    },
-    {
-      "id": "PC_W_04",
-      "category": "packing_concrete",
-      "side": "West",
-      "index": 4,
-      "length_m": 1.72,
-      "vol_m3": 0.2046,
-      "plugs": 2,
-      "vol_gap_m3": 0.1137,
-      "vol_inweb_m3": 0.0909
-    },
-    {
-      "id": "PC_W_05",
-      "category": "packing_concrete",
-      "side": "West",
-      "index": 5,
-      "length_m": 1.72,
-      "vol_m3": 0.1137,
-      "plugs": 2,
-      "vol_gap_m3": 0.1137,
+      "vol_gap_m3": 0.1143,
       "vol_inweb_m3": 0
     },
     {
@@ -2278,54 +2407,98 @@
       "category": "packing_concrete",
       "side": "East",
       "index": 1,
-      "length_m": 1.72,
-      "vol_m3": 0.1449,
-      "plugs": 3,
-      "vol_gap_m3": 0.1449,
+      "length_m": 1.744,
+      "vol_m3": 0.1143,
+      "plugs": 2,
+      "vol_gap_m3": 0.1143,
       "vol_inweb_m3": 0
+    },
+    {
+      "id": "PC_W_02",
+      "category": "packing_concrete",
+      "side": "West",
+      "index": 2,
+      "length_m": 1.744,
+      "vol_m3": 0.2052,
+      "plugs": 2,
+      "vol_gap_m3": 0.1143,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_E_02",
       "category": "packing_concrete",
       "side": "East",
       "index": 2,
-      "length_m": 1.72,
-      "vol_m3": 0.2046,
+      "length_m": 1.744,
+      "vol_m3": 0.2052,
       "plugs": 2,
-      "vol_gap_m3": 0.1137,
+      "vol_gap_m3": 0.1143,
       "vol_inweb_m3": 0.0909
+    },
+    {
+      "id": "PC_W_03",
+      "category": "packing_concrete",
+      "side": "West",
+      "index": 3,
+      "length_m": 1.744,
+      "vol_m3": 0.3273,
+      "plugs": 3,
+      "vol_gap_m3": 0.1455,
+      "vol_inweb_m3": 0.1818
     },
     {
       "id": "PC_E_03",
       "category": "packing_concrete",
       "side": "East",
       "index": 3,
-      "length_m": 1.72,
-      "vol_m3": 0.2955,
-      "plugs": 2,
-      "vol_gap_m3": 0.1137,
+      "length_m": 1.744,
+      "vol_m3": 0.3273,
+      "plugs": 3,
+      "vol_gap_m3": 0.1455,
       "vol_inweb_m3": 0.1818
+    },
+    {
+      "id": "PC_W_04",
+      "category": "packing_concrete",
+      "side": "West",
+      "index": 4,
+      "length_m": 1.744,
+      "vol_m3": 0.2052,
+      "plugs": 2,
+      "vol_gap_m3": 0.1143,
+      "vol_inweb_m3": 0.0909
     },
     {
       "id": "PC_E_04",
       "category": "packing_concrete",
       "side": "East",
       "index": 4,
-      "length_m": 1.72,
-      "vol_m3": 0.2046,
+      "length_m": 1.744,
+      "vol_m3": 0.2052,
       "plugs": 2,
-      "vol_gap_m3": 0.1137,
+      "vol_gap_m3": 0.1143,
       "vol_inweb_m3": 0.0909
+    },
+    {
+      "id": "PC_W_05",
+      "category": "packing_concrete",
+      "side": "West",
+      "index": 5,
+      "length_m": 1.744,
+      "vol_m3": 0.1143,
+      "plugs": 2,
+      "vol_gap_m3": 0.1143,
+      "vol_inweb_m3": 0
     },
     {
       "id": "PC_E_05",
       "category": "packing_concrete",
       "side": "East",
       "index": 5,
-      "length_m": 1.72,
-      "vol_m3": 0.1137,
+      "length_m": 1.744,
+      "vol_m3": 0.1143,
       "plugs": 2,
-      "vol_gap_m3": 0.1137,
+      "vol_gap_m3": 0.1143,
       "vol_inweb_m3": 0
     }
   ]
