@@ -1508,8 +1508,8 @@
             ? `background-color:${st.bg};color:${st.color};font-weight:${st.bold ? 700 : 400};`
             : 'background-color:#FFFFFF;color:#1E293B;';
           const taStyle = isStatusCol
-            ? `color:${st.color};font-weight:${st.bold ? 700 : 400};`
-            : 'color:#1E293B;';
+            ? `color:${st.color};font-weight:${st.bold ? 700 : 400};min-height:18px;`
+            : 'color:#1E293B;min-height:18px;';
           return `
             <td class="border border-slate-300 px-1.5 py-1 text-[10.5px] align-middle ${isCenterCol ? 'text-center' : 'text-left'}" style="${tdStyle}" ${isStatusCol ? 'data-cz-status-td="1"' : ''}>
               <textarea rows="1" data-cz-cell="${rIdx}:${cIdx}" ${isStatusCol ? 'data-cz-status-cell="1"' : ''} style="${taStyle}" class="w-full bg-transparent ${isCenterCol ? 'text-center' : 'text-left'} text-[10.5px] leading-snug outline-none resize-none overflow-hidden py-0">${esc(val)}</textarea>
@@ -2438,12 +2438,19 @@
       root.querySelectorAll('[data-cz-group]').forEach((inp) => {
         inp.oninput = (e) => { cfg.conzolTable.rows[parseInt(inp.dataset.czGroup, 10)].label = e.target.value; saveCfg(cfg, { conzol: true }); };
       });
-      root.querySelectorAll('[data-cz-cell]').forEach((ta) => {
+      const autoResizeCz = (ta) => {
+        if (!ta) return;
         ta.style.height = 'auto';
-        ta.style.height = ta.scrollHeight + 'px';
+        if (ta.scrollHeight > 0) {
+          ta.style.height = Math.max(18, ta.scrollHeight) + 'px';
+        } else {
+          ta.style.height = '';
+        }
+      };
+      root.querySelectorAll('[data-cz-cell]').forEach((ta) => {
+        autoResizeCz(ta);
         ta.oninput = (e) => {
-          ta.style.height = 'auto';
-          ta.style.height = ta.scrollHeight + 'px';
+          autoResizeCz(ta);
           const [rIdx, cIdx] = ta.dataset.czCell.split(':').map(Number);
           if (cfg.conzolTable.rows[rIdx]?.cells) cfg.conzolTable.rows[rIdx].cells[cIdx] = e.target.value;
           if (ta.dataset.czStatusCell === '1') {
@@ -2459,6 +2466,9 @@
           }
           saveCfg(cfg, { conzol: true });
         };
+      });
+      requestAnimationFrame(() => {
+        root.querySelectorAll('[data-cz-cell]').forEach(autoResizeCz);
       });
       root.querySelectorAll('[data-cz-del]').forEach((btn) => {
         btn.onclick = () => {
@@ -2911,8 +2921,8 @@
       }
     }
 
-    draw();
     root.classList.remove('hidden');
+    draw();
     syncSharedSignaturesFromSupabase(cfg, () => {
       if (!root.classList.contains('hidden')) draw();
     });
