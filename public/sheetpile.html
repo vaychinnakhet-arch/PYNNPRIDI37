@@ -30,7 +30,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="html-to-image.min.js?v=20261128"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script defer src="sheetpile_report_studio.js?v=20261201_v4"></script>
+    <script defer src="sheetpile_report_studio.js?v=20261202_v5"></script>
     <script type="importmap">
       {
         "imports": {
@@ -316,10 +316,12 @@
         display: none !important;
       }
       @media print {
-        @page { size: A4 portrait; margin: 5mm; }
+        @page { size: A4 portrait; margin: 4mm; }
         html, body {
           height: auto !important;
           width: auto !important;
+          margin: 0 !important;
+          padding: 0 !important;
           overflow: visible !important;
           background: #FFFFFF !important;
           -webkit-print-color-adjust: exact !important;
@@ -343,11 +345,12 @@
           zoom: 1 !important;
           width: 200mm !important;
           max-width: 200mm !important;
-          height: 285mm !important;
-          max-height: 285mm !important;
-          padding: 3.5mm 4.5mm !important;
+          min-height: 0 !important;
+          height: 284mm !important;
+          max-height: 284mm !important;
+          padding: 3mm 4mm !important;
           margin: 0 auto !important;
-          border: none !important;
+          border: 1px solid #0F172A !important;
           box-shadow: none !important;
           overflow: hidden !important;
           box-sizing: border-box !important;
@@ -356,9 +359,12 @@
           page-break-inside: avoid !important;
           break-inside: avoid !important;
         }
-        .sp-a4-page:last-child {
+        .sp-a4-page:last-of-type {
           page-break-after: auto !important;
           break-after: auto !important;
+        }
+        .sp-photo-slot, .sp-photo-img-box {
+          min-height: 0 !important;
         }
       }
       /* Full-Viewport App Shell */

@@ -152,11 +152,11 @@
       const raw = localStorage.getItem(CONFIG_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        // Auto-migrate legacy v1 (142×13.5m) or v2 (52 Case B / 97.64m H-350 / 5.85m3 PC) material list to expanded v3 (144 pcs / 98.64m / 5.94m3)
+        // Auto-migrate legacy v1 (142×13.5m) or v2 (52 Case B / 54.5m or 97.64m H-350) material list to expanded v3 (144 pcs / 98.64m / 5.94m3)
         const parsedMats = parsed.materials;
         const isLegacyMat = Array.isArray(parsedMats) && (
           (parsedMats[0]?.label === 'แผ่น Sheet Pile ยาว 13.50 ม.' && Number(parsedMats[0]?.count) === 142) ||
-          (Number(parsedMats[1]?.count) === 52 && Number(parsedMats[2]?.count) === 97.64)
+          (Number(parsedMats[1]?.count) === 52 && (Number(parsedMats[2]?.count) === 97.64 || Number(parsedMats[2]?.count) === 54.5))
         );
         merged = {
           ...merged,
@@ -662,23 +662,23 @@
       ];
 
       return `
-        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-5 sm:p-6 text-[#0F172A] flex flex-col justify-between" style="font-family:'Sarabun','Prompt',sans-serif;min-height:291mm;box-sizing:border-box;">
+        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-4 sm:p-5 text-[#0F172A] flex flex-col justify-between" style="font-family:'Sarabun','Prompt',sans-serif;min-height:284mm;box-sizing:border-box;">
           <div>
           <!-- SANSIRI Logo & Header -->
-          <div class="flex flex-col items-center justify-center mb-1.5">
-            <img src="Logo/png/Sansiri-logo-en-black.png" alt="SANSIRI" style="height:22px;width:auto;display:block;margin-bottom:4px;" onerror="this.style.display='none'" />
+          <div class="flex flex-col items-center justify-center mb-1">
+            <img src="Logo/png/Sansiri-logo-en-black.png" alt="SANSIRI" style="height:20px;width:auto;display:block;margin-bottom:2px;" onerror="this.style.display='none'" />
             <div class="flex items-center justify-center gap-1 text-xs font-bold text-slate-900">
               <span>โครงการ</span>
               <input type="text" data-cfg="projectName" value="${esc(cfg.projectName)}" class="border-b border-dashed border-slate-400 font-black text-center px-1 text-slate-900 bg-transparent outline-none w-44" />
             </div>
-            <div class="w-full max-w-sm mt-1 border-2 border-slate-900 rounded-md py-0.5 px-3 text-center bg-white">
-              <h1 class="text-sm font-bold text-slate-900">รายงานการทำงานประจำวัน</h1>
+            <div class="w-full max-w-sm mt-0.5 border-2 border-slate-900 rounded-md py-0.5 px-3 text-center bg-white">
+              <h1 class="text-sm font-bold text-slate-900 leading-tight">รายงานการทำงานประจำวัน</h1>
             </div>
           </div>
 
           <!-- Top Information Strip + Dual 24h Weather Clocks -->
-          <div class="border border-slate-900 text-[11px] mb-1.5 bg-white leading-normal">
-            <div class="p-1.5 space-y-1">
+          <div class="border border-slate-900 text-[11px] mb-1 bg-white leading-snug">
+            <div class="p-1.5 space-y-0.5">
               <div class="flex justify-between items-center gap-2">
                 <div class="flex items-center gap-1">
                   <span class="font-bold shrink-0">ถึง :</span>
@@ -872,12 +872,12 @@
           </div>
 
           <!-- 3-Column Manpower & Machinery -->
-          <div class="grid grid-cols-3 gap-2 border border-slate-900 p-1.5 mb-1.5 bg-white text-[10px]">
+          <div class="grid grid-cols-3 gap-2 border border-slate-900 p-1.5 mb-1 bg-white text-[10px]">
             <div class="border-r border-slate-300 pr-1.5 flex flex-col justify-between">
               <div>
                 <div class="font-bold border-b border-slate-900 pb-0.5 mb-0.5 text-[10.5px]">1. เจ้าหน้าที่บริหาร / โครงการ</div>
                 ${cfg.manpower.mgmt.map((m, idx) => `
-                  <div class="flex items-center justify-between py-0.5 border-b border-slate-200">
+                  <div class="flex items-center justify-between py-[1.5px] border-b border-slate-200 leading-tight">
                     <div class="flex items-center gap-0.5 flex-1 mr-1 min-w-0">
                       <span class="text-slate-500">${idx + 1}.</span>
                       <input type="text" data-mp="mgmt:${idx}:label" value="${esc(m.label)}" class="w-full bg-transparent outline-none truncate" />
@@ -889,7 +889,7 @@
                   </div>
                 `).join('')}
               </div>
-              <div class="flex justify-between items-center pt-1 mt-1 border-t border-slate-900 font-bold">
+              <div class="flex justify-between items-center pt-0.5 mt-0.5 border-t border-slate-900 font-bold">
                 <span>รวม</span><span><span class="font-mono text-xs">${sumMgmt}</span> คน</span>
               </div>
             </div>
@@ -898,7 +898,7 @@
               <div>
                 <div class="font-bold border-b border-slate-900 pb-0.5 mb-0.5 text-[10.5px]">2. ช่าง / ผู้รับเหมา / คนงาน</div>
                 ${cfg.manpower.workers.map((w, idx) => `
-                  <div class="flex items-center justify-between py-0.5 border-b border-slate-200">
+                  <div class="flex items-center justify-between py-[1.5px] border-b border-slate-200 leading-tight">
                     <div class="flex items-center gap-0.5 flex-1 mr-1 min-w-0">
                       <span class="text-slate-500">${idx + 1}.</span>
                       <input type="text" data-mp="workers:${idx}:label" value="${esc(w.label)}" class="w-full bg-transparent outline-none truncate" />
@@ -910,7 +910,7 @@
                   </div>
                 `).join('')}
               </div>
-              <div class="flex justify-between items-center pt-1 mt-1 border-t border-slate-900 font-bold">
+              <div class="flex justify-between items-center pt-0.5 mt-0.5 border-t border-slate-900 font-bold">
                 <span>รวม</span><span><span class="font-mono text-xs">${sumWorkers}</span> คน</span>
               </div>
             </div>
@@ -919,7 +919,7 @@
               <div>
                 <div class="font-bold border-b border-slate-900 pb-0.5 mb-0.5 text-[10.5px]">3. เครื่องจักร / ยานพาหนะ</div>
                 ${cfg.manpower.machinery.map((m, idx) => `
-                  <div class="flex items-center justify-between py-0.5 border-b border-slate-200">
+                  <div class="flex items-center justify-between py-[1.5px] border-b border-slate-200 leading-tight">
                     <div class="flex items-center gap-0.5 flex-1 mr-1 min-w-0">
                       <span class="text-slate-500">${idx + 1}.</span>
                       <input type="text" data-mp="machinery:${idx}:label" value="${esc(m.label)}" class="w-full bg-transparent outline-none truncate" />
@@ -931,28 +931,28 @@
                   </div>
                 `).join('')}
               </div>
-              <div class="flex justify-between items-center pt-1 mt-1 border-t border-slate-900 font-bold">
+              <div class="flex justify-between items-center pt-0.5 mt-0.5 border-t border-slate-900 font-bold">
                 <span>รวม</span><span><span class="font-mono text-xs">${sumMachinery}</span> รายการ</span>
               </div>
             </div>
           </div>
 
           <!-- Problems & Materials on-site -->
-          <div class="grid grid-cols-2 gap-2 border border-slate-900 p-1.5 mb-1.5 text-[10.5px] bg-white">
+          <div class="grid grid-cols-2 gap-2 border border-slate-900 p-1.5 mb-1 text-[10px] bg-white">
             <div class="border-r border-slate-300 pr-1.5 flex flex-col justify-between gap-1">
               <div>
                 <span class="font-bold block mb-0.5">ปัญหาและอุปสรรค :</span>
-                <textarea data-cfg="obstacles" rows="2" class="w-full border border-slate-400 bg-white p-1 text-[10.5px] leading-tight outline-none resize-none">${esc(cfg.obstacles)}</textarea>
+                <textarea data-cfg="obstacles" rows="2" class="w-full border border-slate-400 bg-white p-1 text-[10px] leading-tight outline-none resize-none">${esc(cfg.obstacles)}</textarea>
               </div>
               <div>
                 <span class="font-bold block mb-0.5">วิธีการแก้ไข :</span>
-                <textarea data-cfg="solutions" rows="2" class="w-full border border-slate-400 bg-white p-1 text-[10.5px] leading-tight outline-none resize-none">${esc(cfg.solutions)}</textarea>
+                <textarea data-cfg="solutions" rows="2" class="w-full border border-slate-400 bg-white p-1 text-[10px] leading-tight outline-none resize-none">${esc(cfg.solutions)}</textarea>
               </div>
             </div>
             <div class="pl-1">
               <span class="font-bold block mb-0.5">วัสดุ on-site :</span>
               ${cfg.materials.map((mat, idx) => `
-                <div class="flex items-center justify-between py-0.5 border-b border-slate-200 text-[10px]">
+                <div class="flex items-center justify-between py-[1.5px] border-b border-slate-200 text-[9.5px] leading-tight">
                   <div class="flex items-center gap-0.5 flex-1 mr-1 min-w-0">
                     <span class="text-slate-500">${idx + 1}.</span>
                     <input type="text" data-mat="${idx}:label" value="${esc(mat.label)}" class="w-full bg-transparent outline-none truncate" />
@@ -967,17 +967,17 @@
           </div>
 
           <!-- Dual Signatures (Exact Sansiri Form + Image Upload) -->
-          <div class="grid grid-cols-2 border border-slate-900 text-[10.5px] p-1.5 bg-white">
+          <div class="grid grid-cols-2 border border-slate-900 text-[10px] p-1.5 bg-white leading-snug">
             <div class="border-r border-slate-900 pr-2 space-y-0.5">
               <div class="flex items-center gap-1">
                 <span class="font-bold shrink-0">รายงานโดย :</span>
-                <input type="text" data-cfg="authorCompany" value="${esc(cfg.authorCompany)}" class="bg-transparent outline-none w-56 text-[10.5px]" />
+                <input type="text" data-cfg="authorCompany" value="${esc(cfg.authorCompany)}" class="bg-transparent outline-none w-56 text-[10px]" />
               </div>
-              <div class="pt-0.5 flex items-center justify-between gap-1">
+              <div class="flex items-center justify-between gap-1">
                 <div class="flex items-center gap-2 flex-1">
                   <span class="font-bold shrink-0">ลายเซ็น :</span>
-                  <div class="inline-flex items-center justify-center min-h-[32px] min-w-[115px] border-b border-slate-400">
-                    ${cfg.authorSignatureImg ? `<img src="${cfg.authorSignatureImg}" alt="ลายเซ็น" class="max-h-8 max-w-[120px] object-contain" />` : `<span class="italic font-serif text-slate-700 text-xs px-2">${esc(cfg.author)}</span>`}
+                  <div class="inline-flex items-center justify-center min-h-[26px] min-w-[115px] border-b border-slate-400">
+                    ${cfg.authorSignatureImg ? `<img src="${cfg.authorSignatureImg}" alt="ลายเซ็น" class="max-h-7 max-w-[120px] object-contain" />` : `<span class="italic font-serif text-slate-700 text-xs px-2">${esc(cfg.author)}</span>`}
                   </div>
                 </div>
                 <div class="no-print flex items-center gap-1 shrink-0">
@@ -995,13 +995,13 @@
             <div class="pl-2 space-y-0.5">
               <div class="flex items-center gap-1">
                 <span class="font-bold shrink-0">ทบทวนโดย :</span>
-                <input type="text" data-cfg="reviewerCompany" value="${esc(cfg.reviewerCompany)}" class="bg-transparent outline-none w-56 text-[10.5px]" />
+                <input type="text" data-cfg="reviewerCompany" value="${esc(cfg.reviewerCompany)}" class="bg-transparent outline-none w-56 text-[10px]" />
               </div>
-              <div class="pt-0.5 flex items-center justify-between gap-1">
+              <div class="flex items-center justify-between gap-1">
                 <div class="flex items-center gap-2 flex-1">
                   <span class="font-bold shrink-0">ลายเซ็น :</span>
-                  <div class="inline-flex items-center justify-center min-h-[32px] min-w-[115px] border-b border-slate-400">
-                    ${cfg.reviewerSignatureImg ? `<img src="${cfg.reviewerSignatureImg}" alt="ลายเซ็น" class="max-h-8 max-w-[120px] object-contain" />` : `<span class="italic font-serif text-blue-700 text-xs px-2">${esc(cfg.reviewer)}</span>`}
+                  <div class="inline-flex items-center justify-center min-h-[26px] min-w-[115px] border-b border-slate-400">
+                    ${cfg.reviewerSignatureImg ? `<img src="${cfg.reviewerSignatureImg}" alt="ลายเซ็น" class="max-h-7 max-w-[120px] object-contain" />` : `<span class="italic font-serif text-blue-700 text-xs px-2">${esc(cfg.reviewer)}</span>`}
                   </div>
                 </div>
                 <div class="no-print flex items-center gap-1 shrink-0">
@@ -1017,7 +1017,7 @@
             </div>
           </div>
           </div>
-          <div class="mt-2 pt-1.5 border-t border-slate-300 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+          <div class="mt-1 pt-1 border-t border-slate-300 flex items-center justify-between text-[9.5px] text-slate-500 font-mono shrink-0">
             <span>รายงานการทำงานประจำวัน · งานป้องกันดิน Sheet Pile &amp; งานขุดดิน · โครงการ ${esc(cfg.projectName)}</span>
             <span>หน้า 1 / 4</span>
           </div>
@@ -1032,8 +1032,8 @@
       const hasViews = ['top', 'iso', 'pit'].some((k) => mv[k]?.dataUrl);
 
       return `
-        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-6 sm:p-7 text-[#1D2B45] flex flex-col justify-between" style="min-height:291mm;box-sizing:border-box;">
-          <div class="space-y-3.5">
+        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-5 sm:p-6 text-[#1D2B45] flex flex-col justify-between" style="min-height:284mm;box-sizing:border-box;">
+          <div class="space-y-3">
           <div class="flex items-start justify-between gap-4 border-b-2 border-[#1D2B45] pb-2">
             <div class="min-w-0">
               <img src="Logo/png/Sansiri-logo-en-black.png" alt="Sansiri" style="height:18px;width:auto;display:block;margin-bottom:5px;" onerror="this.style.display='none'" />
@@ -1201,7 +1201,7 @@
     function renderPage3() {
       const dateFull = formatThaiDateFull(cfg.date);
       return `
-        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-5 sm:p-6 text-[#0F172A] flex flex-col" style="font-family:'Sarabun','Prompt',sans-serif;min-height:291mm;box-sizing:border-box;">
+        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-5 sm:p-6 text-[#0F172A] flex flex-col" style="font-family:'Sarabun','Prompt',sans-serif;min-height:284mm;box-sizing:border-box;">
           <div class="flex items-start justify-between border-b-2 border-slate-900 pb-2 shrink-0">
             <div>
               <img src="Logo/png/Sansiri-logo-en-black.png" alt="SANSIRI" style="height:18px;width:auto;display:block;margin-bottom:4px;" onerror="this.style.display='none'" />
@@ -1214,10 +1214,10 @@
             </div>
           </div>
 
-          <div class="mt-3 flex-1 grid grid-cols-2 grid-rows-3 gap-3" style="min-height:0;">
+          <div class="mt-2.5 flex-1 grid grid-cols-2 grid-rows-3 gap-2.5" style="min-height:0;">
             ${photos.map((slot) => `
-              <div class="border border-slate-900 bg-white flex flex-col overflow-hidden" style="min-height:270px;">
-                <div class="relative flex-1 bg-[#F8FAFC] flex items-center justify-center overflow-hidden border-b border-slate-300" style="min-height:218px;">
+              <div class="sp-photo-slot border border-slate-900 bg-white flex flex-col overflow-hidden" style="min-height:255px;">
+                <div class="sp-photo-img-box relative flex-1 bg-[#F8FAFC] flex items-center justify-center overflow-hidden border-b border-slate-300" style="min-height:205px;">
                   ${slot.dataUrl ? `
                     <img src="${slot.dataUrl}" alt="${esc(slot.caption)}" class="w-full h-full object-cover block" />
                     <button id="sp-photo-del-${slot.id}" type="button" class="no-print absolute top-1.5 right-1.5 bg-white/95 border border-slate-900 rounded px-1.5 py-0.5 text-[10px] font-bold text-rose-600 cursor-pointer shadow-sm">ลบ</button>
@@ -1355,7 +1355,7 @@
           `);
 
       return `
-        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-5 sm:p-6 text-[#0F172A] flex flex-col" style="font-family:'Sarabun','Prompt',sans-serif;min-height:291mm;box-sizing:border-box;">
+        <article class="sp-a4-page max-w-[210mm] mx-auto bg-white border border-slate-900 shadow-lg p-5 sm:p-6 text-[#0F172A] flex flex-col" style="font-family:'Sarabun','Prompt',sans-serif;min-height:284mm;box-sizing:border-box;">
           <div class="border border-slate-800 p-4 flex-1 flex flex-col justify-between" style="min-height:0;box-sizing:border-box;">
             <div class="flex flex-col items-center justify-center mb-2 shrink-0">
               <img src="Logo/png/Sansiri-logo-en-black.png" alt="SANSIRI" style="height:20px;width:auto;display:block;margin-bottom:4px;" onerror="this.style.display='none'" />
