@@ -2983,27 +2983,48 @@
         const colHeader = String(colName || '');
         const isStatusCol = /status|สถานะ/i.test(colHeader);
         const isCenterCol = cIdx === 0 || isStatusCol;
-        const upperVal = val.trim().toUpperCase();
+        const upperVal = val.trim().toUpperCase().replace(/\s+/g, ' ');
 
-        let cellBg = 'bg-white';
-        let textStyle = 'text-slate-800';
-        if (isStatusCol) {
-          if (upperVal === 'AP' || upperVal === 'APN' || upperVal === 'APPROVED' || upperVal.includes('อนุมัติ')) {
-            cellBg = 'bg-[#e2efda]';
-            textStyle = 'text-[#375623] font-bold';
-          } else if (upperVal === 'R' || upperVal === 'REJECT' || upperVal.includes('แก้')) {
-            cellBg = 'bg-rose-50';
-            textStyle = 'text-rose-700 font-bold';
+        let stBg = '#FFFFFF';
+        let stColor = '#1E293B';
+        let stBold = false;
+        if (isStatusCol && upperVal) {
+          if (
+            upperVal === 'NP' || upperVal === 'NA' || upperVal === 'N/A' || upperVal === 'NAP' || upperVal === 'R' || upperVal === 'RR' || upperVal === 'R&R' ||
+            upperVal.startsWith('NOT APPROV') || upperVal.includes('REJECT') || upperVal.includes('REVISE') ||
+            upperVal.includes('ไม่อนุมัติ') || upperVal.includes('ไม่ผ่าน') || upperVal.includes('แก้ไข') || upperVal.includes('ส่งกลับ')
+          ) {
+            stBg = '#FEE2E2'; stColor = '#B91C1C'; stBold = true;
+          } else if (
+            upperVal === 'APN' || upperVal === 'AAN' || upperVal === 'AN' || upperVal === 'AP/N' || upperVal === 'AP-N' || upperVal === 'AP(N)' ||
+            upperVal.includes('AS NOTE') || upperVal.includes('WITH COMMENT') || upperVal.includes('ตามหมายเหตุ') || upperVal.includes('มีเงื่อนไข')
+          ) {
+            stBg = '#FEF3C7'; stColor = '#B45309'; stBold = true;
+          } else if (
+            upperVal === 'AP' || upperVal === 'APP' || upperVal === 'APPROVE' || upperVal === 'APPROVED' ||
+            upperVal.includes('อนุมัติ') || upperVal === 'PASS' || upperVal === 'OK'
+          ) {
+            stBg = '#DCFCE7'; stColor = '#166534'; stBold = true;
+          } else if (
+            upperVal === 'UR' || upperVal === 'RV' || upperVal === 'PENDING' || upperVal === 'WAIT' || upperVal === 'SUBMIT' ||
+            upperVal.includes('REVIEW') || upperVal.includes('รอตรวจ') || upperVal.includes('รอพิจารณา')
+          ) {
+            stBg = '#E0F2FE'; stColor = '#0369A1'; stBold = true;
           } else {
-            cellBg = 'bg-[#e2efda]/60';
-            textStyle = 'text-[#375623] font-bold';
+            stBg = '#F8FAFC'; stColor = '#334155'; stBold = true;
           }
         }
+        const tdStyle = isStatusCol
+          ? `background-color:${stBg};color:${stColor};font-weight:${stBold ? 700 : 400};`
+          : 'background-color:#FFFFFF;color:#1E293B;';
+        const taStyle = isStatusCol
+          ? `color:${stColor};font-weight:${stBold ? 700 : 400};`
+          : 'color:#1E293B;';
 
         return `
-          <td class="border border-slate-300 ${cellBg} ${textStyle} px-1.5 py-1 text-[10.5px] align-middle ${isCenterCol ? 'text-center' : 'text-left'}">
-            <div class="daily-print-only whitespace-pre-wrap leading-snug">${escapeHtml(val)}</div>
-            <textarea rows="1" onchange="updateConzolCell(${rIdx}, ${cIdx}, this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';" class="daily-no-print w-full bg-transparent ${textStyle} ${isCenterCol ? 'text-center' : 'text-left'} text-[10.5px] leading-snug outline-none resize-none overflow-hidden border-b border-transparent focus:border-slate-500 py-0">${escapeHtml(val)}</textarea>
+          <td class="border border-slate-300 px-1.5 py-1 text-[10.5px] align-middle ${isCenterCol ? 'text-center' : 'text-left'}" style="${tdStyle}">
+            <div class="daily-print-only whitespace-pre-wrap leading-snug" style="${taStyle}">${escapeHtml(val)}</div>
+            <textarea rows="1" onchange="updateConzolCell(${rIdx}, ${cIdx}, this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';" style="${taStyle}" class="daily-no-print w-full bg-transparent ${isCenterCol ? 'text-center' : 'text-left'} text-[10.5px] leading-snug outline-none resize-none overflow-hidden border-b border-transparent focus:border-slate-500 py-0">${escapeHtml(val)}</textarea>
           </td>
         `;
       }).join('');

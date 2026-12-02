@@ -49,6 +49,39 @@
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // Color-coding for Conzol / Consult approval STATUS cells (Excel paste & manual edit)
+  // AP = Approve (Green), APN = Approve as Note (Amber), NP / NA = Not Approve (Red)
+  function getConzolStatusStyle(rawVal) {
+    const up = String(rawVal || '').trim().toUpperCase().replace(/\s+/g, ' ');
+    if (!up) return { bg: '#FFFFFF', color: '#1E293B', bold: false };
+    if (
+      up === 'NP' || up === 'NA' || up === 'N/A' || up === 'NAP' || up === 'R' || up === 'RR' || up === 'R&R' ||
+      up.startsWith('NOT APPROV') || up.includes('REJECT') || up.includes('REVISE') ||
+      up.includes('ไม่อนุมัติ') || up.includes('ไม่ผ่าน') || up.includes('แก้ไข') || up.includes('ส่งกลับ')
+    ) {
+      return { bg: '#FEE2E2', color: '#B91C1C', bold: true };
+    }
+    if (
+      up === 'APN' || up === 'AAN' || up === 'AN' || up === 'AP/N' || up === 'AP-N' || up === 'AP(N)' ||
+      up.includes('AS NOTE') || up.includes('WITH COMMENT') || up.includes('ตามหมายเหตุ') || up.includes('มีเงื่อนไข')
+    ) {
+      return { bg: '#FEF3C7', color: '#B45309', bold: true };
+    }
+    if (
+      up === 'AP' || up === 'APP' || up === 'APPROVE' || up === 'APPROVED' ||
+      up.includes('อนุมัติ') || up === 'PASS' || up === 'OK'
+    ) {
+      return { bg: '#DCFCE7', color: '#166534', bold: true };
+    }
+    if (
+      up === 'UR' || up === 'RV' || up === 'PENDING' || up === 'WAIT' || up === 'SUBMIT' ||
+      up.includes('REVIEW') || up.includes('รอตรวจ') || up.includes('รอพิจารณา')
+    ) {
+      return { bg: '#E0F2FE', color: '#0369A1', bold: true };
+    }
+    return { bg: '#F8FAFC', color: '#334155', bold: true };
+  }
+
   function getBridge() {
     return window.__SP_REPORT_BRIDGE__ || null;
   }
@@ -614,6 +647,8 @@
     let studioMode = initialTab === 'overview' ? 'summary' : 'daily';
     let showLinePanel = true;
     let activeView = 'all';
+    let activeResourceTab = 'mgmt'; // 'mgmt' | 'workers' | 'machinery' | 'materials'
+    let showResourceModal = false;
     refreshMultiViews(reportViewMode);
 
     function buildLineSummary() {
@@ -958,7 +993,7 @@
                     <input type="text" data-mat="${idx}:label" value="${esc(mat.label)}" class="w-full bg-transparent outline-none truncate" />
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
-                    <input type="number" min="0" data-mat="${idx}:count" value="${mat.count}" class="w-10 text-right font-mono font-black bg-transparent outline-none" />
+                    <input type="number" min="0" step="any" data-mat="${idx}:count" value="${mat.count}" class="w-10 text-right font-mono font-black bg-transparent outline-none" />
                     <input type="text" data-mat="${idx}:unit" value="${esc(mat.unit)}" class="w-8 text-center text-[9px] text-slate-500 bg-transparent outline-none" />
                   </div>
                 </div>
@@ -1279,18 +1314,16 @@
           const val = cells[cIdx] !== undefined ? String(cells[cIdx]) : '';
           const isStatusCol = /status|สถานะ/i.test(String(colName || ''));
           const isCenterCol = cIdx === 0 || isStatusCol;
-          const up = val.trim().toUpperCase();
-          let cellBg = 'bg-white', textStyle = 'text-slate-800';
-          if (isStatusCol) {
-            if (up === 'R' || up === 'REJECT' || up.includes('แก้')) {
-              cellBg = 'bg-rose-50'; textStyle = 'text-rose-700 font-bold';
-            } else {
-              cellBg = 'bg-[#e2efda]'; textStyle = 'text-[#375623] font-bold';
-            }
-          }
+          const st = isStatusCol ? getConzolStatusStyle(val) : { bg: '#FFFFFF', color: '#1E293B', bold: false };
+          const tdStyle = isStatusCol
+            ? `background-color:${st.bg};color:${st.color};font-weight:${st.bold ? 700 : 400};`
+            : 'background-color:#FFFFFF;color:#1E293B;';
+          const taStyle = isStatusCol
+            ? `color:${st.color};font-weight:${st.bold ? 700 : 400};`
+            : 'color:#1E293B;';
           return `
-            <td class="border border-slate-300 ${cellBg} ${textStyle} px-1.5 py-1 text-[10.5px] align-middle ${isCenterCol ? 'text-center' : 'text-left'}">
-              <textarea rows="1" data-cz-cell="${rIdx}:${cIdx}" class="w-full bg-transparent ${textStyle} ${isCenterCol ? 'text-center' : 'text-left'} text-[10.5px] leading-snug outline-none resize-none overflow-hidden py-0">${esc(val)}</textarea>
+            <td class="border border-slate-300 px-1.5 py-1 text-[10.5px] align-middle ${isCenterCol ? 'text-center' : 'text-left'}" style="${tdStyle}" ${isStatusCol ? 'data-cz-status-td="1"' : ''}>
+              <textarea rows="1" data-cz-cell="${rIdx}:${cIdx}" ${isStatusCol ? 'data-cz-status-cell="1"' : ''} style="${taStyle}" class="w-full bg-transparent ${isCenterCol ? 'text-center' : 'text-left'} text-[10.5px] leading-snug outline-none resize-none overflow-hidden py-0">${esc(val)}</textarea>
             </td>
           `;
         }).join('');
@@ -1733,7 +1766,14 @@
 
         <!-- Secondary Tool Strip (Outside A4 Paper — Horizontally Scrollable on Mobile/Foldable) -->
         <div class="no-print sp-toolbar-scroll shrink-0 bg-slate-50 border-b border-slate-300 px-2.5 sm:px-4 py-1.5 flex items-center gap-2 text-[11px] overflow-x-auto flex-nowrap">
-          <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 flex-wrap">
+          <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 1</span>
+            <button id="sp-p1-manage-resources" type="button" class="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-700 text-amber-950 font-bold cursor-pointer hover:bg-amber-100 inline-flex items-center gap-1 whitespace-nowrap" title="เพิ่ม / ลบ / แก้ไข เจ้าหน้าที่ ช่าง เครื่องจักร และวัสดุ on-site โดยไม่รกหน้ารายงาน">
+              <span>👥 จัดการคน / เครื่องจักร / วัสดุ</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 flex-wrap shrink-0">
             <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 3</span>
             <label class="px-2.5 py-0.5 rounded bg-blue-50 border border-blue-700 text-blue-900 font-bold cursor-pointer hover:bg-blue-100 inline-flex items-center gap-1">
               <span>📷 เพิ่มรูปถ่ายหน้างาน (หลายรูป)</span>
@@ -1745,7 +1785,7 @@
             ${photos.some((p) => p.dataUrl) ? `<button id="sp-photo-clear-all" type="button" class="px-2 py-0.5 rounded bg-white border border-rose-500 text-rose-600 font-bold cursor-pointer hover:bg-rose-50">ล้างรูปทั้งหมด</button>` : ''}
           </div>
 
-          <div class="flex items-center gap-1.5 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap shrink-0">
             <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 4</span>
             <div class="inline-flex rounded border border-slate-900 overflow-hidden bg-white font-bold">
               <button id="sp-cz-mode-table" type="button" class="px-2 py-0.5 cursor-pointer ${cfg.conzolMode !== 'image' ? 'bg-[#1f4e78] text-white' : 'text-slate-800 hover:bg-slate-100'}">📋 ตาราง Conzol</button>
@@ -1755,6 +1795,38 @@
             <button id="sp-cz-add-group" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-400 bg-white hover:bg-slate-100 cursor-pointer">+ เพิ่มหมวด</button>
             <button id="sp-cz-paste-excel" type="button" class="px-2.5 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">📊 วางจาก Excel</button>
             ${cfg.conzolMode === 'image' ? `<button id="sp-conzol-rotate-top" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-900 bg-white hover:bg-slate-100 cursor-pointer">🔄 หมุน 90°</button>` : ''}
+          </div>
+        </div>
+
+        <!-- Page 1 Resource Manager Modal (Staff / Workers / Machinery / Materials — Outside Report Paper) -->
+        <div id="sp-p1-resource-modal" class="no-print ${showResourceModal ? '' : 'hidden'} fixed inset-0 z-[95] bg-slate-900/60 flex items-center justify-center p-3 sm:p-4">
+          <div class="bg-white border-2 border-slate-900 rounded-xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50 shrink-0">
+              <div>
+                <div class="font-display text-sm font-black text-slate-900">👥 จัดการรายการหน้า 1 — เจ้าหน้าที่ / ช่าง / เครื่องจักร / วัสดุ on-site</div>
+                <div class="text-[11px] text-slate-600">เพิ่ม ลบ จัดลำดับ หรือแก้ไขจำนวนได้ทันที (ไม่แสดงปุ่มรกบนหน้ากระดาษรายงาน)</div>
+              </div>
+              <button id="sp-p1-res-close" type="button" class="w-7 h-7 rounded border border-slate-900 bg-white font-black text-xs cursor-pointer hover:bg-rose-50 shrink-0">✕</button>
+            </div>
+            <div class="px-4 pt-2.5 pb-2 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto flex-nowrap bg-white shrink-0">
+              ${[
+                { id: 'mgmt', label: '1. เจ้าหน้าที่บริหาร', count: cfg.manpower.mgmt.length },
+                { id: 'workers', label: '2. ช่าง / คนงาน', count: cfg.manpower.workers.length },
+                { id: 'machinery', label: '3. เครื่องจักร / รถ', count: cfg.manpower.machinery.length },
+                { id: 'materials', label: '4. วัสดุ on-site', count: cfg.materials.length },
+              ].map((t) => `
+                <button type="button" data-res-tab="${t.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border cursor-pointer whitespace-nowrap transition-colors ${
+                  activeResourceTab === t.id
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
+                }">${t.label} <span class="font-mono opacity-80">(${t.count})</span></button>
+              `).join('')}
+            </div>
+            <div id="sp-p1-res-list" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 bg-white"></div>
+            <div class="px-4 py-2.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+              <button id="sp-p1-res-add" type="button" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 text-xs font-extrabold cursor-pointer">+ เพิ่มรายการใหม่</button>
+              <button id="sp-p1-res-done" type="button" class="px-4 py-1.5 rounded-lg border-2 border-slate-900 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">✓ เสร็จสิ้น</button>
+            </div>
           </div>
         </div>
 
@@ -1768,6 +1840,12 @@
             <p class="text-xs text-slate-600">
               คัดลอกตารางจาก Excel (คอลัมน์: <span class="font-mono font-bold">ลำดับ | ID | รายการ | STATUS | หมายเหตุ</span>) แล้วกด <b>Ctrl+V</b> ลงในช่องด้านล่าง (แถวที่มีข้อความคอลัมน์เดียวจะถูกสร้างเป็นแถบหมวดหมู่ให้อัตโนมัติ)
             </p>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="font-bold text-slate-600">สีสถานะอัตโนมัติ:</span>
+              <span class="px-2 py-0.5 rounded font-bold border border-emerald-300" style="background:#DCFCE7;color:#166534;">AP = Approve</span>
+              <span class="px-2 py-0.5 rounded font-bold border border-amber-300" style="background:#FEF3C7;color:#B45309;">APN = Approve as Note</span>
+              <span class="px-2 py-0.5 rounded font-bold border border-rose-300" style="background:#FEE2E2;color:#B91C1C;">NP / NA = Not Approve</span>
+            </div>
             <textarea id="sp-cz-excel-text" rows="8" placeholder="วางข้อมูลจาก Excel ที่นี่..." class="w-full border-2 border-slate-900 rounded-lg p-2.5 font-mono text-xs outline-none"></textarea>
             <div class="flex items-center justify-end gap-2">
               <button id="sp-cz-excel-append" type="button" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 bg-amber-50 hover:bg-amber-100 text-xs font-bold cursor-pointer">+ ต่อท้ายตารางเดิม</button>
@@ -1862,10 +1940,149 @@
         const [idxStr, field] = el.dataset.mat.split(':');
         const idx = parseInt(idxStr, 10);
         el.oninput = (e) => {
-          cfg.materials[idx][field] = field === 'count' ? (parseInt(e.target.value, 10) || 0) : e.target.value;
+          cfg.materials[idx][field] = field === 'count' ? (parseFloat(e.target.value) || 0) : e.target.value;
           saveCfg(cfg);
         };
       });
+
+      // Page 1 Resource Manager Modal (Add / Delete / Reorder Staff, Workers, Machinery, Materials On-Site)
+      const getResourceArray = (tabId) => (
+        tabId === 'materials' ? cfg.materials : cfg.manpower[tabId]
+      );
+      const renderResourceList = (focusIdx = -1) => {
+        const listEl = root.querySelector('#sp-p1-res-list');
+        if (!listEl) return;
+        const arr = getResourceArray(activeResourceTab) || [];
+        const hasUnit = activeResourceTab === 'machinery' || activeResourceTab === 'materials';
+        const isFloat = activeResourceTab === 'materials';
+        const placeholder = activeResourceTab === 'mgmt'
+          ? 'เช่น ผู้จัดการโครงการ / วิศวกร...'
+          : activeResourceTab === 'workers'
+          ? 'เช่น ช่างเหล็ก / คนงานทั่วไป...'
+          : activeResourceTab === 'machinery'
+          ? 'เช่น รถแบ็คโฮ / รถเครน...'
+          : 'เช่น เหล็กเส้น / คอนกรีต / Sheet Pile...';
+
+        if (!arr.length) {
+          listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 border-2 border-dashed border-slate-200 rounded-lg">ยังไม่มีรายการ — กดปุ่ม <b>+ เพิ่มรายการใหม่</b> ด้านล่าง</div>`;
+        } else {
+          listEl.innerHTML = arr.map((item, idx) => `
+            <div class="flex items-center gap-1.5 bg-slate-50/80 border border-slate-200 rounded-lg px-2 py-1.5">
+              <span class="w-5 text-center font-mono text-[11px] font-bold text-slate-500 shrink-0">${idx + 1}.</span>
+              <input type="text" data-res-edit="${idx}:label" value="${esc(item.label || '')}" placeholder="${placeholder}" class="flex-1 min-w-0 bg-white border border-slate-300 focus:border-slate-900 rounded px-2 py-1 text-xs font-medium outline-none" />
+              <input type="number" min="0" ${isFloat ? 'step="any"' : 'step="1"'} data-res-edit="${idx}:count" value="${item.count ?? 0}" class="w-16 bg-white border border-slate-300 focus:border-slate-900 rounded px-1.5 py-1 text-xs font-mono font-bold text-right outline-none shrink-0" />
+              ${hasUnit
+                ? `<input type="text" data-res-edit="${idx}:unit" value="${esc(item.unit || (activeResourceTab === 'machinery' ? 'คัน' : 'ชุด'))}" placeholder="หน่วย" class="w-14 bg-white border border-slate-300 focus:border-slate-900 rounded px-1.5 py-1 text-xs text-center outline-none shrink-0" />`
+                : `<span class="w-8 text-center text-[11px] font-bold text-slate-500 shrink-0">คน</span>`
+              }
+              <div class="inline-flex items-center gap-0.5 shrink-0">
+                <button type="button" data-res-move="${idx}:-1" ${idx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30 text-[10px] font-black cursor-pointer" title="เลื่อนขึ้น">↑</button>
+                <button type="button" data-res-move="${idx}:1" ${idx === arr.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30 text-[10px] font-black cursor-pointer" title="เลื่อนลง">↓</button>
+                <button type="button" data-res-del="${idx}" class="w-6 h-6 rounded border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-black cursor-pointer" title="ลบรายการนี้">✕</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Update tab counters
+        root.querySelectorAll('[data-res-tab]').forEach((tb) => {
+          const id = tb.dataset.resTab;
+          const cnt = (getResourceArray(id) || []).length;
+          const span = tb.querySelector('span');
+          if (span) span.textContent = `(${cnt})`;
+        });
+
+        listEl.querySelectorAll('[data-res-edit]').forEach((inp) => {
+          const [idxStr, field] = inp.dataset.resEdit.split(':');
+          const idx = parseInt(idxStr, 10);
+          inp.oninput = (e) => {
+            const targetArr = getResourceArray(activeResourceTab);
+            if (!targetArr?.[idx]) return;
+            targetArr[idx][field] = field === 'count'
+              ? (isFloat ? (parseFloat(e.target.value) || 0) : (parseInt(e.target.value, 10) || 0))
+              : e.target.value;
+            saveCfg(cfg);
+          };
+        });
+        listEl.querySelectorAll('[data-res-move]').forEach((btn) => {
+          btn.onclick = () => {
+            const [idxStr, deltaStr] = btn.dataset.resMove.split(':');
+            const idx = parseInt(idxStr, 10);
+            const nextIdx = idx + parseInt(deltaStr, 10);
+            const targetArr = getResourceArray(activeResourceTab);
+            if (!targetArr || nextIdx < 0 || nextIdx >= targetArr.length) return;
+            [targetArr[idx], targetArr[nextIdx]] = [targetArr[nextIdx], targetArr[idx]];
+            saveCfg(cfg);
+            renderResourceList();
+          };
+        });
+        listEl.querySelectorAll('[data-res-del]').forEach((btn) => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.dataset.resDel, 10);
+            const targetArr = getResourceArray(activeResourceTab);
+            if (!targetArr) return;
+            targetArr.splice(idx, 1);
+            saveCfg(cfg);
+            renderResourceList();
+          };
+        });
+
+        if (focusIdx >= 0) {
+          const targetInp = listEl.querySelector(`[data-res-edit="${focusIdx}:label"]`);
+          if (targetInp) {
+            targetInp.focus();
+            targetInp.scrollIntoView({ block: 'nearest' });
+          }
+        }
+      };
+
+      const resModal = root.querySelector('#sp-p1-resource-modal');
+      const btnOpenRes = root.querySelector('#sp-p1-manage-resources');
+      if (btnOpenRes && resModal) {
+        btnOpenRes.onclick = () => {
+          showResourceModal = true;
+          resModal.classList.remove('hidden');
+          renderResourceList();
+        };
+      }
+      if (showResourceModal) renderResourceList();
+
+      const closeResModal = () => {
+        showResourceModal = false;
+        saveCfg(cfg);
+        draw();
+      };
+      const btnCloseRes = root.querySelector('#sp-p1-res-close');
+      if (btnCloseRes) btnCloseRes.onclick = closeResModal;
+      const btnDoneRes = root.querySelector('#sp-p1-res-done');
+      if (btnDoneRes) btnDoneRes.onclick = closeResModal;
+      if (resModal) {
+        resModal.onclick = (e) => { if (e.target === resModal) closeResModal(); };
+      }
+      root.querySelectorAll('[data-res-tab]').forEach((tb) => {
+        tb.onclick = () => {
+          activeResourceTab = tb.dataset.resTab;
+          root.querySelectorAll('[data-res-tab]').forEach((x) => {
+            const active = x.dataset.resTab === activeResourceTab;
+            x.className = `px-2.5 py-1 rounded-lg text-[11px] font-extrabold border cursor-pointer whitespace-nowrap transition-colors ${
+              active ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
+            }`;
+          });
+          renderResourceList();
+        };
+      });
+      const btnAddRes = root.querySelector('#sp-p1-res-add');
+      if (btnAddRes) {
+        btnAddRes.onclick = () => {
+          const targetArr = getResourceArray(activeResourceTab);
+          if (!targetArr) return;
+          if (activeResourceTab === 'machinery') targetArr.push({ label: '', count: 1, unit: 'คัน' });
+          else if (activeResourceTab === 'materials') targetArr.push({ label: '', count: 1, unit: 'ชุด' });
+          else targetArr.push({ label: '', count: 1 });
+          saveCfg(cfg);
+          renderResourceList(targetArr.length - 1);
+        };
+      }
       root.querySelectorAll('[data-sig]').forEach((inp) => {
         inp.onchange = (e) => {
           const file = e.target.files?.[0];
@@ -1986,6 +2203,17 @@
           ta.style.height = ta.scrollHeight + 'px';
           const [rIdx, cIdx] = ta.dataset.czCell.split(':').map(Number);
           if (cfg.conzolTable.rows[rIdx]?.cells) cfg.conzolTable.rows[rIdx].cells[cIdx] = e.target.value;
+          if (ta.dataset.czStatusCell === '1') {
+            const st = getConzolStatusStyle(e.target.value);
+            const td = ta.closest('td');
+            if (td) {
+              td.style.backgroundColor = st.bg;
+              td.style.color = st.color;
+              td.style.fontWeight = st.bold ? '700' : '400';
+            }
+            ta.style.color = st.color;
+            ta.style.fontWeight = st.bold ? '700' : '400';
+          }
           saveCfg(cfg);
         };
       });
