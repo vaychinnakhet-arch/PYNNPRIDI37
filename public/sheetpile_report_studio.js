@@ -1645,15 +1645,26 @@
                 <button id="sp-rep-mode-sketchup" type="button" class="px-2.5 py-1 cursor-pointer border-l border-[#1D2B45] ${reportViewMode === 'sketchup' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45] hover:bg-white'}">สี SketchUp</button>
               </div>
               <button id="sp-rep-recapture-views" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold border-2 border-[#1D2B45] bg-white hover:bg-[#FEF3C7] cursor-pointer">🔄 อัปเดตภาพ</button>
+              <button id="sp-sum-copy-img-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-[2px_2px_0px_#1D2B45] font-display cursor-pointer inline-flex items-center gap-1" title="ก๊อปปี้ภาพลงคลิปบอร์ดทันที แล้วไปกด Ctrl+V วางส่ง LINE ได้เลย (ไม่ต้องดาวน์โหลดไฟล์)">
+                <span>📋 ก๊อปปี้ภาพ (Ctrl+V)</span>
+              </button>
               <div class="relative inline-block" id="sp-sum-capture-wrap">
                 <button id="sp-sum-capture-menu-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#F26B2A] text-white hover:bg-[#E05615] shadow-[2px_2px_0px_#1D2B45] font-display cursor-pointer inline-flex items-center gap-1">
                   <span>📸 แคปภาพ</span><span class="text-[10px]">▾</span>
                 </button>
                 <div id="sp-sum-capture-menu" class="hidden absolute right-0 mt-1.5 w-64 bg-white border-2 border-[#1D2B45] rounded-xl shadow-[4px_4px_0px_#1D2B45] p-1.5 z-50 text-left">
+                  <button id="sp-sum-capture-copy" type="button" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#E0F2FE] transition-colors cursor-pointer flex items-start gap-2">
+                    <span class="text-sm leading-none mt-0.5">📋</span>
+                    <span class="min-w-0">
+                      <span class="block text-[11.5px] font-black text-[#0369A1]">ก๊อปปี้ภาพลงคลิปบอร์ด (Ctrl+V)</span>
+                      <span class="block text-[10px] text-[#475569] leading-snug">ก๊อปปี้ทันที ไม่โหลดไฟล์ กด Ctrl+V ลง LINE ได้เลย</span>
+                    </span>
+                  </button>
+                  <div class="my-1 border-t border-slate-200"></div>
                   <button id="sp-sum-capture-line" type="button" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#ECFDF5] transition-colors cursor-pointer flex items-start gap-2">
                     <span class="text-sm leading-none mt-0.5">💬</span>
                     <span class="min-w-0">
-                      <span class="block text-[11.5px] font-black text-[#065F46]">ส่ง LINE ไม่โดนบีบ (คมชัดพอดี)</span>
+                      <span class="block text-[11.5px] font-black text-[#065F46]">โหลดภาพส่ง LINE (คมชัดพอดี)</span>
                       <span class="block text-[10px] text-[#475569] leading-snug">ปรับขนาด ≤1440px · ไฟล์เบา ชัดไม่เบลอใน LINE</span>
                     </span>
                   </button>
@@ -1661,7 +1672,7 @@
                   <button id="sp-sum-capture-hd" type="button" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#FFF7ED] transition-colors cursor-pointer flex items-start gap-2">
                     <span class="text-sm leading-none mt-0.5">🖼️</span>
                     <span class="min-w-0">
-                      <span class="block text-[11.5px] font-black text-[#1D2B45]">ความคมชัดสูงปกติ (HD PNG)</span>
+                      <span class="block text-[11.5px] font-black text-[#1D2B45]">โหลดความคมชัดสูงปกติ (HD PNG)</span>
                       <span class="block text-[10px] text-[#475569] leading-snug">ความละเอียดสูงเต็มพิกัด (2.5×) เก็บไฟล์/พิมพ์</span>
                     </span>
                   </button>
@@ -1743,14 +1754,136 @@
           };
         }
 
+        const copyImgBtn = root.querySelector('#sp-sum-copy-img-btn');
         const capMenuBtn = root.querySelector('#sp-sum-capture-menu-btn');
         const capMenu = root.querySelector('#sp-sum-capture-menu');
+        const capCopyBtn = root.querySelector('#sp-sum-capture-copy');
         const capLineBtn = root.querySelector('#sp-sum-capture-line');
         const capHdBtn = root.querySelector('#sp-sum-capture-hd');
 
-        const runSummaryCapture = async (qualityMode) => {
+        const renderSummaryCanvas = async (qualityMode) => {
           const target = root.querySelector('#sp-summary-capture-card');
-          if (!target) return;
+          if (!target) throw new Error('Summary card not found');
+          const isLineMode = qualityMode === 'line';
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+          const w = Math.round(target.offsetWidth || 860);
+          const h = Math.round(target.scrollHeight || target.offsetHeight || 1100);
+          const TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+          const filterFn = (node) => {
+            if (!node) return true;
+            if (node.classList && node.classList.contains('no-print')) return false;
+            if (node.tagName === 'IMG') {
+              if (node.style && node.style.display === 'none') return false;
+              if (!node.complete || node.naturalWidth === 0) return false;
+            }
+            return true;
+          };
+
+          const renderRatio = isLineMode ? 2 : 2.5;
+          let rawCanvas = null;
+          if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
+            try {
+              rawCanvas = await window.htmlToImage.toCanvas(target, {
+                pixelRatio: renderRatio,
+                backgroundColor: '#FFFFFF',
+                width: w,
+                height: h,
+                cacheBust: false,
+                imagePlaceholder: TRANSPARENT_PX,
+                filter: filterFn,
+              });
+            } catch (fontErr) {
+              console.warn('Summary PNG htmlToImage retrying with skipFonts:', fontErr);
+              rawCanvas = await window.htmlToImage.toCanvas(target, {
+                pixelRatio: renderRatio,
+                backgroundColor: '#FFFFFF',
+                width: w,
+                height: h,
+                skipFonts: true,
+                cacheBust: false,
+                imagePlaceholder: TRANSPARENT_PX,
+                filter: filterFn,
+              });
+            }
+          } else if (typeof window.html2canvas === 'function') {
+            rawCanvas = await window.html2canvas(target, { scale: renderRatio, backgroundColor: '#FFFFFF', useCORS: true });
+          }
+          if (!rawCanvas) throw new Error('Renderer not ready');
+
+          let outCanvas = rawCanvas;
+          if (isLineMode) {
+            const MAX_LINE_SIDE = 1440;
+            const maxCur = Math.max(rawCanvas.width, rawCanvas.height);
+            if (maxCur > MAX_LINE_SIDE) {
+              const sc = MAX_LINE_SIDE / maxCur;
+              const c = document.createElement('canvas');
+              c.width = Math.round(rawCanvas.width * sc);
+              c.height = Math.round(rawCanvas.height * sc);
+              const ctx2d = c.getContext('2d');
+              ctx2d.fillStyle = '#FFFFFF';
+              ctx2d.fillRect(0, 0, c.width, c.height);
+              ctx2d.imageSmoothingEnabled = true;
+              ctx2d.imageSmoothingQuality = 'high';
+              ctx2d.drawImage(rawCanvas, 0, 0, c.width, c.height);
+              outCanvas = c;
+            }
+          }
+          return outCanvas;
+        };
+
+        const copySummaryImageToClipboard = async () => {
+          if (capMenu) capMenu.classList.add('hidden');
+          const baseCls = 'px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-[2px_2px_0px_#1D2B45] font-display cursor-pointer inline-flex items-center gap-1';
+          const okCls = 'px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#10B981] text-white shadow-[2px_2px_0px_#1D2B45] font-display cursor-pointer inline-flex items-center gap-1';
+          if (copyImgBtn) {
+            copyImgBtn.disabled = true;
+            copyImgBtn.innerHTML = '<span>⏳ กำลังก๊อปปี้ภาพ...</span>';
+          }
+          const makePngBlob = async () => {
+            const outCanvas = await renderSummaryCanvas('line');
+            const blob = await new Promise((resolve) => outCanvas.toBlob(resolve, 'image/png', 1.0));
+            if (!blob) throw new Error('สร้างไฟล์ภาพไม่สำเร็จ');
+            return blob;
+          };
+          try {
+            if (!navigator.clipboard || typeof window.ClipboardItem === 'undefined') {
+              throw new Error('เบราว์เซอร์ไม่รองรับการคัดลอกภาพลงคลิปบอร์ด');
+            }
+            // Pass Promise<Blob> directly inside ClipboardItem synchronously during click gesture
+            // so Chrome/Edge/Safari keep user activation valid across async rendering!
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': makePngBlob() })]);
+            } catch (promiseErr) {
+              const blob = await makePngBlob();
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            }
+            if (copyImgBtn) {
+              copyImgBtn.className = okCls;
+              copyImgBtn.innerHTML = '<span>✅ ก๊อปปี้แล้ว! กด Ctrl+V ลง LINE</span>';
+              setTimeout(() => {
+                if (copyImgBtn && copyImgBtn.isConnected) {
+                  copyImgBtn.className = baseCls;
+                  copyImgBtn.innerHTML = '<span>📋 ก๊อปปี้ภาพ (Ctrl+V)</span>';
+                }
+              }, 3200);
+            }
+            getBridge()?.showToast?.('✅ ก๊อปปี้ภาพลงคลิปบอร์ดแล้ว! ไปกด Ctrl+V วางส่งใน LINE ได้เลย');
+          } catch (err) {
+            console.warn('Copy summary image failed:', err);
+            if (copyImgBtn) {
+              copyImgBtn.className = baseCls;
+              copyImgBtn.innerHTML = '<span>📋 ก๊อปปี้ภาพ (Ctrl+V)</span>';
+            }
+            getBridge()?.showToast?.('⚠️ เบราว์เซอร์บล็อกคลิปบอร์ดภาพ กำลังดาวน์โหลดภาพส่ง LINE ให้แทน...');
+            await runSummaryCapture('line');
+          } finally {
+            if (copyImgBtn) copyImgBtn.disabled = false;
+          }
+        };
+
+        const runSummaryCapture = async (qualityMode) => {
           if (capMenu) capMenu.classList.add('hidden');
           const isLineMode = qualityMode === 'line';
           if (capMenuBtn) {
@@ -1758,74 +1891,7 @@
             capMenuBtn.innerHTML = isLineMode ? '<span>⏳ กำลังแคป (LINE)...</span>' : '<span>⏳ กำลังแคป (HD)...</span>';
           }
           try {
-            if (document.fonts && document.fonts.ready) await document.fonts.ready;
-            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-            const w = Math.round(target.offsetWidth || 860);
-            const h = Math.round(target.scrollHeight || target.offsetHeight || 1100);
-            const TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-            const filterFn = (node) => {
-              if (!node) return true;
-              if (node.classList && node.classList.contains('no-print')) return false;
-              if (node.tagName === 'IMG') {
-                if (node.style && node.style.display === 'none') return false;
-                if (!node.complete || node.naturalWidth === 0) return false;
-              }
-              return true;
-            };
-
-            const renderRatio = isLineMode ? 2 : 2.5;
-            let rawCanvas = null;
-            if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
-              try {
-                rawCanvas = await window.htmlToImage.toCanvas(target, {
-                  pixelRatio: renderRatio,
-                  backgroundColor: '#FFFFFF',
-                  width: w,
-                  height: h,
-                  cacheBust: false,
-                  imagePlaceholder: TRANSPARENT_PX,
-                  filter: filterFn,
-                });
-              } catch (fontErr) {
-                console.warn('Summary PNG htmlToImage retrying with skipFonts:', fontErr);
-                rawCanvas = await window.htmlToImage.toCanvas(target, {
-                  pixelRatio: renderRatio,
-                  backgroundColor: '#FFFFFF',
-                  width: w,
-                  height: h,
-                  skipFonts: true,
-                  cacheBust: false,
-                  imagePlaceholder: TRANSPARENT_PX,
-                  filter: filterFn,
-                });
-              }
-            } else if (typeof window.html2canvas === 'function') {
-              rawCanvas = await window.html2canvas(target, { scale: renderRatio, backgroundColor: '#FFFFFF', useCORS: true });
-            }
-
-            if (!rawCanvas) throw new Error('Renderer not ready');
-
-            // For LINE mode: smoothly scale longest side to <= 1440px (sweet spot so LINE won't crush/blur text!)
-            let outCanvas = rawCanvas;
-            if (isLineMode) {
-              const MAX_LINE_SIDE = 1440;
-              const maxCur = Math.max(rawCanvas.width, rawCanvas.height);
-              if (maxCur > MAX_LINE_SIDE) {
-                const sc = MAX_LINE_SIDE / maxCur;
-                const c = document.createElement('canvas');
-                c.width = Math.round(rawCanvas.width * sc);
-                c.height = Math.round(rawCanvas.height * sc);
-                const ctx2d = c.getContext('2d');
-                ctx2d.fillStyle = '#FFFFFF';
-                ctx2d.fillRect(0, 0, c.width, c.height);
-                ctx2d.imageSmoothingEnabled = true;
-                ctx2d.imageSmoothingQuality = 'high';
-                ctx2d.drawImage(rawCanvas, 0, 0, c.width, c.height);
-                outCanvas = c;
-              }
-            }
-
+            const outCanvas = await renderSummaryCanvas(qualityMode);
             const dateTag = s.reportDate || cfg.date;
             const mime = isLineMode ? 'image/jpeg' : 'image/png';
             const quality = isLineMode ? 0.92 : 1.0;
@@ -1849,7 +1915,6 @@
                 URL.revokeObjectURL(objUrl);
               }, 400);
 
-              // Also copy crisp PNG to clipboard (ClipboardItem requires image/png) for instant Ctrl+V into LINE Desktop
               let copiedClip = false;
               try {
                 if (navigator.clipboard && window.ClipboardItem) {
@@ -1890,6 +1955,8 @@
           }
         };
 
+        if (copyImgBtn) copyImgBtn.onclick = () => copySummaryImageToClipboard();
+        if (capCopyBtn) capCopyBtn.onclick = () => copySummaryImageToClipboard();
         if (capMenuBtn && capMenu) {
           capMenuBtn.onclick = (e) => {
             e.stopPropagation();
