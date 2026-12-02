@@ -3070,6 +3070,21 @@
             ${summaryRowHtml}
           </tbody>
         </table>
+        <div class="mt-2 pt-1.5 px-1 border-t border-slate-200 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-700">
+          <span class="font-bold text-slate-900">หมายเหตุสถานะ (STATUS) :</span>
+          <span class="inline-flex items-center gap-1">
+            <span class="px-1.5 py-0.5 rounded font-bold border border-emerald-300 leading-none" style="background-color:#DCFCE7;color:#166534;">AP</span>
+            <span>= Approved (อนุมัติ)</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="px-1.5 py-0.5 rounded font-bold border border-amber-300 leading-none" style="background-color:#FEF3C7;color:#B45309;">APN</span>
+            <span>= Approved as Noted (อนุมัติตามหมายเหตุ)</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="px-1.5 py-0.5 rounded font-bold border border-rose-300 leading-none" style="background-color:#FEE2E2;color:#B91C1C;">NP / NA</span>
+            <span>= Not Approved (ไม่อนุมัติ)</span>
+          </span>
+        </div>
       </div>
     `;
   }
