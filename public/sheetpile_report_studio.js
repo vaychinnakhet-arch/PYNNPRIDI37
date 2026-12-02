@@ -1830,26 +1830,53 @@
           </div>
         </div>
 
-        <!-- Excel Paste Modal (Hidden by default) -->
-        <div id="sp-cz-excel-modal" class="no-print hidden fixed inset-0 z-[95] bg-slate-900/60 flex items-center justify-center p-4">
-          <div class="bg-white border-2 border-slate-900 rounded-xl shadow-2xl max-w-2xl w-full p-4 space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-              <div class="font-display text-sm font-black text-slate-900">📊 วางข้อมูลตาราง Conzol จาก Excel / Google Sheets</div>
-              <button id="sp-cz-excel-close" type="button" class="w-7 h-7 rounded border border-slate-900 font-black text-xs cursor-pointer hover:bg-rose-50">✕</button>
+        <!-- Excel Paste Modal (2 Categories: MATERIAL & SHOP DRAWING — Hidden by default) -->
+        <div id="sp-cz-excel-modal" class="no-print hidden fixed inset-0 z-[95] bg-slate-900/60 flex items-center justify-center p-3 sm:p-4">
+          <div class="bg-white border-2 border-slate-900 rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50 shrink-0">
+              <div>
+                <div class="font-display text-sm font-black text-slate-900">📊 วางข้อมูลตาราง Conzol จาก Excel (แยก 2 หมวด)</div>
+                <div class="text-[11px] text-slate-600">รองรับคอลัมน์ <span class="font-mono font-bold">ลำดับ | ID | รายการ | STATUS | หมายเหตุ</span> (หรือก๊อป 4 คอลัมน์ไม่รวมลำดับก็ได้)</div>
+              </div>
+              <button id="sp-cz-excel-close" type="button" class="w-7 h-7 rounded border border-slate-900 bg-white font-black text-xs cursor-pointer hover:bg-rose-50 shrink-0">✕</button>
             </div>
-            <p class="text-xs text-slate-600">
-              คัดลอกตารางจาก Excel (คอลัมน์: <span class="font-mono font-bold">ลำดับ | ID | รายการ | STATUS | หมายเหตุ</span>) แล้วกด <b>Ctrl+V</b> ลงในช่องด้านล่าง (แถวที่มีข้อความคอลัมน์เดียวจะถูกสร้างเป็นแถบหมวดหมู่ให้อัตโนมัติ)
-            </p>
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span class="font-bold text-slate-600">สีสถานะอัตโนมัติ:</span>
-              <span class="px-2 py-0.5 rounded font-bold border border-emerald-300" style="background:#DCFCE7;color:#166534;">AP = Approve</span>
-              <span class="px-2 py-0.5 rounded font-bold border border-amber-300" style="background:#FEF3C7;color:#B45309;">APN = Approve as Note</span>
-              <span class="px-2 py-0.5 rounded font-bold border border-rose-300" style="background:#FEE2E2;color:#B91C1C;">NP / NA = Not Approve</span>
+
+            <div class="flex-1 overflow-y-auto p-4 space-y-3 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold text-slate-600">สีสถานะอัตโนมัติ:</span>
+                  <span class="px-2 py-0.5 rounded font-bold border border-emerald-300" style="background:#DCFCE7;color:#166534;">AP = Approve</span>
+                  <span class="px-2 py-0.5 rounded font-bold border border-amber-300" style="background:#FEF3C7;color:#B45309;">APN = Approve as Note</span>
+                  <span class="px-2 py-0.5 rounded font-bold border border-rose-300" style="background:#FEE2E2;color:#B91C1C;">NP / NA = Not Approve</span>
+                </div>
+                <button id="sp-cz-excel-clear" type="button" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 underline cursor-pointer">ล้างข้อความทั้ง 2 ช่อง</button>
+              </div>
+
+              <!-- Category 1: MATERIAL -->
+              <div class="border-2 border-slate-300 focus-within:border-slate-900 rounded-xl overflow-hidden bg-slate-50/50">
+                <div class="px-3 py-1.5 bg-[#1f4e78] text-white flex items-center justify-between text-xs font-extrabold">
+                  <span>📦 หมวดที่ 1 : MATERIAL</span>
+                  <span id="sp-cz-cnt-mat" class="px-2 py-0.5 rounded-full bg-white/20 font-mono text-[10.5px]">0 รายการ</span>
+                </div>
+                <textarea id="sp-cz-excel-mat" rows="5" placeholder="วางข้อมูลหมวด MATERIAL จาก Excel ที่นี่ (กด Ctrl+V)..." class="w-full p-2.5 font-mono text-xs bg-white outline-none resize-y block"></textarea>
+              </div>
+
+              <!-- Category 2: SHOP DRAWING -->
+              <div class="border-2 border-slate-300 focus-within:border-slate-900 rounded-xl overflow-hidden bg-slate-50/50">
+                <div class="px-3 py-1.5 bg-[#334155] text-white flex items-center justify-between text-xs font-extrabold">
+                  <span>📐 หมวดที่ 2 : SHOP DRAWING</span>
+                  <span id="sp-cz-cnt-shop" class="px-2 py-0.5 rounded-full bg-white/20 font-mono text-[10.5px]">0 รายการ</span>
+                </div>
+                <textarea id="sp-cz-excel-shop" rows="5" placeholder="วางข้อมูลหมวด SHOP DRAWING จาก Excel ที่นี่ (กด Ctrl+V)..." class="w-full p-2.5 font-mono text-xs bg-white outline-none resize-y block"></textarea>
+              </div>
             </div>
-            <textarea id="sp-cz-excel-text" rows="8" placeholder="วางข้อมูลจาก Excel ที่นี่..." class="w-full border-2 border-slate-900 rounded-lg p-2.5 font-mono text-xs outline-none"></textarea>
-            <div class="flex items-center justify-end gap-2">
-              <button id="sp-cz-excel-append" type="button" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 bg-amber-50 hover:bg-amber-100 text-xs font-bold cursor-pointer">+ ต่อท้ายตารางเดิม</button>
-              <button id="sp-cz-excel-replace" type="button" class="px-3.5 py-1.5 rounded-lg border-2 border-slate-900 bg-[#1f4e78] text-white hover:bg-slate-800 text-xs font-bold cursor-pointer">แทนที่ตารางทั้งหมด</button>
+
+            <div class="px-4 py-2.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <span class="text-[11px] text-slate-500">วางแค่หมวดเดียวหรือวางพร้อมกันทั้ง 2 หมวดก็ได้</span>
+              <div class="flex items-center gap-2">
+                <button id="sp-cz-excel-append" type="button" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 bg-amber-50 hover:bg-amber-100 text-xs font-bold cursor-pointer">+ เพิ่มเข้าหมวดเดิม</button>
+                <button id="sp-cz-excel-replace" type="button" class="px-3.5 py-1.5 rounded-lg border-2 border-slate-900 bg-[#1f4e78] text-white hover:bg-slate-800 text-xs font-bold cursor-pointer">แทนที่ตารางทั้งหมด</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2241,44 +2268,173 @@
       const czClr = root.querySelector('#sp-conzol-clear');
       if (czClr) czClr.onclick = () => { cfg.conzolImageUrl = ''; saveCfg(cfg); draw(); };
 
-      // Excel Paste Modal Handlers (Exact Piling Conzol Excel Paste Workflow)
+      // Excel Paste Modal Handlers (2 Categories: MATERIAL & SHOP DRAWING + Quoted Multi-line TSV Support)
       const exModal = root.querySelector('#sp-cz-excel-modal');
-      const exText = root.querySelector('#sp-cz-excel-text');
-      const parseExcelRows = (raw) => {
-        const lines = String(raw || '').split(/\r?\n/).map((l) => l.trimEnd()).filter((l) => l.trim().length > 0);
-        const colCount = (cfg.conzolTable?.columns?.length) || 5;
-        const parsed = [];
-        lines.forEach((line) => {
-          const parts = line.split('\t').map((c) => c.trim());
-          // Skip header row if user copied column headers
-          if (parts[0] === 'ลำดับ' && /ID|รายการ/i.test(parts[1] || '')) return;
-          const nonEmpty = parts.filter(Boolean);
-          if (nonEmpty.length === 1 && parts.length <= 2) {
-            parsed.push({ isGroup: true, label: nonEmpty[0] });
+      const exMat = root.querySelector('#sp-cz-excel-mat');
+      const exShop = root.querySelector('#sp-cz-excel-shop');
+      const exCntMat = root.querySelector('#sp-cz-cnt-mat');
+      const exCntShop = root.querySelector('#sp-cz-cnt-shop');
+
+      // Proper Excel TSV parser supporting quoted multi-line cells (e.g. multi-line Remarks)
+      const parseRawTsvGrid = (raw) => {
+        const text = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const grid = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (text[i + 1] === '"') { cell += '"'; i++; }
+              else inQuotes = false;
+            } else {
+              cell += ch;
+            }
           } else {
-            const cells = Array.from({ length: colCount }, (_, i) => parts[i] || '');
-            parsed.push({ isGroup: false, cells });
+            if (ch === '"' && cell.length === 0) {
+              inQuotes = true;
+            } else if (ch === '\t') {
+              row.push(cell.trim());
+              cell = '';
+            } else if (ch === '\n') {
+              row.push(cell.trim());
+              if (row.some((c) => c.length > 0)) grid.push(row);
+              row = [];
+              cell = '';
+            } else {
+              cell += ch;
+            }
           }
-        });
-        return parsed;
+        }
+        row.push(cell.trim());
+        if (row.some((c) => c.length > 0)) grid.push(row);
+        return grid;
       };
+
+      const parseCategoryExcelRows = (raw) => {
+        const grid = parseRawTsvGrid(raw);
+        const colCount = (cfg.conzolTable?.columns?.length) || 5;
+        const dataRows = [];
+        grid.forEach((parts) => {
+          const nonEmpty = parts.filter(Boolean);
+          if (!nonEmpty.length) return;
+          // Skip copied Excel header row (ลำดับ | ID | รายการ | STATUS | หมายเหตุ)
+          if (/^(ลำดับ|no\.?|#)$/i.test(parts[0] || '') && /id|รายการ|status/i.test(parts.join(' '))) return;
+          if (/^id$/i.test(parts[0] || '') && /รายการ|status/i.test(parts.join(' '))) return;
+          // Skip standalone category title rows (Material / Shop Drawing) since we group automatically
+          if (nonEmpty.length === 1 && /^(material|materials|shop\s*drawing|shop\s*drawings|หมวด.*)$/i.test(nonEmpty[0])) return;
+          if (nonEmpty.length === 1 && parts.length <= 2) return;
+
+          // Detect 4-column paste (ID | รายการ | STATUS | หมายเหตุ) vs 5-column paste (ลำดับ | ID | รายการ | STATUS | หมายเหตุ)
+          let normalized = parts;
+          if (colCount === 5 && parts.length <= 4 && !/^\d+\.?$/.test(parts[0] || '') && /-|MAT|SHOP|DWG|STR|EE|SAN|AR/i.test(parts[0] || '')) {
+            normalized = ['', ...parts];
+          }
+          const cells = Array.from({ length: colCount }, (_, i) => normalized[i] || '');
+          dataRows.push({ isGroup: false, cells });
+        });
+        return dataRows;
+      };
+
+      const renumberConzolRows = (rows) => {
+        let seq = 0;
+        return rows.map((r) => {
+          if (!r || r.isGroup) return r;
+          seq += 1;
+          const cells = Array.isArray(r.cells) ? [...r.cells] : [];
+          cells[0] = String(seq);
+          return { ...r, cells };
+        });
+      };
+
+      const updateExcelCounters = () => {
+        if (exCntMat) exCntMat.textContent = `${parseCategoryExcelRows(exMat?.value || '').length} รายการ`;
+        if (exCntShop) exCntShop.textContent = `${parseCategoryExcelRows(exShop?.value || '').length} รายการ`;
+      };
+      if (exMat) exMat.oninput = updateExcelCounters;
+      if (exShop) exShop.oninput = updateExcelCounters;
+
       const btnOpenExcel = root.querySelector('#sp-cz-paste-excel');
       if (btnOpenExcel && exModal) {
-        btnOpenExcel.onclick = () => { exModal.classList.remove('hidden'); exText?.focus(); };
+        btnOpenExcel.onclick = () => {
+          exModal.classList.remove('hidden');
+          updateExcelCounters();
+          exMat?.focus();
+        };
       }
       const btnCloseExcel = root.querySelector('#sp-cz-excel-close');
       if (btnCloseExcel && exModal) {
         btnCloseExcel.onclick = () => exModal.classList.add('hidden');
       }
+      if (exModal) {
+        exModal.onclick = (e) => { if (e.target === exModal) exModal.classList.add('hidden'); };
+      }
+      const btnClearExcel = root.querySelector('#sp-cz-excel-clear');
+      if (btnClearExcel) {
+        btnClearExcel.onclick = () => {
+          if (exMat) exMat.value = '';
+          if (exShop) exShop.value = '';
+          updateExcelCounters();
+        };
+      }
+
+      const insertRowsIntoCategory = (existingRows, categoryLabel, categoryRegex, newItems) => {
+        if (!newItems.length) return existingRows;
+        const rows = [...existingRows];
+        const grpIdx = rows.findIndex((r) => r && r.isGroup && categoryRegex.test(String(r.label || '').trim()));
+        if (grpIdx === -1) {
+          return [...rows, { isGroup: true, label: categoryLabel }, ...newItems];
+        }
+        let insertAt = grpIdx + 1;
+        while (insertAt < rows.length && !(rows[insertAt] && rows[insertAt].isGroup)) {
+          insertAt += 1;
+        }
+        rows.splice(insertAt, 0, ...newItems);
+        return rows;
+      };
+
       const applyExcel = (append) => {
-        const newRows = parseExcelRows(exText?.value || '');
-        if (!newRows.length) return;
+        let matRows = parseCategoryExcelRows(exMat?.value || '');
+        let shopRows = parseCategoryExcelRows(exShop?.value || '');
+
+        // Bonus: if user pasted a mixed Excel list containing both -MAT- and -SHOP- into Box 1 while Box 2 is empty, auto-split!
+        if (matRows.length > 0 && shopRows.length === 0) {
+          const hasMatId = matRows.some((r) => /[-_\s]MAT[-_\s]|MATERIAL/i.test(r.cells[1] || ''));
+          const hasShopId = matRows.some((r) => /[-_\s](SHOP|DWG|SD)[-_\s]|SHOP\s*DRAWING/i.test(r.cells[1] || ''));
+          if (hasMatId && hasShopId) {
+            shopRows = matRows.filter((r) => /[-_\s](SHOP|DWG|SD)[-_\s]|SHOP\s*DRAWING/i.test(r.cells[1] || ''));
+            matRows = matRows.filter((r) => !/[-_\s](SHOP|DWG|SD)[-_\s]|SHOP\s*DRAWING/i.test(r.cells[1] || ''));
+          }
+        }
+
+        const totalAdded = matRows.length + shopRows.length;
+        if (!totalAdded) {
+          getBridge()?.showToast?.('กรุณาวางข้อมูลจาก Excel ในช่อง MATERIAL หรือ SHOP DRAWING อย่างน้อย 1 รายการ');
+          return;
+        }
+
         cfg.conzolMode = 'table';
-        cfg.conzolTable.rows = append ? [...(cfg.conzolTable.rows || []), ...newRows] : newRows;
+        if (append) {
+          let merged = [...(cfg.conzolTable.rows || [])];
+          merged = insertRowsIntoCategory(merged, 'MATERIAL', /material/i, matRows);
+          merged = insertRowsIntoCategory(merged, 'SHOP DRAWING', /shop\s*drawing|shop/i, shopRows);
+          cfg.conzolTable.rows = renumberConzolRows(merged);
+        } else {
+          const built = [];
+          if (matRows.length) {
+            built.push({ isGroup: true, label: 'MATERIAL' }, ...matRows);
+          }
+          if (shopRows.length) {
+            built.push({ isGroup: true, label: 'SHOP DRAWING' }, ...shopRows);
+          }
+          cfg.conzolTable.rows = renumberConzolRows(built);
+        }
+
         saveCfg(cfg);
         exModal?.classList.add('hidden');
         draw();
-        getBridge()?.showToast?.(`นำเข้าตาราง Conzol จาก Excel แล้ว (${newRows.length} แถว)`);
+        getBridge()?.showToast?.(`นำเข้าตาราง Conzol แล้ว (MATERIAL ${matRows.length} · SHOP DRAWING ${shopRows.length} รายการ)`);
       };
       const btnExAppend = root.querySelector('#sp-cz-excel-append');
       if (btnExAppend) btnExAppend.onclick = () => applyExcel(true);
