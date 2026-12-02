@@ -16,7 +16,7 @@
   const SHARED_PILING_CONFIG_KEY = 'PE12_DAILY_REPORT_CONFIG';
   const SUPABASE_URL = 'https://gyzrsrxzzturoqwhuiul.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5enJzcnh6enR1cm9xd2h1aXVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0ODYxNDcsImV4cCI6MjA5MTA2MjE0N30.CJAFW3acVnOwb5hvSDO6H0TGPTK__MOTBdgUxUWpM70';
-  const SHARED_SIG_FIELDS = ['toCompany', 'recipient', 'authorCompany', 'author', 'authorRole', 'authorSignatureImg', 'reviewerCompany', 'reviewer', 'reviewerRole', 'reviewerSignatureImg', 'conzolTitle', 'conzolTable', 'conzolImageUrl'];
+  const SHARED_SIG_FIELDS = ['toCompany', 'recipient', 'authorCompany', 'author', 'authorRole', 'authorSignatureImg', 'reviewerCompany', 'reviewer', 'reviewerRole', 'reviewerSignatureImg', 'conzolMode', 'conzolTitle', 'conzolTable', 'conzolImageUrl', 'conzolRotate90', 'conzolUpdatedAt'];
   const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const THAI_MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 
@@ -221,11 +221,156 @@
     return merged;
   }
 
-  function saveCfg(cfg) {
+  let spCfgSyncTimer = null;
+  let spCfgSyncInFlight = false;
+  let spCfgSyncQueued = null;
+  let spCfgSyncStatus = { state: 'idle', timeStr: '' }; // 'idle' | 'syncing' | 'synced' | 'error'
+
+  function updateCloudSyncBadge() {
+    const btn = document.getElementById('sp-cz-sync-supabase');
+    if (!btn) return;
+    if (spCfgSyncStatus.state === 'syncing') {
+      btn.textContent = '⏳ กำลังซิงค์...';
+      btn.className = 'px-2.5 py-0.5 rounded font-bold border border-sky-700 bg-sky-50 text-sky-900 cursor-pointer whitespace-nowrap';
+    } else if (spCfgSyncStatus.state === 'synced') {
+      btn.textContent = spCfgSyncStatus.timeStr ? `☁️ ซิงค์แล้ว ${spCfgSyncStatus.timeStr}` : '☁️ ซิงค์แล้ว';
+      btn.className = 'px-2.5 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer whitespace-nowrap';
+    } else if (spCfgSyncStatus.state === 'error') {
+      btn.textContent = '⚠️ ซิงค์ไม่สำเร็จ (ลองใหม่)';
+      btn.className = 'px-2.5 py-0.5 rounded font-bold border border-rose-600 bg-rose-50 text-rose-800 hover:bg-rose-100 cursor-pointer whitespace-nowrap';
+    } else {
+      btn.textContent = '☁️ ซิงค์ Supabase';
+      btn.className = 'px-2.5 py-0.5 rounded font-bold border border-sky-700 bg-sky-50 text-sky-900 hover:bg-sky-100 cursor-pointer whitespace-nowrap';
+    }
+  }
+
+  async function pushReportConfigToSupabase(cfg, opts = {}) {
+    if (spCfgSyncInFlight) {
+      spCfgSyncQueued = { cfg: JSON.parse(JSON.stringify(cfg)), opts };
+      return false;
+    }
+    spCfgSyncInFlight = true;
+    spCfgSyncStatus = { state: 'syncing', timeStr: spCfgSyncStatus.timeStr };
+    updateCloudSyncBadge();
+
+    try {
+      const getRes = await fetch(SUPABASE_URL + '/rest/v1/project_data?id=eq.1&select=data', {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+        cache: 'no-store',
+      });
+      if (!getRes.ok) throw new Error('GET HTTP ' + getRes.status);
+      const rows = await getRes.json();
+      if (!rows || !rows[0] || !rows[0].data) throw new Error('Empty project_data');
+
+      const data = rows[0].data;
+      const nowIso = new Date().toISOString();
+      const conzolTs = cfg.conzolUpdatedAt || nowIso;
+
+      // 1. Merge shared Page 4 (Conzol) + Signatures into data.dailyReportConfig (synced across Sheet Pile & Piling!)
+      const existingDr = (data.dailyReportConfig && typeof data.dailyReportConfig === 'object') ? data.dailyReportConfig : {};
+      const sharedPatch = {};
+      SHARED_SIG_FIELDS.forEach((k) => {
+        if (cfg[k] !== undefined) sharedPatch[k] = cfg[k];
+      });
+      sharedPatch.conzolUpdatedAt = conzolTs;
+      data.dailyReportConfig = { ...existingDr, ...sharedPatch };
+      data.dailyReportConfigLastUpdated = nowIso;
+      data.conzolLastUpdated = conzolTs;
+
+      // 2. Also persist Sheet Pile Page 1 config (manpower / machinery / materials / remarks / weather)
+      data.sheetpileReportCfg = {
+        projectName: cfg.projectName,
+        workPermit: cfg.workPermit,
+        workPermitOther: cfg.workPermitOther,
+        normalHours: cfg.normalHours,
+        overtimeHours: cfg.overtimeHours,
+        startTime: cfg.startTime,
+        endTime: cfg.endTime,
+        weatherImpact: cfg.weatherImpact,
+        weatherHours: cfg.weatherHours,
+        attachmentPages: cfg.attachmentPages,
+        remarks1: cfg.remarks1,
+        remarks21: cfg.remarks21,
+        remarks22: cfg.remarks22,
+        remarks23: cfg.remarks23,
+        remarks24: cfg.remarks24,
+        extraRows: cfg.extraRows,
+        manpower: cfg.manpower,
+        materials: cfg.materials,
+        obstacles: cfg.obstacles,
+        solutions: cfg.solutions,
+        updatedAt: cfg.updatedAt || nowIso,
+      };
+      data.sheetpileReportCfgLastUpdated = cfg.updatedAt || nowIso;
+
+      const patchRes = await fetch(SUPABASE_URL + '/rest/v1/project_data?id=eq.1', {
+        method: 'PATCH',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({ data }),
+        keepalive: Boolean(opts.keepalive),
+      });
+      if (!patchRes.ok) {
+        const errTxt = await patchRes.text().catch(() => '');
+        throw new Error('PATCH HTTP ' + patchRes.status + (errTxt ? ': ' + errTxt.slice(0, 80) : ''));
+      }
+
+      const d = new Date();
+      const timeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      spCfgSyncStatus = { state: 'synced', timeStr };
+      updateCloudSyncBadge();
+      if (opts.showToast) {
+        getBridge()?.showToast?.(opts.toastMsg || '☁️ ซิงค์ข้อมูลรายงาน (รวมหน้า 4 Conzol) ขึ้น Supabase แล้ว');
+      }
+      return true;
+    } catch (e) {
+      console.warn('Supabase report config sync error:', e);
+      spCfgSyncStatus = { state: 'error', timeStr: spCfgSyncStatus.timeStr };
+      updateCloudSyncBadge();
+      if (opts.showToast) {
+        getBridge()?.showToast?.('⚠️ บันทึกในเครื่องแล้ว แต่ซิงค์ Supabase ไม่สำเร็จ (' + (e?.message || 'Network') + ')');
+      }
+      return false;
+    } finally {
+      spCfgSyncInFlight = false;
+      if (spCfgSyncQueued) {
+        const next = spCfgSyncQueued;
+        spCfgSyncQueued = null;
+        pushReportConfigToSupabase(next.cfg, next.opts);
+      }
+    }
+  }
+
+  function scheduleReportConfigSync(cfg, opts = {}) {
+    if (spCfgSyncTimer) {
+      clearTimeout(spCfgSyncTimer);
+      spCfgSyncTimer = null;
+    }
+    if (opts.immediate) {
+      pushReportConfigToSupabase(cfg, opts);
+      return;
+    }
+    const snapshot = JSON.parse(JSON.stringify(cfg));
+    spCfgSyncTimer = setTimeout(() => {
+      spCfgSyncTimer = null;
+      pushReportConfigToSupabase(snapshot, opts);
+    }, 650);
+  }
+
+  function saveCfg(cfg, opts = {}) {
+    const nowIso = new Date().toISOString();
+    if (!opts.skipCloud) {
+      cfg.updatedAt = nowIso;
+      if (opts.conzol) cfg.conzolUpdatedAt = nowIso;
+    }
     try {
       localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
     } catch {}
-    // Keep shared signature fields in sync with Piling Daily Report
+    // Keep shared signature & Page 4 Conzol fields in sync with Piling Daily Report
     try {
       const existing = JSON.parse(localStorage.getItem(SHARED_PILING_CONFIG_KEY) || '{}');
       SHARED_SIG_FIELDS.forEach((k) => {
@@ -233,26 +378,70 @@
       });
       localStorage.setItem(SHARED_PILING_CONFIG_KEY, JSON.stringify(existing));
     } catch {}
+    if (!opts.skipCloud) {
+      scheduleReportConfigSync(cfg, opts);
+    }
   }
 
-  async function syncSharedSignaturesFromSupabase(cfg, onUpdated) {
+  async function syncSharedSignaturesFromSupabase(cfg, onUpdated, forcePull = false) {
+    if (spCfgSyncInFlight || spCfgSyncTimer) return;
     try {
       const res = await fetch(SUPABASE_URL + '/rest/v1/project_data?id=eq.1&select=data', {
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+        cache: 'no-store',
       });
+      if (!res.ok) return;
       const rows = await res.json();
-      const sc = rows?.[0]?.data?.dailyReportConfig;
-      if (!sc || typeof sc !== 'object') return;
+      const data = rows?.[0]?.data;
+      if (!data || typeof data !== 'object') return;
+
       let changed = false;
-      SHARED_SIG_FIELDS.forEach((k) => {
-        if (sc[k] !== undefined && sc[k] !== null && sc[k] !== '' && cfg[k] !== sc[k]) {
-          cfg[k] = sc[k];
-          changed = true;
+
+      // 1. Sync shared signatures + Page 4 Conzol (respecting timestamps so newer local edits are NEVER overwritten!)
+      const sc = data.dailyReportConfig;
+      if (sc && typeof sc === 'object') {
+        const remoteConzolTs = Date.parse(data.conzolLastUpdated || sc.conzolUpdatedAt || data.dailyReportConfigLastUpdated || '') || 0;
+        const localConzolTs = Date.parse(cfg.conzolUpdatedAt || '') || 0;
+        const conzolKeys = new Set(['conzolMode', 'conzolTitle', 'conzolTable', 'conzolImageUrl', 'conzolRotate90', 'conzolUpdatedAt']);
+        const shouldPullConzol = forcePull || !localConzolTs || remoteConzolTs > localConzolTs;
+
+        SHARED_SIG_FIELDS.forEach((k) => {
+          if (sc[k] === undefined || sc[k] === null) return;
+          if (conzolKeys.has(k) && !shouldPullConzol) return;
+          if (typeof sc[k] === 'string' && sc[k] === '' && !conzolKeys.has(k)) return;
+          if (JSON.stringify(cfg[k]) !== JSON.stringify(sc[k])) {
+            cfg[k] = sc[k];
+            changed = true;
+          }
+        });
+        if (shouldPullConzol && remoteConzolTs > 0) {
+          cfg.conzolUpdatedAt = data.conzolLastUpdated || sc.conzolUpdatedAt || data.dailyReportConfigLastUpdated;
         }
-      });
+      }
+
+      // 2. Sync Sheet Pile Page 1 config (manpower / machinery / materials / remarks) if cloud is newer
+      const remoteSp = data.sheetpileReportCfg;
+      if (remoteSp && typeof remoteSp === 'object') {
+        const remoteSpTs = Date.parse(data.sheetpileReportCfgLastUpdated || remoteSp.updatedAt || '') || 0;
+        const localSpTs = Date.parse(cfg.updatedAt || '') || 0;
+        if (forcePull || !localSpTs || remoteSpTs > localSpTs) {
+          ['projectName', 'workPermit', 'workPermitOther', 'normalHours', 'overtimeHours', 'startTime', 'endTime', 'weatherImpact', 'weatherHours', 'attachmentPages', 'remarks1', 'remarks21', 'remarks22', 'remarks23', 'remarks24', 'extraRows', 'manpower', 'materials', 'obstacles', 'solutions'].forEach((k) => {
+            if (remoteSp[k] !== undefined && JSON.stringify(cfg[k]) !== JSON.stringify(remoteSp[k])) {
+              cfg[k] = remoteSp[k];
+              changed = true;
+            }
+          });
+          if (remoteSpTs > 0) cfg.updatedAt = data.sheetpileReportCfgLastUpdated || remoteSp.updatedAt;
+        }
+      }
+
+      const d = new Date();
+      spCfgSyncStatus = { state: 'synced', timeStr: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` };
       if (changed) {
-        saveCfg(cfg);
+        saveCfg(cfg, { skipCloud: true });
         if (typeof onUpdated === 'function') onUpdated();
+      } else {
+        updateCloudSyncBadge();
       }
     } catch {}
   }
@@ -1794,6 +1983,7 @@
             <button id="sp-cz-add-row" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-400 bg-white hover:bg-slate-100 cursor-pointer">+ เพิ่มแถว</button>
             <button id="sp-cz-add-group" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-400 bg-white hover:bg-slate-100 cursor-pointer">+ เพิ่มหมวด</button>
             <button id="sp-cz-paste-excel" type="button" class="px-2.5 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">📊 วางจาก Excel</button>
+            <button id="sp-cz-sync-supabase" type="button" class="px-2.5 py-0.5 rounded font-bold border border-sky-700 bg-sky-50 text-sky-900 hover:bg-sky-100 cursor-pointer whitespace-nowrap" title="บันทึก/ซิงค์ข้อมูลหน้า 4 (Conzol) และตั้งค่าหน้า 1 ขึ้น Supabase Cloud">☁️ ซิงค์ Supabase</button>
             ${cfg.conzolMode === 'image' ? `<button id="sp-conzol-rotate-top" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-900 bg-white hover:bg-slate-100 cursor-pointer">🔄 หมุน 90°</button>` : ''}
           </div>
         </div>
@@ -1918,7 +2108,10 @@
       // Bind Page 1 Form Inputs & Weather Clocks
       root.querySelectorAll('[data-cfg]').forEach((el) => {
         const k = el.dataset.cfg;
-        el.oninput = (e) => { cfg[k] = e.target.value; saveCfg(cfg); };
+        el.oninput = (e) => {
+          cfg[k] = e.target.value;
+          saveCfg(cfg, k === 'conzolTitle' ? { conzol: true } : {});
+        };
         if (k === 'date') {
           el.onchange = (e) => {
             cfg[k] = e.target.value || todayIso();
@@ -2076,7 +2269,7 @@
 
       const closeResModal = () => {
         showResourceModal = false;
-        saveCfg(cfg);
+        saveCfg(cfg, { immediate: true, showToast: true, toastMsg: '☁️ บันทึกและซิงค์รายการหน้า 1 ขึ้น Supabase แล้ว' });
         draw();
       };
       const btnCloseRes = root.querySelector('#sp-p1-res-close');
@@ -2194,11 +2387,19 @@
         if (cap) cap.oninput = (e) => { slot.caption = e.target.value; };
       });
 
-      // Bind Page 4 Consult Table & Image Mode
+      // Bind Page 4 Consult Table & Image Mode (Auto-Sync to Supabase Cloud)
+      const czSyncBtn = root.querySelector('#sp-cz-sync-supabase');
+      if (czSyncBtn) {
+        czSyncBtn.onclick = () => {
+          saveCfg(cfg, { conzol: true, immediate: true, showToast: true, toastMsg: '☁️ ซิงค์หน้า 4 (Conzol) และข้อมูลรายงานขึ้น Supabase เรียบร้อยแล้ว' });
+        };
+      }
+      updateCloudSyncBadge();
+
       const czModeTbl = root.querySelector('#sp-cz-mode-table');
-      if (czModeTbl) czModeTbl.onclick = () => { cfg.conzolMode = 'table'; saveCfg(cfg); draw(); };
+      if (czModeTbl) czModeTbl.onclick = () => { cfg.conzolMode = 'table'; saveCfg(cfg, { conzol: true, immediate: true }); draw(); };
       const czModeImg = root.querySelector('#sp-cz-mode-image');
-      if (czModeImg) czModeImg.onclick = () => { cfg.conzolMode = 'image'; saveCfg(cfg); draw(); };
+      if (czModeImg) czModeImg.onclick = () => { cfg.conzolMode = 'image'; saveCfg(cfg, { conzol: true, immediate: true }); draw(); };
       const czAddRow = root.querySelector('#sp-cz-add-row');
       if (czAddRow) {
         czAddRow.onclick = () => {
@@ -2206,7 +2407,7 @@
           const rows = cfg.conzolTable.rows;
           const nextNum = rows.filter((r) => r && !r.isGroup).length + 1;
           rows.push({ isGroup: false, cells: [String(nextNum), '', '', 'AP', ''] });
-          saveCfg(cfg);
+          saveCfg(cfg, { conzol: true, immediate: true });
           draw();
         };
       }
@@ -2215,12 +2416,12 @@
         czAddGrp.onclick = () => {
           cfg.conzolMode = 'table';
           cfg.conzolTable.rows.push({ isGroup: true, label: 'หมวดใหม่' });
-          saveCfg(cfg);
+          saveCfg(cfg, { conzol: true, immediate: true });
           draw();
         };
       }
       root.querySelectorAll('[data-cz-group]').forEach((inp) => {
-        inp.oninput = (e) => { cfg.conzolTable.rows[parseInt(inp.dataset.czGroup, 10)].label = e.target.value; saveCfg(cfg); };
+        inp.oninput = (e) => { cfg.conzolTable.rows[parseInt(inp.dataset.czGroup, 10)].label = e.target.value; saveCfg(cfg, { conzol: true }); };
       });
       root.querySelectorAll('[data-cz-cell]').forEach((ta) => {
         ta.style.height = 'auto';
@@ -2241,13 +2442,13 @@
             ta.style.color = st.color;
             ta.style.fontWeight = st.bold ? '700' : '400';
           }
-          saveCfg(cfg);
+          saveCfg(cfg, { conzol: true });
         };
       });
       root.querySelectorAll('[data-cz-del]').forEach((btn) => {
         btn.onclick = () => {
           cfg.conzolTable.rows.splice(parseInt(btn.dataset.czDel, 10), 1);
-          saveCfg(cfg);
+          saveCfg(cfg, { conzol: true, immediate: true });
           draw();
         };
       });
@@ -2257,16 +2458,16 @@
           const file = e.target.files?.[0];
           if (!file) return;
           const r = new FileReader();
-          r.onload = () => { cfg.conzolImageUrl = r.result; saveCfg(cfg); draw(); };
+          r.onload = () => { cfg.conzolImageUrl = r.result; saveCfg(cfg, { conzol: true, immediate: true, showToast: true, toastMsg: '☁️ อัปโหลดและซิงค์ภาพเอกสาร Consult ขึ้น Supabase แล้ว' }); draw(); };
           r.readAsDataURL(file);
         };
       }
       const czRot = root.querySelector('#sp-conzol-rotate');
-      if (czRot) czRot.onclick = () => { cfg.conzolRotate90 = !cfg.conzolRotate90; saveCfg(cfg); draw(); };
+      if (czRot) czRot.onclick = () => { cfg.conzolRotate90 = !cfg.conzolRotate90; saveCfg(cfg, { conzol: true, immediate: true }); draw(); };
       const czRotTop = root.querySelector('#sp-conzol-rotate-top');
-      if (czRotTop) czRotTop.onclick = () => { cfg.conzolRotate90 = !cfg.conzolRotate90; saveCfg(cfg); draw(); };
+      if (czRotTop) czRotTop.onclick = () => { cfg.conzolRotate90 = !cfg.conzolRotate90; saveCfg(cfg, { conzol: true, immediate: true }); draw(); };
       const czClr = root.querySelector('#sp-conzol-clear');
-      if (czClr) czClr.onclick = () => { cfg.conzolImageUrl = ''; saveCfg(cfg); draw(); };
+      if (czClr) czClr.onclick = () => { cfg.conzolImageUrl = ''; saveCfg(cfg, { conzol: true, immediate: true }); draw(); };
 
       // Excel Paste Modal Handlers (2 Categories: MATERIAL & SHOP DRAWING + Quoted Multi-line TSV Support)
       const exModal = root.querySelector('#sp-cz-excel-modal');
@@ -2431,10 +2632,14 @@
           cfg.conzolTable.rows = renumberConzolRows(built);
         }
 
-        saveCfg(cfg);
+        saveCfg(cfg, {
+          conzol: true,
+          immediate: true,
+          showToast: true,
+          toastMsg: `☁️ นำเข้าและซิงค์หน้า 4 ขึ้น Supabase แล้ว (MATERIAL ${matRows.length} · SHOP DRAWING ${shopRows.length} รายการ)`,
+        });
         exModal?.classList.add('hidden');
         draw();
-        getBridge()?.showToast?.(`นำเข้าตาราง Conzol แล้ว (MATERIAL ${matRows.length} · SHOP DRAWING ${shopRows.length} รายการ)`);
       };
       const btnExAppend = root.querySelector('#sp-cz-excel-append');
       if (btnExAppend) btnExAppend.onclick = () => applyExcel(true);
