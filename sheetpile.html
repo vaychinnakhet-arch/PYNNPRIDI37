@@ -1134,9 +1134,35 @@
                 <button type="button" data-toggle-id="JACK_01_West" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Preload Jack 1 (B)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
                 <button type="button" data-toggle-id="JACK_02_East" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Preload Jack 2 (A)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
               </div>
-              <div class="mt-2 px-2 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[10.5px] text-[#1E3A8A] leading-snug">
-                <b>Preload เป้าหมาย (50% Na):</b> Case B ≈ <b>14 ตัน</b> (95–100 bar @100t) · Case A ≈ <b>21 ตัน</b> (145–150 bar @100t)<br>
-                <span class="font-mono text-[9.5px] text-[#334155]">สูตร: bar = ตัน × 981 / A_ram(cm²) · เทียบใบ Calibration แม่แรงจริง</span>
+              <div class="mt-2 px-2.5 py-2 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[10.5px] text-[#1E3A8A] leading-snug">
+                <b>Preload เป้าหมาย (Layer 1 · Hirose):</b> <b class="text-[#1D4ED8]">20.71 ตัน</b> <span class="text-[#334155]">(50% ของ 41.41 ตัน · 9.20 t/m × 4.50 ม. · อัด 3 Step)</span>
+                <details class="mt-1.5">
+                  <summary class="cursor-pointer select-none font-semibold text-[10px] text-[#1D4ED8] hover:underline">ตารางความดัน psi 3 Step (ใบ Calibration จริง 09/12/2026)</summary>
+                  <div class="mt-1.5 overflow-x-auto rounded border border-[#BFDBFE] bg-white">
+                    <table class="w-full text-[9.5px] font-mono text-[#1E293B] border-collapse">
+                      <thead>
+                        <tr class="bg-[#DBEAFE] text-[#1E3A8A]">
+                          <th class="text-left px-1.5 py-1 font-sans font-semibold">รุ่นแม่แรง + ปั๊ม</th>
+                          <th class="text-right px-1 py-1">S1</th>
+                          <th class="text-right px-1 py-1">S2</th>
+                          <th class="text-right px-1 py-1">S3 (psi)</th>
+                          <th class="text-right px-1.5 py-1">bar</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-[#E2E8F0]">
+                        <tr><td class="px-1.5 py-0.5 font-sans">H35 + Hand HP3000</td><td class="text-right px-1">611</td><td class="text-right px-1">1,222</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,833</td><td class="text-right px-1.5">126.4</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">H35 + Auto Pump</td><td class="text-right px-1">569</td><td class="text-right px-1">1,139</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,708</td><td class="text-right px-1.5">117.8</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">KOP + Hand HP3000</td><td class="text-right px-1">562</td><td class="text-right px-1">1,123</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,685</td><td class="text-right px-1.5">116.2</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">KOP + Auto Pump</td><td class="text-right px-1">548</td><td class="text-right px-1">1,096</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,644</td><td class="text-right px-1.5">113.3</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">UJ35 + Hand Pump</td><td class="text-right px-1">391</td><td class="text-right px-1">783</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,174</td><td class="text-right px-1.5">80.9</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">UJ35 + Auto Pump</td><td class="text-right px-1">340</td><td class="text-right px-1">680</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,020</td><td class="text-right px-1.5">70.3</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">HJ35 + Hand Pump</td><td class="text-right px-1">329</td><td class="text-right px-1">658</td><td class="text-right px-1 font-bold text-[#1D4ED8]">988</td><td class="text-right px-1.5">68.1</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">HJ35 + Auto Pump</td><td class="text-right px-1">345</td><td class="text-right px-1">690</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,035</td><td class="text-right px-1.5">71.4</td></tr>
+                        <tr><td class="px-1.5 py-0.5 font-sans">KOPL</td><td class="text-right px-1">381</td><td class="text-right px-1">762</td><td class="text-right px-1 font-bold text-[#1D4ED8]">1,143</td><td class="text-right px-1.5">78.8</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -2849,7 +2875,7 @@
             cat === 'sheetpile' ? `${gridLabel} · ${spModel} (Case ${spCase}) · ยาว ${spLen.toFixed(2)} ม. · หนา 13 มม. (${item?.weight_kg || Math.round(spLen * 60)} กก.)`
             : cat === 'packing_concrete' ? `${gridLabel} · ยาว ${item?.length_m || 2.0} ม. · ${item?.vol_m3 || 0.21} ลบ.ม. · แนะนำ 280 ksc (Cyl) / 320 (Cube) แข็ง ≥100 ksc ก่อน Preload`
             : cat === 'lean_concrete' ? (single.includes('CASE_B') ? 'Case B (West) · EL. -2.90 → -2.70 ม. · หนา 20 ซม. · 13.32 ลบ.ม. (210 ksc แบบ / 280 ksc โครงการ)' : 'Case A (East) · EL. -3.80 → -3.60 ม. · หนา 20 ซม. · 20.68 ลบ.ม. (210 ksc แบบ / 280 ksc โครงการ)')
-            : cat === 'jack' ? (single.includes('West') ? 'Preload Jack (Case B) · แนะนำ ~14 ตัน (95–100 bar @100t / 195–200 bar @50t)' : 'Preload Jack (Case A) · แนะนำ ~21 ตัน (145–150 bar @100t / 290–300 bar @50t)')
+            : cat === 'jack' ? (single.includes('West') ? 'Preload Jack 1 (West · Layer 1) · เป้าหมาย Hirose 20.71 ตัน (50% Na · อัด 3 Step) · H35: 1,833/1,708 psi · UJ35: 1,174/1,020 psi · HJ35: 988/1,035 psi' : 'Preload Jack 2 (East · Layer 1) · เป้าหมาย Hirose 20.71 ตัน (50% Na · อัด 3 Step) · H35: 1,833/1,708 psi · UJ35: 1,174/1,020 psi · HJ35: 988/1,035 psi')
             : isDiag ? `Diagonal Strut H-350 (ค้ำยันทะแยงมุม 45°) · ยาวรวม ${item?.length_m || 6.41} ม. · น็อต F10T (8 ตัว) + Packing กันรูด`
             : `ค้ำยันระบบ ERSS · ยาว ${item?.length_m || '-'} ม. (Ctrl+คลิก เลือกเพิ่ม)`;
           const cur = state.statuses[single] || 'pending';
@@ -3180,7 +3206,7 @@
           `2. ขุดดิน 2 ระดับ + ลีน 20 ซม. (Case B -2.90ม. / Case A -3.80ม.): EL. ${k.depth === 0 ? '0.00' : '-' + k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)}/586.1 ลบ.ม. · ${k.exPct}%)`,
           `3. Waler / Main & Diagonal Strut (H-350): Waler ${k.walerM.toFixed(1)}/53.88 ม. · Strut/Diagonal ${k.strutDone}/6 (${k.strutM.toFixed(1)}/38.76 ม.)`,
           `4. Packing Concrete (280/320 ksc): ${k.pcM.toFixed(1)}/55.6 ม. (${k.pcVol.toFixed(2)}/${k.pcTotalVol} ลบ.ม. · ${k.pcPct}%)`,
-          `5. Preload Jack (เป้าหมาย Case B ~14 ตัน / Case A ~21 ตัน): ${k.jkDone}/2 จุด`
+          `5. Preload Jack (เป้าหมาย Hirose 20.71 ตัน · 50% Na · อัด 3 Step): ${k.jkDone}/2 จุด`
         ].join('\n');
         copyTextWithFallback(txt);
         document.getElementById('sp-report-dropdown')?.classList.add('hidden');

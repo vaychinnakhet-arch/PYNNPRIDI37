@@ -496,7 +496,7 @@
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-black">${s.sp.caseB.pct}%</td>
             </tr>
             <tr class="bg-[#FAF5EE]/60">
-              <td class="border border-[#1D2B45] px-2 py-1.5 font-bold">3. Waler / Main &amp; Diagonal Strut · Packing (280 ksc) · Preload (14/21 ตัน)</td>
+              <td class="border border-[#1D2B45] px-2 py-1.5 font-bold">3. Waler / Main &amp; Diagonal Strut · Packing (280 ksc) · Preload (20.71 ตัน)</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">Waler ${s.bracing.walerDoneM}ม. · Strut/Diag ${s.bracing.strutDone}/6 · PC ${s.bracing.pcDoneVol}ม³</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono">53.88ม. · 38.76ม. · ${s.bracing.pcTotalVol} ม³</td>
               <td class="border border-[#1D2B45] px-2 py-1.5 text-right font-mono font-black">${s.bracing.pct}%</td>
