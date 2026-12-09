@@ -808,7 +808,7 @@
                   <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/50 hover:bg-[#FAF5EE] cursor-pointer transition-colors">
                     <span class="flex items-center gap-2 min-w-0">
                       <span class="w-2.5 h-2.5 rounded-full bg-[#C64828] shrink-0"></span>
-                      <span class="truncate">Waler &amp; Strut</span>
+                      <span class="truncate">Waler / Strut / Diagonal</span>
                     </span>
                     <input id="tog-bracing" type="checkbox" checked class="sr-only peer" />
                     <span class="sp-layer-switch"></span>
@@ -819,6 +819,14 @@
                       <span class="truncate">Packing Concrete</span>
                     </span>
                     <input id="tog-pc" type="checkbox" checked class="sr-only peer" />
+                    <span class="sp-layer-switch"></span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/50 hover:bg-[#FAF5EE] cursor-pointer transition-colors">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#94A3B8] border border-[#334155] shrink-0"></span>
+                      <span class="truncate">ลีน 20 ซม. (Lean)</span>
+                    </span>
+                    <input id="tog-lean" type="checkbox" checked class="sr-only peer" />
                     <span class="sp-layer-switch"></span>
                   </label>
                 </div>
@@ -991,28 +999,37 @@
             <!-- PANEL A: EXCAVATION SLIDER -->
             <div id="dock-panel-excavation">
               <div class="flex items-center justify-between flex-wrap gap-1.5 mb-1.5">
-                <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                   <span class="pynn-badge pynn-badge-sienna pynn-mono-id text-[9.5px] sm:text-[10px]">EXCAVATION</span>
                   <span class="text-[11.5px] sm:text-xs font-semibold text-[#181A1F]">
                     ระดับขุด: <span id="slider-el-label" class="pynn-mono-id font-bold text-[#AD421E]">EL. 0.00 ม. (ดินเต็ม)</span>
                   </span>
+                  <label class="inline-flex items-center gap-1 bg-white border border-[#CBD5E1] rounded-[6px] px-1.5 py-0.5 text-[10.5px] font-mono font-bold text-[#1D2B45]" title="พิมพ์ระดับขุดละเอียดระดับ 1 ซม. (0.00 - 3.80 ม. รวมลีน 20 ซม.)">
+                    <span class="text-[#64748B]">-</span>
+                    <input id="excavation-num-input" type="number" min="0" max="3.80" step="0.01" value="0.00" aria-label="กรอกระดับขุดดิน (เมตร)" class="w-12 text-center bg-transparent outline-none text-[#AD421E] font-bold" />
+                    <span class="text-[#64748B]">ม.</span>
+                  </label>
                 </div>
                 <div class="flex items-center gap-1 flex-nowrap overflow-x-auto sp-toolbar-scroll max-w-full">
                   <button type="button" data-depth="0" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#DFDDD6] bg-white text-[11px] font-semibold text-[#181A1F] hover:bg-[#F5F1E8] shrink-0">0.00m</button>
                   <button type="button" data-depth="1.0" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#DFDDD6] bg-white text-[11px] font-semibold text-[#181A1F] hover:bg-[#F5F1E8] shrink-0">-1.00m</button>
                   <button type="button" data-depth="1.5" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#DFDDD6] bg-white text-[11px] font-semibold text-[#181A1F] hover:bg-[#F5F1E8] shrink-0">-1.50m</button>
                   <button type="button" data-depth="2.5" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#DFDDD6] bg-white text-[11px] font-semibold text-[#181A1F] hover:bg-[#F5F1E8] shrink-0">-2.50m</button>
-                  <button type="button" data-depth="2.75" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#0284C7]/50 bg-[#F0F9FF] text-[11px] font-bold text-[#0369A1] hover:bg-[#E0F2FE] shrink-0" title="ครบระดับก้นบ่อ Case B (F20A)">-2.75m (B)</button>
-                  <button type="button" data-depth="3.65" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#DC2626]/50 bg-[#FEF2F2] text-[11px] font-bold text-[#B91C1C] hover:bg-[#FEE2E2] shrink-0" title="ครบระดับก้นบ่อ Case A (F18A / บ่อลิฟต์)">-3.65m (A)</button>
+                  <button type="button" data-depth="2.90" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#0284C7]/50 bg-[#F0F9FF] text-[11px] font-bold text-[#0369A1] hover:bg-[#E0F2FE] shrink-0" title="ครบระดับก้นบ่อ Case B (ED -2.90 ม. รวมลีน 20 ซม.)">-2.90m (B)</button>
+                  <button type="button" data-depth="3.80" class="depth-preset px-2 py-0.5 min-h-[28px] rounded-[6px] border border-[#DC2626]/50 bg-[#FEF2F2] text-[11px] font-bold text-[#B91C1C] hover:bg-[#FEE2E2] shrink-0" title="ครบระดับก้นบ่อ Case A (ED -3.80 ม. รวมลีน 20 ซม.)">-3.80m (A)</button>
                 </div>
               </div>
-              <input id="excavation-slider" type="range" min="0" max="3.65" step="0.05" value="0" aria-label="ปรับระดับงานขุดดิน" class="pynn-slider w-full mt-1" />
+              <div class="flex items-center gap-1.5 mt-1">
+                <button id="btn-ex-dec" type="button" class="px-1.5 py-0.5 min-h-[26px] rounded-[6px] border border-[#CBD5E1] bg-white hover:bg-[#FAF5EE] active:scale-95 text-[11px] font-mono font-extrabold text-[#1D2B45] cursor-pointer shrink-0 select-none" title="ตื้นขึ้น 1 ซม. (-0.01 ม.)">−1ซม.</button>
+                <input id="excavation-slider" type="range" min="0" max="3.80" step="0.01" value="0" aria-label="ปรับระดับงานขุดดิน (ละเอียด 1 ซม.)" class="pynn-slider w-full" />
+                <button id="btn-ex-inc" type="button" class="px-1.5 py-0.5 min-h-[26px] rounded-[6px] border border-[#CBD5E1] bg-white hover:bg-[#FAF5EE] active:scale-95 text-[11px] font-mono font-extrabold text-[#AD421E] cursor-pointer shrink-0 select-none" title="ลึกลง 1 ซม. (+0.01 ม.)">+1ซม.</button>
+              </div>
               <div class="flex items-center justify-between text-[9.5px] font-mono font-bold text-[#475569] mt-1 px-0.5 select-none">
                 <span>0.00m</span>
                 <span>-1.50m <span class="hidden sm:inline">(S1)</span></span>
                 <span>-2.50m <span class="hidden sm:inline">(S2)</span></span>
-                <span class="text-[#0369A1]">-2.75m <span class="hidden sm:inline">(Case B)</span></span>
-                <span class="text-[#B91C1C]">-3.65m <span class="hidden sm:inline">(Case A 100%)</span></span>
+                <span class="text-[#0369A1]">-2.90m <span class="hidden sm:inline">(Case B+ลีน)</span></span>
+                <span class="text-[#B91C1C]">-3.80m <span class="hidden sm:inline">(Case A+ลีน)</span></span>
               </div>
             </div>
 
@@ -1056,7 +1073,7 @@
               </div>
 
               <!-- Pile-Cut Depth Slider -->
-              <input id="pilecut-slider" type="range" min="0" max="4.50" step="0.05" value="0" aria-label="ปรับระดับตัดหัวเข็ม" class="pynn-slider w-full" />
+              <input id="pilecut-slider" type="range" min="0" max="4.50" step="0.01" value="0" aria-label="ปรับระดับตัดหัวเข็ม (ละเอียด 1 ซม.)" class="pynn-slider w-full" />
               <div class="flex items-center justify-between text-[9.5px] font-mono font-bold text-[#475569] px-0.5 select-none">
                 <span>0.00m</span>
                 <span>-1.23m<span class="hidden sm:inline"> (F3)</span></span>
@@ -1101,25 +1118,36 @@
 
             <!-- 2. Bracing Toggles -->
             <div class="p-3 bg-[#F7F6F2] border border-[#DFDDD6] rounded-[10px]">
-              <span class="text-xs font-semibold text-[#181A1F] block mb-2">2) Bracket, Waler, Strut &amp; Jack (EL -1.00m)</span>
+              <span class="text-xs font-semibold text-[#181A1F] block mb-2">2) Bracket, Waler, Main/Diagonal Strut &amp; Preload (EL -1.00m)</span>
               <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
-                <button type="button" data-toggle-id="BRACKETS_ALL" class="quick-toggle col-span-2 px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Bracket (20 ตัว)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="BRACKETS_ALL" class="quick-toggle col-span-2 px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Bracket H200BL (20 ตัว)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
                 <button type="button" data-toggle-id="WALER_North" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Waler Grid A–B</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
                 <button type="button" data-toggle-id="WALER_South" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Waler Grid E</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
                 <button type="button" data-toggle-id="WALER_West" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Waler Grid 3–4</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
                 <button type="button" data-toggle-id="WALER_East" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Waler Grid 7</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
-                <button type="button" data-toggle-id="STRUT_01_West" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Strut 1</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
-                <button type="button" data-toggle-id="STRUT_02_East" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Strut 2</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
-                <button type="button" data-toggle-id="JACK_01_West" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Jack 1</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
-                <button type="button" data-toggle-id="JACK_02_East" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Jack 2</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="STRUT_01_West" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Main Strut 1 (W)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="STRUT_02_East" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Main Strut 2 (E)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="CORNER_NW" class="quick-toggle px-2.5 py-2 min-h-[36px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-1 text-[11px]"><span>Diagonal Strut NW</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="CORNER_NE" class="quick-toggle px-2.5 py-2 min-h-[36px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-1 text-[11px]"><span>Diagonal Strut NE</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="CORNER_SW" class="quick-toggle px-2.5 py-2 min-h-[36px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-1 text-[11px]"><span>Diagonal Strut SW</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="CORNER_SE" class="quick-toggle px-2.5 py-2 min-h-[36px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-1 text-[11px]"><span>Diagonal Strut SE</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="JACK_01_West" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Preload Jack 1 (B)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+                <button type="button" data-toggle-id="JACK_02_East" class="quick-toggle px-2.5 py-2 min-h-[38px] rounded-[8px] border border-[#DFDDD6] bg-white hover:bg-[#F5F1E8] text-[#181A1F] text-left flex items-center justify-between gap-2"><span>Preload Jack 2 (A)</span><span class="status-dot size-2.5 rounded-full bg-[#CBD5E1] border border-[#828791]"></span></button>
+              </div>
+              <div class="mt-2 px-2 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[10.5px] text-[#1E3A8A] leading-snug">
+                <b>Preload เป้าหมาย (50% Na):</b> Case B ≈ <b>14 ตัน</b> (95–100 bar @100t) · Case A ≈ <b>21 ตัน</b> (145–150 bar @100t)<br>
+                <span class="font-mono text-[9.5px] text-[#334155]">สูตร: bar = ตัน × 981 / A_ram(cm²) · เทียบใบ Calibration แม่แรงจริง</span>
               </div>
             </div>
 
             <!-- 3. Packing Concrete -->
             <div class="p-3 bg-[#F7F6F2] border border-[#DFDDD6] rounded-[10px]">
-              <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="text-xs font-semibold text-[#181A1F]">3) เท Packing Concrete</span>
                 <span id="form-pc-badge" class="pynn-mono-id text-[11px] font-semibold text-[#1F513F]">0.0 / 55.6 ม.</span>
+              </div>
+              <div class="mb-2 px-2 py-1 rounded-md bg-white border border-[#DFDDD6] text-[10px] text-[#334155] leading-snug">
+                <b>สเปกโครงการ:</b> แนะนำ <b>280 ksc (Cyl) / 320 (Cube)</b> · <span class="font-mono">NM02032 / 84321002 / ST3221</span> (ต้องแข็ง ≥100 ksc ก่อน Preload)
               </div>
               <div class="flex items-center gap-1.5">
                 <input id="input-pc-meters" type="number" min="0" max="55.62" step="1" value="0" aria-label="ความยาว Packing Concrete (เมตร)" class="w-20 min-h-[38px] px-2 py-1 bg-white border border-[#828791] rounded-[8px] pynn-mono-id text-sm font-semibold text-center text-[#181A1F]" />
@@ -1323,8 +1351,8 @@
                   <p class="text-[11px] text-[#0C4A6E] mt-1">ติด Waler/Strut @ <b>-1.00 ม.</b> → เท <b>Packing Concrete (Customer)</b> → อัด <b>Preload</b></p>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#FFF7ED] border border-[#EA580C]/50">
-                  <div class="flex items-center gap-1.5 font-display font-black text-xs text-[#C2410C]"><span class="w-5 h-5 rounded-full bg-[#F26B2A] text-white font-mono text-[10px] inline-flex items-center justify-center">4</span>ขุดลึกสุด + เท Lean ทันที</div>
-                  <p class="text-[11px] text-[#9A3412] mt-1">ขุดจริง 100% ถึง <b>-3.65 ม.</b> (Case A / F18A) · <b>-2.75 ม.</b> (Case B / F20A) <span class="text-[#64748B]">[เกณฑ์คำนวณสูงสุด -3.80 / -2.90 ม.]</span> → เท <b>Lean ทันที!</b></p>
+                  <div class="flex items-center gap-1.5 font-display font-black text-xs text-[#C2410C]"><span class="w-5 h-5 rounded-full bg-[#F26B2A] text-white font-mono text-[10px] inline-flex items-center justify-center">4</span>ขุดลึกสุด + เท Lean 20 ซม. ทันที</div>
+                  <p class="text-[11px] text-[#9A3412] mt-1">ขุดถึงระดับคำนวณ <b>-3.80 ม.</b> (Case A) · <b>-2.90 ม.</b> (Case B) → เท <b>Lean หนา 20 ซม. ทันที!</b> <span class="text-[#64748B]">(210 ksc ตามแบบ / แนะนำ 280 ksc ตามตารางโครงการ · รวม 34.0 ม³)</span></p>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#ECFDF5] border border-[#10B981]/60">
                   <div class="flex items-center gap-1.5 font-display font-black text-xs text-[#065F46]"><span class="w-5 h-5 rounded-full bg-[#10B981] text-white font-mono text-[10px] inline-flex items-center justify-center">5</span>ถม+Lean -1.70 ม. → รื้อ Bracing</div>
@@ -1395,10 +1423,22 @@
                     <td class="border border-[#CBD5E1] px-2.5 py-1.5 text-center text-[#059669] font-black">≤ 1.0 OK</td>
                   </tr>
                   <tr class="bg-[#FAF5EE]/60">
-                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-sans font-bold">Strut H-350 (ยาว 8.80 ม.)</td>
-                    <td class="border border-[#CBD5E1] px-2.5 py-1.5">N = 427.98 kN (43.6 ตัน) · K2 = 0.374</td>
-                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-bold text-[#0369A1]">N = 564.14 kN (57.5 ตัน) · K2 = 0.453</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-sans font-bold">Main Strut H-350 (ยาว 8.80 ม.)</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5">Na = 278 · N = 427.98 kN (43.6 ตัน) · K2 = 0.374</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-bold text-[#0369A1]">Na = 414 · N = 564.14 kN (57.5 ตัน) · K2 = 0.453</td>
                     <td class="border border-[#CBD5E1] px-2.5 py-1.5 text-center text-[#059669] font-black">≤ 1.0 OK</td>
+                  </tr>
+                  <tr>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-sans font-bold">Diagonal Strut H-350 (ค้ำยันทะแยงมุม 45°)</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5">L≈5.7 ม. · ทวนสอบอิสระ σc ≈ 32 MPa</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-bold">N_diag ≈ 520 kN (+Nt = 670 kN) · Waler K = 0.738</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 text-center text-[#059669] font-black">OK* (เช็คน็อต F10T)</td>
+                  </tr>
+                  <tr class="bg-[#EFF6FF]/70">
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-sans font-bold">Preload แนะนำ (30–50% ของ Na)</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5"><b>~14 ตัน</b> (95–100 bar @100t / 195–200 bar @50t)</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-bold text-[#0369A1]">~21 ตัน (145–150 bar @100t / 290–300 bar @50t)</td>
+                    <td class="border border-[#CBD5E1] px-2.5 py-1.5 text-center text-[#0369A1] font-bold">bar=ตัน×981/A</td>
                   </tr>
                   <tr>
                     <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-sans font-bold">ตอนรื้อ Bracing (H = 1.70 ม.)</td>
@@ -1488,11 +1528,12 @@
             <div class="bg-white border-2 border-[#1D2B45] rounded-2xl p-3.5 shadow-[3px_3px_0px_#1D2B45] space-y-2">
               <h3 class="font-display text-xs sm:text-sm font-black text-[#1D2B45] border-b border-[#E2D9CC] pb-1.5">🏗️ Waler, Strut, Bracket &amp; Bolts</h3>
               <ul class="space-y-1 text-[11.5px]">
-                <li>• <b>Waler &amp; Strut:</b> <span class="font-mono font-bold">H-350×350×12×19</span> (Wale/Strut 35-HA · <span class="font-mono">SS400</span>)</li>
+                <li>• <b>Waler, Main Strut &amp; Diagonal Strut:</b> <span class="font-mono font-bold">H-350×350×12×19</span> (Wale/Strut 35-HA · <span class="font-mono">SS400</span>)</li>
                 <li>• <b>Allowable Stress (SS400):</b> <span class="font-mono">ft = 195</span>, <span class="font-mono">fs = 110 N/mm²</span></li>
                 <li>• <b>Bracket รองรับ Waler:</b> <span class="font-mono font-bold">H200BL</span> เชื่อมติด Sheet Pile ลวด <span class="font-mono">E60</span> รอยเชื่อม <span class="font-mono">4 mm</span> ยาว <span class="font-mono">100/50 mm</span></li>
-                <li>• <b>Bolts ต่อมุม/ค้ำยัน:</b> <span class="font-mono font-bold">Bolt F10T</span> (4–8 ตัว) · <span class="font-mono font-bold">Bolt BN65</span> (4–12 ตัว)</li>
-                <li>• <b>Concrete (By Customer):</b> Packing Concrete อุดหลัง Waler · Lean Concrete <span class="font-mono font-bold">210 ksc หนา 0.20 ม.</span> ก้นหลุมและระดับ -1.70 ม.</li>
+                <li>• <b>Bolts ต่อมุม Diagonal Strut:</b> <span class="font-mono font-bold">Bolt F10T</span> (4–8 ตัว) · <span class="font-mono font-bold">Bolt BN65</span> (4–12 ตัว) + Shear Stopper กันรูด</li>
+                <li>• <b>Packing Concrete (By Customer):</b> แนะนำ <span class="font-mono font-bold">280 ksc (Cyl) / 320 (Cube)</span> (เอเชีย NM02032 / อินทรี 84321002 / ORC ST3221 · Local Bearing ~16.4 ksc &lt;&lt; 100 ksc) ต้องแข็ง ≥100 ksc ก่อน Preload</li>
+                <li>• <b>Lean Concrete หนา 20 ซม. (By Customer):</b> แบบ Hirose ระบุ <span class="font-mono font-bold">210 ksc</span> (หรือใช้ <b>280/320 ksc</b> ตามตารางโครงการ) ที่ก้นบ่อ <b>-2.90/-3.80 ม.</b> (รวม 34.0 ม³) และระดับ <b>-1.70 ม.</b> ก่อนรื้อ Bracing</li>
               </ul>
             </div>
           </div>
@@ -1586,7 +1627,7 @@
 
           const depthNum = Number(parsed.excavationDepth);
           const excavationDepth = Number.isFinite(depthNum)
-            ? Math.max(0, Math.min(3.65, depthNum))
+            ? Math.max(0, Math.min(3.80, depthNum))
             : base.excavationDepth;
 
           const statuses = isPlainObject(parsed.statuses) ? { ...parsed.statuses } : {};
@@ -1705,7 +1746,7 @@
           if (forceApply || !localParsed || (localIsEmpty && remoteHasData) || remoteTs > localTs) {
             state = {
               ...state,
-              excavationDepth: Math.max(0, Math.min(3.65, Number(remote.excavationDepth) || 0)),
+              excavationDepth: Math.max(0, Math.min(3.80, Number(remote.excavationDepth) || 0)),
               statuses: isPlainObject(remote.statuses) ? { ...remote.statuses } : {},
               statusDates: isPlainObject(remote.statusDates) ? { ...remote.statusDates } : {},
               pileCuts: isPlainObject(remote.pileCuts) ? { ...remote.pileCuts } : (state.pileCuts || {}),
@@ -1882,8 +1923,8 @@
         const strata = [
           { y: -0.75,  code: 'L1',  text: 'ดินถม Fill (0.00 ถึง -1.50 ม.)',                         color: '#8C7254' },
           { y: -2.00,  code: 'L2',  text: 'ดินเหนียวปนซิลท์ (-1.50 ถึง -2.50 ม.)',                  color: '#7A6855' },
-          { y: -2.75,  code: 'B',   text: 'ก้นบ่อขุด Case B (F20A) · EL -2.75 ม.',                  color: '#0369A1', highlight: true },
-          { y: -3.65,  code: 'A',   text: 'ก้นบ่อขุด Case A (F18A / บ่อลิฟต์) · EL -3.65 ม.',       color: '#AD421E', highlight: true },
+          { y: -2.90,  code: 'B',   text: 'ก้นบ่อขุด Case B (F20A + ลีน 20 ซม.) · EL -2.90 ม.',    color: '#0369A1', highlight: true },
+          { y: -3.80,  code: 'A',   text: 'ก้นบ่อขุด Case A (F18A + ลีน 20 ซม.) · EL -3.80 ม.',    color: '#AD421E', highlight: true },
           { y: -8.40,  code: 'L3',  text: 'ดินเหนียวอ่อนมาก Very Soft Clay (-2.50 ถึง -13.0 ม.)',   color: '#5A666C' },
           { y: -13.75, code: 'L3c', text: 'ชั้นทรายแทรก (-13.0 ถึง -14.5 ม. | SP -12.0/-13.5 ม.)', color: '#7B7E6F' },
           { y: -16.75, code: 'L3d', text: 'ดินเหนียวอ่อน Soft Clay (-14.5 ถึง -19.0 ม.)',           color: '#5A666C' },
@@ -2210,6 +2251,74 @@
             });
 
             scene.add(gltf.scene);
+
+            // Adjust Stage3a (-2.50 -> -2.90m) & Stage3b (-2.90 -> -3.80m) directly in Three.js + build 20cm Lean Concrete slabs!
+            if (window._leanConcreteGroup) {
+              scene.remove(window._leanConcreteGroup);
+            }
+            const leanGroup = new THREE.Group();
+            leanGroup.name = 'LeanConcrete20cmGroup';
+            window._leanConcreteGroup = leanGroup;
+            window._leanMeshes = { B: null, A: null };
+            const s3aMesh = excavationMeshes.find((m) => m.name.includes('Stage3a'));
+            const s3bMesh = excavationMeshes.find((m) => m.name.includes('Stage3b'));
+            if (s3aMesh) {
+              const b3a = new THREE.Box3().setFromObject(s3aMesh);
+              const hOld = b3a.max.y - b3a.min.y;
+              if (hOld > 0.1 && hOld < 0.35) {
+                const sy = 0.40 / hOld;
+                const topY = b3a.max.y;
+                s3aMesh.scale.y *= sy;
+                s3aMesh.position.y += topY - (topY * sy);
+              }
+            }
+            if (s3bMesh) {
+              s3bMesh.position.y -= 0.15;
+            }
+            scene.updateMatrixWorld(true);
+            if (s3aMesh && s3bMesh) {
+              const bFull = new THREE.Box3().setFromObject(s3aMesh);
+              const bEast = new THREE.Box3().setFromObject(s3bMesh);
+              const leanMat = new THREE.MeshLambertMaterial({
+                color: 0xCBD5E1,
+                emissive: new THREE.Color(0x94A3B8),
+                emissiveIntensity: 0.35,
+                side: THREE.DoubleSide,
+                polygonOffset: true,
+                polygonOffsetFactor: 1,
+                polygonOffsetUnits: 1,
+              });
+              const leanEdgeMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.75 });
+              // Case B Lean 20cm (West: EL -2.90 to -2.70)
+              const wB = Math.max(0.5, bEast.min.x - bFull.min.x);
+              const dB = Math.max(0.5, bFull.max.z - bFull.min.z);
+              const geoB = new THREE.BoxGeometry(wB - 0.04, 0.20, dB - 0.04);
+              const leanB = new THREE.Mesh(geoB, leanMat.clone());
+              leanB.name = 'LEAN_CASE_B_20cm';
+              leanB.userData.category = 'lean_concrete';
+              leanB.position.set(bFull.min.x + wB / 2, -2.80, (bFull.min.z + bFull.max.z) / 2);
+              leanB.add(new THREE.LineSegments(new THREE.EdgesGeometry(geoB, 15), leanEdgeMat));
+              leanGroup.add(leanB);
+              clickableMeshes.push(leanB);
+              meshMap.set(leanB.name, leanB);
+              window._leanMeshes.B = leanB;
+
+              // Case A Lean 20cm (East: EL -3.80 to -3.60)
+              const wA = Math.max(0.5, bEast.max.x - bEast.min.x);
+              const dA = Math.max(0.5, bEast.max.z - bEast.min.z);
+              const geoA = new THREE.BoxGeometry(wA - 0.04, 0.20, dA - 0.04);
+              const leanA = new THREE.Mesh(geoA, leanMat.clone());
+              leanA.name = 'LEAN_CASE_A_20cm';
+              leanA.userData.category = 'lean_concrete';
+              leanA.position.set(bEast.min.x + wA / 2, -3.70, (bEast.min.z + bEast.max.z) / 2);
+              leanA.add(new THREE.LineSegments(new THREE.EdgesGeometry(geoA, 15), leanEdgeMat));
+              leanGroup.add(leanA);
+              clickableMeshes.push(leanA);
+              meshMap.set(leanA.name, leanA);
+              window._leanMeshes.A = leanA;
+            }
+            scene.add(leanGroup);
+
             document.getElementById('loading-overlay').classList.add('hidden');
             if (typeof renderPilePickerGrid === 'function') renderPilePickerGrid();
             applyVisualState();
@@ -2335,9 +2444,9 @@
           if (!soilOn) { m.visible = false; return; }
           if (m.name.includes('Stage1') && d >= 1.5) m.visible = false;
           else if (m.name.includes('Stage2') && d >= 2.5) m.visible = false;
-          else if (m.name.includes('Stage3a') && d >= 2.75) m.visible = false;
-          else if (m.name.includes('Stage3b') && d >= 3.65) m.visible = false;
-          else if (m.name.includes('Stage3') && !m.name.includes('Stage3a') && !m.name.includes('Stage3b') && d >= 3.65) m.visible = false;
+          else if (m.name.includes('Stage3a') && d >= 2.90) m.visible = false;
+          else if (m.name.includes('Stage3b') && d >= 3.80) m.visible = false;
+          else if (m.name.includes('Stage3') && !m.name.includes('Stage3a') && !m.name.includes('Stage3b') && d >= 3.80) m.visible = false;
           else m.visible = true;
 
           const edgeChild = m.children.find((c) => c.isLineSegments);
@@ -2368,6 +2477,13 @@
           }
           m.material.needsUpdate = true;
         });
+
+        // 1B. Procedural Lean Concrete 20cm Slabs (Case B @ -2.90m, Case A @ -3.80m)
+        const leanOn = document.getElementById('tog-lean') ? document.getElementById('tog-lean').checked : true;
+        if (window._leanMeshes) {
+          if (window._leanMeshes.B) window._leanMeshes.B.visible = Boolean(leanOn && d >= 2.89);
+          if (window._leanMeshes.A) window._leanMeshes.A.visible = Boolean(leanOn && d >= 3.79);
+        }
 
         // 2. 93 Individual Piles: Per-pile 4D cutting, fresh concrete cap + DB16 dowels + optional red ghost stub
         const pilesOn = document.getElementById('tog-piles')?.checked ?? true;
@@ -2716,13 +2832,14 @@
         }
 
         selectedMeshName = name;
-        const labels = { sheetpile: 'SHEET PILE', waler: 'WALER BEAM', strut: 'STRUT / CORNER', jack: 'PRELOAD JACK', bracket: 'BRACKET H200BL', packing_concrete: 'PACKING CONCRETE' };
+        const labels = { sheetpile: 'SHEET PILE', waler: 'WALER BEAM', strut: 'MAIN STRUT / DIAGONAL STRUT', jack: 'PRELOAD JACK', bracket: 'BRACKET H200BL', packing_concrete: 'PACKING CONCRETE', lean_concrete: 'LEAN CONCRETE 20 CM' };
         if (selectedMeshes.size === 1) {
           const single = Array.from(selectedMeshes)[0];
           const item = metadata?.items?.find((x) => x.id === single);
           const cat = meshMap.get(single)?.userData?.category || item?.category || 'element';
-          document.getElementById('sel-cat').textContent = labels[cat] || cat.toUpperCase();
-          document.getElementById('sel-name').textContent = single;
+          const isDiag = single.startsWith('CORNER_');
+          document.getElementById('sel-cat').textContent = isDiag ? 'DIAGONAL STRUT (ค้ำยันทะแยงมุม)' : (labels[cat] || cat.toUpperCase());
+          document.getElementById('sel-name').textContent = isDiag ? `Diagonal Strut (${single.replace('CORNER_', '')})` : single;
           const sideGridMap = { North: 'แนว Grid A–B', South: 'แนว Grid E', West: 'แนว Grid 3–4', East: 'แนว Grid 7', Corner: 'แผ่นยันมุม (หน้างาน)' };
           const gridLabel = sideGridMap[item?.side] || item?.side || '-';
           const spCase = item?.case || (item?.depth_m === 12 ? 'B' : 'A');
@@ -2730,7 +2847,10 @@
           const spModel = item?.model || 'JIS FSP-III (SP-3)';
           document.getElementById('sel-detail').textContent =
             cat === 'sheetpile' ? `${gridLabel} · ${spModel} (Case ${spCase}) · ยาว ${spLen.toFixed(2)} ม. · หนา 13 มม. (${item?.weight_kg || Math.round(spLen * 60)} กก.)`
-            : cat === 'packing_concrete' ? `${gridLabel} · ยาว ${item?.length_m || 2.0} ม. · ${item?.vol_m3 || 0.21} ลบ.ม. (ช่องว่าง ${item?.vol_gap_m3 ?? item?.vol_m3 ?? 0.13} + ในร่อง H-350 ${item?.vol_inweb_m3 || 0} ลบ.ม. · อุดร่องลอน ${item?.plugs || 0} จุด)`
+            : cat === 'packing_concrete' ? `${gridLabel} · ยาว ${item?.length_m || 2.0} ม. · ${item?.vol_m3 || 0.21} ลบ.ม. · แนะนำ 280 ksc (Cyl) / 320 (Cube) แข็ง ≥100 ksc ก่อน Preload`
+            : cat === 'lean_concrete' ? (single.includes('CASE_B') ? 'Case B (West) · EL. -2.90 → -2.70 ม. · หนา 20 ซม. · 13.32 ลบ.ม. (210 ksc แบบ / 280 ksc โครงการ)' : 'Case A (East) · EL. -3.80 → -3.60 ม. · หนา 20 ซม. · 20.68 ลบ.ม. (210 ksc แบบ / 280 ksc โครงการ)')
+            : cat === 'jack' ? (single.includes('West') ? 'Preload Jack (Case B) · แนะนำ ~14 ตัน (95–100 bar @100t / 195–200 bar @50t)' : 'Preload Jack (Case A) · แนะนำ ~21 ตัน (145–150 bar @100t / 290–300 bar @50t)')
+            : isDiag ? `Diagonal Strut H-350 (ค้ำยันทะแยงมุม 45°) · ยาวรวม ${item?.length_m || 6.41} ม. · น็อต F10T (8 ตัว) + Packing กันรูด`
             : `ค้ำยันระบบ ERSS · ยาว ${item?.length_m || '-'} ม. (Ctrl+คลิก เลือกเพิ่ม)`;
           const cur = state.statuses[single] || 'pending';
           document.querySelectorAll('.sel-status-btn').forEach((b) => b.classList.toggle('status-pill-active', b.dataset.setStatus === cur));
@@ -2786,11 +2906,11 @@
       // 5. KPI & CONTROLS
       // ==========================================
       function calcTwoLevelExVol(depth) {
-        const d = Math.max(0, Math.min(3.65, Number(depth) || 0));
+        const d = Math.max(0, Math.min(3.80, Number(depth) || 0));
         const s1 = Math.max(0, Math.min(1.5, d)) * 170.01;
         const s2 = Math.max(0, Math.min(1.0, d - 1.5)) * 170.01;
-        const s3a = Math.max(0, Math.min(0.25, d - 2.5)) * 170.01;
-        const s3b = Math.max(0, Math.min(0.9, d - 2.75)) * 103.39;
+        const s3a = Math.max(0, Math.min(0.40, d - 2.5)) * 170.01;
+        const s3b = Math.max(0, Math.min(0.90, d - 2.90)) * 103.39;
         return +(s1 + s2 + s3a + s3b).toFixed(2);
       }
 
@@ -2804,9 +2924,9 @@
         const spMeters = +(spDone * 0.4).toFixed(1);
         const spPct = Math.round((spDone / 144) * 100);
 
-        const d = Math.max(0, Math.min(3.65, Number(state.excavationDepth) || 0));
+        const d = Math.max(0, Math.min(3.80, Number(state.excavationDepth) || 0));
         const exVol = calcTwoLevelExVol(d);
-        const exTotalVol = 560.57;
+        const exTotalVol = 586.07;
         const exPct = Math.min(100, Math.round((exVol / exTotalVol) * 100));
 
         const walerLens = { WALER_South: 18.92, WALER_North: 18.92, WALER_West: 8.02, WALER_East: 8.02 };
@@ -2843,13 +2963,17 @@
         document.getElementById('kpi-ex-pct').textContent = `${k.exPct}%`;
         const slider = document.getElementById('excavation-slider');
         if (slider) {
-          slider.value = k.depth;
-          const pct = Math.min(100, Math.max(0, (k.depth / 3.65) * 100));
+          slider.value = k.depth.toFixed(2);
+          const pct = Math.min(100, Math.max(0, (k.depth / 3.80) * 100));
           slider.style.background = `linear-gradient(to right, #F26B2A 0%, #F26B2A ${pct}%, #E2E8F0 ${pct}%, #E2E8F0 100%)`;
         }
+        const exNumInput = document.getElementById('excavation-num-input');
+        if (exNumInput && document.activeElement !== exNumInput) {
+          exNumInput.value = k.depth.toFixed(2);
+        }
         const elZoneTag = k.depth === 0 ? 'EL. 0.00 ม. (ดินเต็ม)'
-          : k.depth <= 2.75 ? `EL. -${k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)} / 560.6 ม³)`
-          : `Case B -2.75ม. / Case A -${k.depth.toFixed(2)}ม. (${k.exVol.toFixed(1)} / 560.6 ม³)`;
+          : k.depth <= 2.90 ? `EL. -${k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)} / 586.1 ม³)`
+          : `Case B -2.90ม. / Case A -${k.depth.toFixed(2)}ม. (${k.exVol.toFixed(1)} / 586.1 ม³)`;
         document.getElementById('slider-el-label').textContent = elZoneTag;
 
         document.getElementById('kpi-waler-m').textContent = k.walerM.toFixed(1);
@@ -2948,18 +3072,35 @@
         closeSelectionHud();
       });
 
+      function setExcavationDepth(rawVal, { immediate = false, showSyncToast = false } = {}) {
+        const clamped = Math.max(0, Math.min(3.80, Math.round((Number(rawVal) || 0) * 100) / 100));
+        state.excavationDepth = clamped;
+        applyVisualState();
+        updateDashboardUI();
+        saveState({ immediate, allowEmptyOverwrite: clamped === 0, showSyncToast });
+      }
       document.getElementById('excavation-slider').addEventListener('input', (e) => {
-        state.excavationDepth = parseFloat(e.target.value);
-        applyVisualState(); updateDashboardUI(); saveState({ allowEmptyOverwrite: state.excavationDepth === 0 });
+        setExcavationDepth(parseFloat(e.target.value));
       });
       document.getElementById('excavation-slider').addEventListener('change', (e) => {
-        state.excavationDepth = parseFloat(e.target.value);
-        saveState({ immediate: true, allowEmptyOverwrite: state.excavationDepth === 0, showSyncToast: true });
+        setExcavationDepth(parseFloat(e.target.value), { immediate: true, showSyncToast: true });
+      });
+      document.getElementById('btn-ex-dec')?.addEventListener('click', () => {
+        setExcavationDepth((Number(state.excavationDepth) || 0) - 0.01, { immediate: true, showSyncToast: true });
+      });
+      document.getElementById('btn-ex-inc')?.addEventListener('click', () => {
+        setExcavationDepth((Number(state.excavationDepth) || 0) + 0.01, { immediate: true, showSyncToast: true });
+      });
+      document.getElementById('excavation-num-input')?.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v)) setExcavationDepth(v);
+      });
+      document.getElementById('excavation-num-input')?.addEventListener('change', (e) => {
+        const v = parseFloat(e.target.value);
+        setExcavationDepth(Number.isNaN(v) ? 0 : v, { immediate: true, showSyncToast: true });
       });
       document.querySelectorAll('.depth-preset').forEach((btn) => btn.addEventListener('click', () => {
-        state.excavationDepth = parseFloat(btn.dataset.depth);
-        applyVisualState(); updateDashboardUI();
-        saveState({ immediate: true, allowEmptyOverwrite: state.excavationDepth === 0, showSyncToast: true });
+        setExcavationDepth(parseFloat(btn.dataset.depth), { immediate: true, showSyncToast: true });
       }));
 
       function setSheetPileCount(n) {
@@ -3036,10 +3177,10 @@
           `📊 รายงานความก้าวหน้า PYNN EKKAMAI 12 (${today})`,
           `1. กด/ตอก Sheet Pile (JIS FSP-III / SP-3): ${k.spDone}/144 แผ่น (${k.spPct}%)`,
           `   • Case A (ยาว 13.50 ม.): ${k.spDoneA}/90 แผ่น | Case B (ยาว 12.00 ม.): ${k.spDoneB}/54 แผ่น`,
-          `2. ขุดดิน 2 ระดับ (Case B F20A -2.75ม. / Case A F18A -3.65ม.): EL. ${k.depth === 0 ? '0.00' : '-' + k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)}/560.6 ลบ.ม. · ${k.exPct}%)`,
-          `3. Waler & Strut (H-350): Waler ${k.walerM.toFixed(1)}/53.88 ม. · Strut/Corner ${k.strutDone}/6 (${k.strutM.toFixed(1)}/38.76 ม.)`,
-          `4. คอนกรีตอุดช่องว่าง (Packing Concrete): ${k.pcM.toFixed(1)}/55.6 ม. (${k.pcVol.toFixed(2)}/${k.pcTotalVol} ลบ.ม. · ${k.pcPct}%)`,
-          `5. Preload Jack (UJ-N40): ${k.jkDone}/2 จุด (${k.jkDone * 40} ตัน)`
+          `2. ขุดดิน 2 ระดับ + ลีน 20 ซม. (Case B -2.90ม. / Case A -3.80ม.): EL. ${k.depth === 0 ? '0.00' : '-' + k.depth.toFixed(2)} ม. (${k.exVol.toFixed(1)}/586.1 ลบ.ม. · ${k.exPct}%)`,
+          `3. Waler / Main & Diagonal Strut (H-350): Waler ${k.walerM.toFixed(1)}/53.88 ม. · Strut/Diagonal ${k.strutDone}/6 (${k.strutM.toFixed(1)}/38.76 ม.)`,
+          `4. Packing Concrete (280/320 ksc): ${k.pcM.toFixed(1)}/55.6 ม. (${k.pcVol.toFixed(2)}/${k.pcTotalVol} ลบ.ม. · ${k.pcPct}%)`,
+          `5. Preload Jack (เป้าหมาย Case B ~14 ตัน / Case A ~21 ตัน): ${k.jkDone}/2 จุด`
         ].join('\n');
         copyTextWithFallback(txt);
         document.getElementById('sp-report-dropdown')?.classList.add('hidden');
@@ -3058,6 +3199,7 @@
       document.getElementById('tog-piles').addEventListener('change', () => { applyVisualState(); });
       document.getElementById('tog-bracing').addEventListener('change', (e) => { clickableMeshes.forEach((m) => { if (['waler','strut','jack','bracket'].includes(m.userData.category)) m.visible = e.target.checked; }); });
       document.getElementById('tog-pc').addEventListener('change', (e) => { clickableMeshes.forEach((m) => { if (m.userData.category === 'packing_concrete') m.visible = e.target.checked; }); });
+      document.getElementById('tog-lean')?.addEventListener('change', () => { applyVisualState(); });
 
       // ==========================================
       // 5B. 4D PILE HEAD CUTTING CONTROLLER (MULTI-SELECT + SLIDER + PCO + ANIMATION)

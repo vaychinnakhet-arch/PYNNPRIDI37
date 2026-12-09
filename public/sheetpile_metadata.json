@@ -15,24 +15,28 @@
     "sheet_piles_case_a": {
       "model": "JIS FSP-III (SP-3)",
       "length_m": 13.5,
-      "excavation_el_m": -3.65,
+      "excavation_el_m": -3.8,
       "count": 90,
       "straight": 89,
       "corner": 1,
       "weight_ton": 72.9,
       "design_max_el_m": -3.8,
-      "zone_label": "F18A / Core 2A (East)"
+      "zone_label": "F18A / Core 2A (East)",
+      "footing_el_m": -3.6,
+      "lean_thickness_m": 0.2
     },
     "sheet_piles_case_b": {
       "model": "JIS FSP-III (SP-3)",
       "length_m": 12,
-      "excavation_el_m": -2.75,
+      "excavation_el_m": -2.9,
       "count": 54,
       "straight": 53,
       "corner": 1,
       "weight_ton": 38.88,
       "design_max_el_m": -2.9,
-      "zone_label": "F20A / Core 1A (West)"
+      "zone_label": "F20A / Core 1A (West)",
+      "footing_el_m": -2.7,
+      "lean_thickness_m": 0.2
     },
     "sheet_piles_total_weight_ton": 111.78,
     "sheet_piles_perimeter_m": 56.8,
@@ -43,9 +47,9 @@
     "packing_concrete_total_m3": 5.936,
     "packing_concrete_segments": 28,
     "excavation_split_x_m": 15.7426,
-    "excavation_depth_case_b_m": 2.75,
-    "excavation_depth_case_a_m": 3.65,
-    "excavation_total_m3": 560.57,
+    "excavation_depth_case_b_m": 2.9,
+    "excavation_depth_case_a_m": 3.8,
+    "excavation_total_m3": 586.07,
     "excavation_stages": [
       {
         "id": "Excavation_Stage1_L1_0_to_-1.5m",
@@ -64,18 +68,18 @@
         "vol_m3": 170.01
       },
       {
-        "id": "Excavation_Stage3a_All_-2.5_to_-2.75m",
-        "label": "Stage 3a: L3a ดินเหนียวอ่อน (-2.50 → -2.75 ม. ครบระดับ Case B / F20A)",
+        "id": "Excavation_Stage3a_All_-2.5_to_-2.9m",
+        "label": "Stage 3a: L3a ดินเหนียวอ่อน (-2.50 → -2.90 ม. ครบระดับ Case B + ลีน 20 ซม.)",
         "z_top": -2.5,
-        "z_bot": -2.75,
+        "z_bot": -2.9,
         "area_m2": 170.01,
-        "vol_m3": 42.5
+        "vol_m3": 68.0
       },
       {
-        "id": "Excavation_Stage3b_CaseA_-2.75_to_-3.65m",
-        "label": "Stage 3b: L3a โซนขวา Case A / F18A (-2.75 → -3.65 ม.)",
-        "z_top": -2.75,
-        "z_bot": -3.65,
+        "id": "Excavation_Stage3b_CaseA_-2.9_to_-3.8m",
+        "label": "Stage 3b: L3a โซนขวา Case A (-2.90 → -3.80 ม. รวมลีน 20 ซม.)",
+        "z_top": -2.9,
+        "z_bot": -3.8,
         "area_m2": 103.39,
         "vol_m3": 93.05
       }
@@ -91,7 +95,17 @@
     "packing_concrete_inweb_m3": 2.096,
     "packing_concrete_inweb_pockets": 20,
     "excavation_design_max_case_b_m": 2.9,
-    "excavation_design_max_case_a_m": 3.8
+    "excavation_design_max_case_a_m": 3.8,
+    "lean_concrete_thickness_m": 0.2,
+    "lean_concrete_spec": "210 ksc (แบบ Hirose) / แนะนำ 280 ksc Cyl (320 Cube)",
+    "lean_concrete_case_b_m3": 13.32,
+    "lean_concrete_case_a_m3": 20.68,
+    "lean_concrete_total_m3": 34.0,
+    "packing_concrete_spec": "แนะนำ 280 ksc (Cyl) / 320 ksc (Cube) · เอเชีย NM02032 / อินทรี 84321002 / ORC ST3221",
+    "preload_case_b_ton": 14,
+    "preload_case_a_ton": 21,
+    "preload_note": "30–50% ของ Na (Case B ~14 ตัน / 95–100 bar @100t · Case A ~21 ตัน / 145–150 bar @100t)",
+    "diagonal_strut_m": 25.62
   },
   "items": [
     {
@@ -2162,7 +2176,9 @@
       "length_m": 6.405,
       "inner_m": 1.701,
       "outer_m": 4.704,
-      "bars": 2
+      "bars": 2,
+      "label": "Diagonal Strut (NW)",
+      "role": "diagonal_strut"
     },
     {
       "id": "CORNER_SW",
@@ -2170,7 +2186,9 @@
       "length_m": 6.405,
       "inner_m": 1.701,
       "outer_m": 4.704,
-      "bars": 2
+      "bars": 2,
+      "label": "Diagonal Strut (SW)",
+      "role": "diagonal_strut"
     },
     {
       "id": "CORNER_NE",
@@ -2178,7 +2196,9 @@
       "length_m": 6.405,
       "inner_m": 1.701,
       "outer_m": 4.704,
-      "bars": 2
+      "bars": 2,
+      "label": "Diagonal Strut (NE)",
+      "role": "diagonal_strut"
     },
     {
       "id": "CORNER_SE",
@@ -2186,7 +2206,9 @@
       "length_m": 6.405,
       "inner_m": 1.701,
       "outer_m": 4.704,
-      "bars": 2
+      "bars": 2,
+      "label": "Diagonal Strut (SE)",
+      "role": "diagonal_strut"
     },
     {
       "id": "BRACKETS_ALL",

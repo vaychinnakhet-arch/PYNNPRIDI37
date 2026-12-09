@@ -560,13 +560,13 @@
       ((walerDoneM / 53.88) * 0.35 + (strutDone / 6) * 0.25 + (bkStatus === 'done' ? 0.1 : 0) + (pcDoneM / pcTotalM) * 0.2 + (jackDone / 2) * 0.1) * 100
     );
 
-    // 3. Excavation (2-Level Design: Case B West / F20A = -2.75m, Case A East / F18A = -3.65m · Expanded Pit 19.10×8.90m · Total 560.57 m³)
-    const depth = Math.max(0, Math.min(3.65, Number(state.excavationDepth) || 0));
+    // 3. Excavation (2-Level Design: Case B West = -2.90m, Case A East = -3.80m incl. Lean 20cm · Expanded Pit 19.10×8.90m · Total 586.07 m³)
+    const depth = Math.max(0, Math.min(3.80, Number(state.excavationDepth) || 0));
     const stages = [
       { name: 'Stage 1 · ดินถม L1 (0.00 → -1.50 ม.)', top: 0, bot: 1.5, vol: 255.01 },
       { name: 'Stage 2 · ดินเหนียวปนซิลท์ L2 (-1.50 → -2.50 ม.)', top: 1.5, bot: 2.5, vol: 170.01 },
-      { name: 'Stage 3a · ดินเหนียวอ่อน (-2.50 → -2.75 ม. · Case B / F20A)', top: 2.5, bot: 2.75, vol: 42.50 },
-      { name: 'Stage 3b · โซนขวา F18A (-2.75 → -3.65 ม. · Case A)', top: 2.75, bot: 3.65, vol: 93.05 },
+      { name: 'Stage 3a · ดินเหนียวอ่อน (-2.50 → -2.90 ม. · Case B + ลีน 20 ซม.)', top: 2.5, bot: 2.90, vol: 68.00 },
+      { name: 'Stage 3b · โซนขวา (-2.90 → -3.80 ม. · Case A + ลีน 20 ซม.)', top: 2.90, bot: 3.80, vol: 93.05 },
     ].map((st) => {
       const thickness = st.bot - st.top;
       const dug = Math.max(0, Math.min(thickness, depth - st.top));
@@ -574,7 +574,7 @@
       const dugVol = +(st.vol * (dug / thickness)).toFixed(2);
       return { ...st, pct, dugVol };
     });
-    const exTotalVol = 560.57;
+    const exTotalVol = 586.07;
     const exDugVol = +stages.reduce((a, s) => a + s.dugVol, 0).toFixed(2);
     const exPct = Math.min(100, Math.round((exDugVol / exTotalVol) * 100));
 
@@ -700,18 +700,18 @@
     `;
   }
 
-  // Engineered 2D Architectural 2-Level Excavation Cross-Section SVG (Case B -2.75m / Case A -3.65m · FSP-3 12.0m / 13.5m)
+  // Engineered 2D Architectural 2-Level Excavation Cross-Section SVG (Case B -2.90m / Case A -3.80m + Lean 20cm · FSP-3 12.0m / 13.5m)
   function renderExcavationSectionSvg(s) {
-    const depth = Math.max(0, Math.min(3.65, Number(s.ex.depth) || 0));
+    const depth = Math.max(0, Math.min(3.80, Number(s.ex.depth) || 0));
     const elToY = (d) => {
       if (d <= 1.5) return 64 + (d / 1.5) * (132 - 64);
       if (d <= 2.5) return 132 + ((d - 1.5) / 1.0) * (178 - 132);
-      if (d <= 2.75) return 178 + ((d - 2.5) / 0.25) * (206 - 178);
-      if (d <= 3.65) return 206 + ((d - 2.75) / 0.9) * (258 - 206);
-      return 258 + ((d - 3.65) / 9.85) * (352 - 258);
+      if (d <= 2.90) return 178 + ((d - 2.5) / 0.40) * (206 - 178);
+      if (d <= 3.80) return 206 + ((d - 2.90) / 0.90) * (258 - 206);
+      return 258 + ((d - 3.80) / 9.70) * (352 - 258);
     };
     const splitX = 235; // Exact F20A/F18A split (7.18m West Case B / 11.62m East Case A)
-    const yW = Math.round(elToY(Math.min(depth, 2.75)));
+    const yW = Math.round(elToY(Math.min(depth, 2.90)));
     const yE = Math.round(elToY(depth));
     const hasBracing = (s.bracing.walerDoneM > 0 || s.bracing.strutDone > 0);
     const remVol = Math.max(0, +(s.ex.totalVol - s.ex.dugVol).toFixed(1));
@@ -749,7 +749,7 @@
         <polygon points="132,22 139,18 139,26" fill="#1D2B45" />
         <polygon points="408,22 401,18 401,26" fill="#1D2B45" />
         <rect x="172" y="11" width="196" height="22" rx="4" fill="#FFFFFF" stroke="#1D2B45" stroke-width="1.2" />
-        <text x="270" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#1D2B45">บ่อ 19.10 ม. (F20A: -2.75 · F18A: -3.65)</text>
+        <text x="270" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#1D2B45">บ่อ 19.10 ม. (Case B: -2.90 · Case A: -3.80)</text>
         <line x1="20" y1="64" x2="444" y2="64" stroke="#1D2B45" stroke-width="2" />
         <text x="24" y="58" font-size="10" font-weight="800" fill="#1D2B45">GL. 0.00 ม.</text>
 
@@ -765,14 +765,18 @@
 
         <!-- Bracing Level @ EL -1.00m -->
         <rect x="122" y="104" width="296" height="11" fill="${hasBracing ? '#10B981' : '#FFFFFF'}" fill-opacity="0.94" stroke="${hasBracing ? '#065F46' : '#475569'}" stroke-width="1.5" ${hasBracing ? '' : 'stroke-dasharray="4,2"'} />
-        <text x="270" y="112.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="${hasBracing ? '#FFFFFF' : '#334155'}">ค้ำยัน Waler H-350 / Strut (EL -1.00 ม.)</text>
+        <text x="270" y="112.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="${hasBracing ? '#FFFFFF' : '#334155'}">Waler H-350 / Main &amp; Diagonal Strut · Packing 280 ksc (EL -1.00 ม.)</text>
 
-        <!-- Stepped Design Excavation Floor: Case B -2.75m (West) + Case A -3.65m (East) -->
+        <!-- Lean Concrete 20cm Bands at Case B (-2.90m) & Case A (-3.80m) -->
+        <rect x="122" y="198" width="${splitX - 122}" height="8" fill="#94A3B8" fill-opacity="0.85" stroke="#334155" stroke-width="0.9" />
+        <rect x="${splitX}" y="250" width="${418 - splitX}" height="8" fill="#94A3B8" fill-opacity="0.85" stroke="#334155" stroke-width="0.9" />
+
+        <!-- Stepped Design Excavation Floor: Case B -2.90m (West) + Case A -3.80m (East) -->
         <polyline points="122,206 ${splitX},206 ${splitX},258 418,258" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,2.5" />
-        <rect x="126" y="211" width="106" height="16" rx="3" fill="#EFF6FF" stroke="#0369A1" stroke-width="1" />
-        <text x="179" y="222" text-anchor="middle" font-size="8.3" font-weight="800" fill="#0369A1">Case B (F20A) -2.75 ม.</text>
-        <rect x="245" y="262" width="156" height="17" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1" />
-        <text x="323" y="273.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="#B91C1C">Case A (F18A) -3.65 ม.</text>
+        <rect x="124" y="211" width="110" height="16" rx="3" fill="#EFF6FF" stroke="#0369A1" stroke-width="1" />
+        <text x="179" y="222" text-anchor="middle" font-size="7.9" font-weight="800" fill="#0369A1">Case B -2.90 ม. (ลีน 20ซม.)</text>
+        <rect x="242" y="262" width="166" height="17" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1" />
+        <text x="325" y="273.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#B91C1C">Case A -3.80 ม. (ลีน 20 ซม.)</text>
 
         ${depth > 0 ? `
           <polyline points="122,${yW} ${splitX},${yW} ${splitX},${yE} 418,${yE}" fill="none" stroke="#0284C7" stroke-width="2.8" />
@@ -802,8 +806,8 @@
 
         <text x="102" y="99" text-anchor="end" font-size="8.5" font-weight="800" fill="#78350F">S1: 0→-1.5m</text>
         <text x="102" y="158" text-anchor="end" font-size="8.5" font-weight="800" fill="#78350F">S2: -1.5→-2.5</text>
-        <text x="102" y="196" text-anchor="end" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.75m</text>
-        <text x="102" y="236" text-anchor="end" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -3.65m</text>
+        <text x="102" y="196" text-anchor="end" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.90m</text>
+        <text x="102" y="236" text-anchor="end" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -3.80m</text>
 
         <g font-size="9.2" font-weight="700">
           <rect x="448" y="64" width="182" height="68" fill="#F5EFE6" stroke="#1D2B45" stroke-width="1" />
@@ -814,12 +818,12 @@
           <text x="455" y="146" font-size="8.8" font-weight="800" fill="#78350F">EL -1.50 → -2.50 ม. (Stage 2)</text>
           <text x="455" y="160" font-size="9" font-weight="800" fill="#1D2B45">L2 ดินเหนียวปนซิลท์ (170.01 ม³)</text>
           <rect x="448" y="178" width="182" height="80" fill="#E2E8F0" stroke="#1D2B45" stroke-width="1" />
-          <text x="455" y="193" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.50→-2.75 ม. (42.50 ม³)</text>
-          <text x="455" y="207" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -2.75→-3.65 ม. (93.05 ม³)</text>
-          <text x="455" y="223" font-size="9" font-weight="800" fill="#1D2B45">L3a ดินเหนียวอ่อน (2 ระดับ)</text>
-          <text x="455" y="238" font-size="8.3" fill="#475569">F20A -2.75 ม. · F18A -3.65 ม.</text>
+          <text x="455" y="193" font-size="8.5" font-weight="800" fill="#0369A1">S3a: -2.50→-2.90 ม. (68.00 ม³)</text>
+          <text x="455" y="207" font-size="8.5" font-weight="800" fill="#B91C1C">S3b: -2.90→-3.80 ม. (93.05 ม³)</text>
+          <text x="455" y="223" font-size="8.8" font-weight="800" fill="#1D2B45">L3a ดินเหนียวอ่อน + ลีน 20 ซม.</text>
+          <text x="455" y="238" font-size="8.2" fill="#475569">B -2.90 · A -3.80 (ลีน 34.0 ม³)</text>
           <rect x="448" y="258" width="182" height="96" fill="#F1F5F9" stroke="#1D2B45" stroke-width="1" />
-          <text x="455" y="275" font-size="8.8" font-weight="800" fill="#DC2626">EL -3.65 → -13.50 ม.</text>
+          <text x="455" y="275" font-size="8.8" font-weight="800" fill="#DC2626">EL -3.80 → -13.50 ม.</text>
           <text x="455" y="292" font-size="9.2" font-weight="800" fill="#1D2B45">L3 ดินเหนียวอ่อนมาก</text>
           <text x="455" y="307" font-size="8.3" fill="#475569">JIS FSP-III (400×125×13 มม.)</text>
           <text x="455" y="328" font-size="8.5" font-weight="800" fill="#0369A1">ปลาย Case B: EL -12.00 ม.</text>
@@ -845,7 +849,7 @@
       const dateLabel = formatThaiDateFull(st.reportDate || cfg.date);
       const todayBracingParts = [];
       if (st.bracing.walerTodayM > 0) todayBracingParts.push(`Waler ${st.bracing.walerTodayM} ม.`);
-      if (st.bracing.strutToday > 0) todayBracingParts.push(`Strut/Corner ${st.bracing.strutToday} ต้น`);
+      if (st.bracing.strutToday > 0) todayBracingParts.push(`Main/Diagonal Strut ${st.bracing.strutToday} ต้น`);
       if (st.bracing.pcTodayM > 0) todayBracingParts.push(`Packing Concrete ${st.bracing.pcTodayM} ม.`);
       const todayBracingText = todayBracingParts.length ? todayBracingParts.join(', ') : 'อยู่ระหว่างเตรียมงาน / ตรวจสอบหน้างาน';
 
@@ -865,9 +869,9 @@
         `     - Case A (ยาว 13.50 ม.): ${st.sp.caseA.done}/${st.sp.caseA.total} แผ่น (${st.sp.caseA.pct}%) | Case B (ยาว 12.00 ม.): ${st.sp.caseB.done}/${st.sp.caseB.total} แผ่น (${st.sp.caseB.pct}%)`,
         `     - Grid A–B: ${st.sp.sides.N.done}/${st.sp.sides.N.total} | Grid E: ${st.sp.sides.S.done}/${st.sp.sides.S.total} | Grid 3–4: ${st.sp.sides.W.done}/${st.sp.sides.W.total} | Grid 7: ${st.sp.sides.E.done}/${st.sp.sides.E.total}`,
         `   • 2.2 งานติดตั้ง Waler / Strut / Preload & เท Packing Concrete: ${st.bracing.pct}%`,
-        `     - Waler H-350: ${st.bracing.walerDoneM} / ${st.bracing.walerTotalM} ม. | Strut & Corner: ${st.bracing.strutDone} / 6 ชุด (${st.bracing.strutDoneM}/${st.bracing.strutTotalM} ม.)`,
-        `     - Packing Concrete: ${st.bracing.pcDoneM} / ${st.bracing.pcTotalM} ม. (${st.bracing.pcDoneVol}/${st.bracing.pcTotalVol} ม³) | Preload Jack: ${st.bracing.jackDone} / 2 จุด`,
-        `   • 2.3 งานขุดดิน 2 ระดับ (Case B F20A -2.75 ม. / Case A F18A -3.65 ม.): EL. -${st.ex.depth.toFixed(2)} ม. · ${st.ex.dugVol} / ${st.ex.totalVol} ลบ.ม. (${st.ex.pct}%)`,
+        `     - Waler H-350: ${st.bracing.walerDoneM} / ${st.bracing.walerTotalM} ม. | Main & Diagonal Strut: ${st.bracing.strutDone} / 6 ชุด (${st.bracing.strutDoneM}/${st.bracing.strutTotalM} ม.)`,
+        `     - Packing Concrete (280/320 ksc): ${st.bracing.pcDoneM} / ${st.bracing.pcTotalM} ม. (${st.bracing.pcDoneVol}/${st.bracing.pcTotalVol} ม³) | Preload (14/21 ตัน): ${st.bracing.jackDone} / 2 จุด`,
+        `   • 2.3 งานขุดดิน 2 ระดับ + ลีน 20 ซม. (Case B -2.90 ม. / Case A -3.80 ม.): EL. -${st.ex.depth.toFixed(2)} ม. · ${st.ex.dugVol} / ${st.ex.totalVol} ลบ.ม. (${st.ex.pct}%)`,
       ].join('\n');
     }
 
@@ -1294,7 +1298,7 @@
                 }).join('')}
                 <figure class="border border-[#1D2B45] bg-white m-0">
                   <div class="bg-[#FAF5EE] border-b border-[#1D2B45] px-2 py-1 text-[10px] font-mono font-bold text-[#1D2B45] truncate">
-                    4. รูปตัดระดับขุดดิน 2 ระดับ &amp; ชีตไพล์ (Case B -2.75 / Case A -3.65 ม.)
+                    4. รูปตัดระดับขุดดิน 2 ระดับ + ลีน 20 ซม. (Case B -2.90 / Case A -3.80 ม.)
                   </div>
                   ${renderExcavationSectionSvg(s)}
                 </figure>
@@ -1325,15 +1329,15 @@
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-black">${s.sp.caseB.pct}%</td>
               </tr>
               <tr class="bg-[#FAF5EE]/60">
-                <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.3 ค้ำยัน Waler / Strut H-350 &amp; Packing Concrete (-1.00 ม.)</td>
-                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">Waler ${s.bracing.walerDoneM}ม. · Strut ${s.bracing.strutDone}/6 (${s.bracing.strutDoneM}ม.) · PC ${s.bracing.pcDoneVol}ม³</td>
+                <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.3 ค้ำยัน Waler / Main &amp; Diagonal Strut · Packing (280 ksc) · Preload</td>
+                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">Waler ${s.bracing.walerDoneM}ม. · Strut/Diag ${s.bracing.strutDone}/6 (${s.bracing.strutDoneM}ม.) · PC ${s.bracing.pcDoneVol}ม³</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">53.88ม. · 38.76ม. · ${s.bracing.pcTotalVol} ม³</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-black">${s.bracing.pct}%</td>
               </tr>
               <tr>
-                <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.4 งานขุดดิน 2 ระดับ (F20A: -2.75 ม. / F18A: -3.65 ม.)</td>
+                <td class="border border-[#1D2B45] px-2 py-1 font-bold">2.4 งานขุดดิน 2 ระดับ + ลีน 20 ซม. (Case B: -2.90 / Case A: -3.80 ม.)</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-bold text-[#0284C7]">EL.-${s.ex.depth.toFixed(2)} ม. (${s.ex.dugVol} ลบ.ม.)</td>
-                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">-2.75/-3.65 ม. (${s.ex.totalVol} ลบ.ม.)</td>
+                <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono">-2.90/-3.80 ม. (${s.ex.totalVol} ลบ.ม. + ลีน 34 ม³)</td>
                 <td class="border border-[#1D2B45] px-2 py-1 text-right font-mono font-black">${s.ex.pct}%</td>
               </tr>
             </tbody>
