@@ -1113,7 +1113,6 @@
       const mv = cachedMultiViews || {};
       const dateShort = formatThaiDateShort(cfg.date);
       const topImg = mv.top?.dataUrl || '';
-      const showTwoPanel = cfg.p2PlanLayout === 'top_and_sec';
       const show3d = cfg.show3dStripInReport !== false;
 
       const pfList = Array.isArray(s.perFooting) ? s.perFooting : [];
@@ -1292,35 +1291,22 @@
                 </div>
               </div>
 
-              ${showTwoPanel ? `
-                <div class="grid grid-cols-2 gap-2">
-                  <figure class="border-2 border-[#1D2B45] bg-white m-0">
-                    <div class="bg-[#FAF5EE] border-b border-[#1D2B45] px-2 py-0.5 text-[9px] font-mono font-bold text-[#1D2B45]">แปลนรวม TOP VIEW ฐานราก 21 ฐาน &amp; ชีตไพล์</div>
-                    ${topImg ? `<img src="${topImg}" alt="Top Plan" class="w-full h-auto block bg-white" />` : `<div class="p-8 text-center text-xs text-slate-500">กำลังโหลดแปลน Top View...</div>`}
-                  </figure>
-                  <figure class="border-2 border-[#1D2B45] bg-white m-0">
-                    <div class="bg-[#FAF5EE] border-b border-[#1D2B45] px-2 py-0.5 text-[9px] font-mono font-bold text-[#1D2B45]">รูปตัดระดับฐานรากในบ่อ Sheet Pile</div>
-                    ${renderFootingPitSectionSvg(s)}
-                  </figure>
-                </div>
-              ` : `
-                <div class="space-y-1.5">
-                  <figure class="border-2 border-[#1D2B45] bg-white m-0 overflow-hidden">
-                    <div class="bg-[#FAF5EE] border-b border-[#1D2B45] px-3 py-1 flex items-center justify-between">
-                      <span class="font-display text-[12px] font-black text-[#1D2B45]">ผังแปลนรวม TOP VIEW (F1–F20A)</span>
-                      <span class="font-mono text-[9.5px] font-bold text-[#3E4B69]">21 ฐาน · SP 144 แผ่น</span>
-                    </div>
-                    ${topImg ? `<img src="${topImg}" alt="Top Plan Footing and Sheet Pile" class="w-full h-auto block bg-white" />` : `<div class="p-10 text-center text-xs text-slate-500">กำลังโหลดแปลน Top View...</div>`}
-                  </figure>
-                  <figure class="border-2 border-[#1D2B45] bg-white m-0 overflow-hidden">
-                    <div class="bg-[#FFF4EB] border-b-2 border-[#1D2B45] px-3 py-1.5 flex items-center justify-between">
-                      <span class="font-display text-[14.5px] font-black text-[#1D2B45] tracking-tight">Progress วันนี้</span>
-                      <span class="px-2.5 py-0.5 rounded-full bg-[#F26B2A] text-white font-display text-[11px] font-black">${(s.todayItems?.length || 0) > 0 ? `ทำวันนี้ ${s.todayItems.length} ฐาน` : `เริ่มแล้ว ${activeList.length} ฐาน`}</span>
-                    </div>
-                    ${mv.active3dOverview?.dataUrl ? `<img src="${mv.active3dOverview.dataUrl}" alt="Progress วันนี้ 3D" class="w-full h-auto block bg-white" />` : `<div class="p-8 text-center text-xs text-slate-500">กำลังโหลดภาพ Progress วันนี้...</div>`}
-                  </figure>
-                </div>
-              `}
+              <div class="space-y-1.5">
+                <figure class="border-2 border-[#1D2B45] bg-white m-0 overflow-hidden">
+                  <div class="bg-[#FAF5EE] border-b border-[#1D2B45] px-3 py-1 flex items-center justify-between">
+                    <span class="font-display text-[12px] font-black text-[#1D2B45]">ผังแปลนรวม TOP VIEW (F1–F20A)</span>
+                    <span class="font-mono text-[9.5px] font-bold text-[#3E4B69]">21 ฐาน · SP 144 แผ่น</span>
+                  </div>
+                  ${topImg ? `<img src="${topImg}" alt="Top Plan Footing and Sheet Pile" class="w-full h-auto block bg-white" />` : `<div class="p-10 text-center text-xs text-slate-500">กำลังโหลดแปลน Top View...</div>`}
+                </figure>
+                <figure class="border-2 border-[#1D2B45] bg-white m-0 overflow-hidden">
+                  <div class="bg-[#FFF4EB] border-b-2 border-[#1D2B45] px-3 py-1.5 flex items-center justify-between">
+                    <span class="font-display text-[14.5px] font-black text-[#1D2B45] tracking-tight">Progress วันนี้</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#F26B2A] text-white font-display text-[11px] font-black">${(s.todayItems?.length || 0) > 0 ? `ทำวันนี้ ${s.todayItems.length} ฐาน` : `เริ่มแล้ว ${activeList.length} ฐาน`}</span>
+                  </div>
+                  ${mv.active3dOverview?.dataUrl ? `<img src="${mv.active3dOverview.dataUrl}" alt="Progress วันนี้ 3D" class="w-full h-auto block bg-white" />` : `<div class="p-8 text-center text-xs text-slate-500">กำลังโหลดภาพ Progress วันนี้...</div>`}
+                </figure>
+              </div>
 
               <!-- Compact Project BOQ Summary Strip directly under Top Plan & 3D -->
               <div class="mt-1 border-2 border-[#1D2B45] bg-[#FAF5EE] px-2.5 py-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[8.6px] font-mono">
@@ -1821,10 +1807,6 @@
                 🌟 ${cfg.show3dStripInReport !== false ? 'แสดง 3D ฐานที่ทำ (เปิดอยู่)' : 'แสดง 3D ฐานที่ทำ (ปิด)'}
               </button>
               <div class="inline-flex rounded-full border-2 border-[#1D2B45] overflow-hidden bg-[#FAF5EE] text-[11px] font-bold">
-                <button id="ftg-p2-toponly" type="button" class="px-2.5 py-1 cursor-pointer ${cfg.p2PlanLayout !== 'top_and_sec' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">แปลน + 3D วันนี้</button>
-                <button id="ftg-p2-topsec" type="button" class="px-2.5 py-1 cursor-pointer border-l border-[#1D2B45] ${cfg.p2PlanLayout === 'top_and_sec' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">+ รูปตัดในบ่อ</button>
-              </div>
-              <div class="inline-flex rounded-full border-2 border-[#1D2B45] overflow-hidden bg-[#FAF5EE] text-[11px] font-bold">
                 <button id="ftg-rep-status" type="button" class="px-2.5 py-1 cursor-pointer ${reportViewMode === 'status' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">ขาวใส · สถานะ</button>
                 <button id="ftg-rep-skp" type="button" class="px-2.5 py-1 cursor-pointer border-l border-[#1D2B45] ${reportViewMode === 'sketchup' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">สี SketchUp</button>
               </div>
@@ -1902,8 +1884,6 @@
         root.querySelector('#ftg-toggle-3d-strip').onclick = () => { cfg.show3dStripInReport = !(cfg.show3dStripInReport !== false); saveCfg(cfg); draw(); };
         root.querySelector('#ftg-rep-status').onclick = () => { refreshMultiViews('status'); draw(); };
         root.querySelector('#ftg-rep-skp').onclick = () => { refreshMultiViews('sketchup'); draw(); };
-        root.querySelector('#ftg-p2-toponly').onclick = () => { cfg.p2PlanLayout = 'top_only'; saveCfg(cfg); draw(); };
-        root.querySelector('#ftg-p2-topsec').onclick = () => { cfg.p2PlanLayout = 'top_and_sec'; saveCfg(cfg); draw(); };
         root.querySelector('#ftg-sum-dl-pdf').onclick = () => exportExactPDF('summary');
         root.querySelector('#ftg-copy-line-txt').onclick = async () => {
           const txt = root.querySelector('#ftg-line-ta')?.value || lineText;
@@ -2041,10 +2021,6 @@
               🌟 3D ฐานที่ทำ
             </button>
             <div class="inline-flex rounded border border-slate-900 overflow-hidden bg-slate-50 text-[11px] font-bold">
-              <button id="ftg-p2-toponly" type="button" class="px-2 py-1 cursor-pointer whitespace-nowrap ${cfg.p2PlanLayout !== 'top_and_sec' ? 'bg-slate-900 text-white' : 'text-slate-900'}">แปลน Top</button>
-              <button id="ftg-p2-topsec" type="button" class="px-2 py-1 border-l border-slate-900 cursor-pointer whitespace-nowrap ${cfg.p2PlanLayout === 'top_and_sec' ? 'bg-slate-900 text-white' : 'text-slate-900'}">+รูปตัด</button>
-            </div>
-            <div class="inline-flex rounded border border-slate-900 overflow-hidden bg-slate-50 text-[11px] font-bold">
               <button id="ftg-rep-status" type="button" class="px-2 py-1 cursor-pointer whitespace-nowrap ${reportViewMode === 'status' ? 'bg-slate-900 text-white' : 'text-slate-900'}">ขาวใส·สถานะ</button>
               <button id="ftg-rep-skp" type="button" class="px-2 py-1 border-l border-slate-900 cursor-pointer whitespace-nowrap ${reportViewMode === 'sketchup' ? 'bg-slate-900 text-white' : 'text-slate-900'}">สี SketchUp</button>
             </div>
@@ -2165,8 +2141,6 @@
       root.querySelector('#ftg-toggle-3d-strip').onclick = () => { cfg.show3dStripInReport = !(cfg.show3dStripInReport !== false); saveCfg(cfg); draw(); };
       root.querySelector('#ftg-rep-status').onclick = () => { refreshMultiViews('status'); draw(); };
       root.querySelector('#ftg-rep-skp').onclick = () => { refreshMultiViews('sketchup'); draw(); };
-      root.querySelector('#ftg-p2-toponly').onclick = () => { cfg.p2PlanLayout = 'top_only'; saveCfg(cfg); draw(); };
-      root.querySelector('#ftg-p2-topsec').onclick = () => { cfg.p2PlanLayout = 'top_and_sec'; saveCfg(cfg); draw(); };
       root.querySelector('#ftg-rep-recapture').onclick = () => { refreshMultiViews(reportViewMode); draw(); getBridge()?.showToast?.('🔄 อัปเดตภาพ 3D ล่าสุดแล้ว'); };
       root.querySelector('#ftg-rep-copy-line').onclick = async () => {
         await navigator.clipboard.writeText(buildFootingLineMessage(cfg));
