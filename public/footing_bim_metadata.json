@@ -1,0 +1,3547 @@
+{
+  "project": "PYNN EKKAMAI 12",
+  "scene": "03B_WEB_Footing_4Layers",
+  "generated_at": "2026-12-16T16:58:33+0700",
+  "center_m": [
+    17.9601,
+    3.1,
+    0
+  ],
+  "summary": {
+    "footings_count": 21,
+    "outside_footings_count": 16,
+    "pit_footings_count": 5,
+    "footings_concrete_m3": 155.59,
+    "footings_rebar_kg": 11051.7,
+    "footings_lean_m2": 324.16,
+    "footings_formwork_m2": 183.35,
+    "pit_extra_concrete_m3": 32.1,
+    "pit_extra_rebar_kg": 3705,
+    "pit_extra_formwork_m2": 156.04,
+    "footings_rebar_ftg_kg": 10315.5,
+    "footings_rebar_ped_kg": 736.2,
+    "structural_piles_count": 93
+  },
+  "footings": [
+    {
+      "id": "F3_2A",
+      "no": 1,
+      "zone": "north",
+      "mark": "F3 : C3",
+      "grid": "2-A",
+      "piles_count": 3,
+      "levels": {
+        "top": -0.4,
+        "bot": -1.3,
+        "pco": -1.225
+      },
+      "dim_note": "3-Pile Δ · H=0.90m",
+      "boq": {
+        "lean_m2": 6.65,
+        "rebar_kg": 177.6,
+        "formwork_m2": 6.48,
+        "concrete_m3": 2.36,
+        "rebar_ftg_kg": 166.8,
+        "rebar_ped_kg": 10.8
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          0.5,
+          12.23,
+          -0.85
+        ],
+        "three_center": [
+          -17.46,
+          -0.85,
+          -9.13
+        ],
+        "min_m": [
+          -0.562,
+          11.31,
+          -1.3
+        ],
+        "max_m": [
+          1.562,
+          13.15,
+          -0.4
+        ]
+      },
+      "plan_tag": "F3 : C3",
+      "has_pedestal": true,
+      "project_weight_pct": 1.8,
+      "piles": [
+        {
+          "id": "P01",
+          "x": -18.058,
+          "z": -9.655
+        },
+        {
+          "id": "P02",
+          "x": -16.858,
+          "z": -9.655
+        },
+        {
+          "id": "P03",
+          "x": -17.458,
+          "z": -8.615
+        }
+      ]
+    },
+    {
+      "id": "F6_3A",
+      "no": 2,
+      "zone": "north",
+      "mark": "F6 : C2",
+      "grid": "3-A",
+      "piles_count": 6,
+      "levels": {
+        "top": -0.4,
+        "bot": -1.6,
+        "pco": -1.525
+      },
+      "dim_note": "2.00×3.20×1.20m",
+      "boq": {
+        "lean_m2": 9.88,
+        "rebar_kg": 507,
+        "formwork_m2": 12.48,
+        "concrete_m3": 7.68,
+        "rebar_ftg_kg": 459.4,
+        "rebar_ped_kg": 47.6
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          5.7,
+          12.4,
+          -1
+        ],
+        "three_center": [
+          -12.26,
+          -1,
+          -9.3
+        ],
+        "min_m": [
+          4.7,
+          10.8,
+          -1.6
+        ],
+        "max_m": [
+          6.7,
+          14,
+          -0.4
+        ]
+      },
+      "plan_tag": "F6 : C2",
+      "has_pedestal": true,
+      "project_weight_pct": 5.02,
+      "piles": [
+        {
+          "id": "P04",
+          "x": -12.858,
+          "z": -10.504
+        },
+        {
+          "id": "P05",
+          "x": -11.658,
+          "z": -10.503
+        },
+        {
+          "id": "P06",
+          "x": -12.858,
+          "z": -9.304
+        },
+        {
+          "id": "P07",
+          "x": -11.658,
+          "z": -9.303
+        },
+        {
+          "id": "P08",
+          "x": -12.858,
+          "z": -8.104
+        },
+        {
+          "id": "P09",
+          "x": -11.658,
+          "z": -8.103
+        }
+      ]
+    },
+    {
+      "id": "F5_5A",
+      "no": 3,
+      "zone": "north",
+      "mark": "F5 : C3",
+      "grid": "5-A",
+      "piles_count": 5,
+      "levels": {
+        "top": -0.9,
+        "bot": -1.8,
+        "pco": -1.725
+      },
+      "dim_note": "2.50×2.50×0.90m",
+      "boq": {
+        "lean_m2": 9.61,
+        "rebar_kg": 439.5,
+        "formwork_m2": 9,
+        "concrete_m3": 5.62,
+        "rebar_ftg_kg": 401,
+        "rebar_ped_kg": 38.5
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          12.2,
+          12.4,
+          -1.35
+        ],
+        "three_center": [
+          -5.76,
+          -1.35,
+          -9.3
+        ],
+        "min_m": [
+          10.95,
+          11.15,
+          -1.8
+        ],
+        "max_m": [
+          13.45,
+          13.65,
+          -0.9
+        ]
+      },
+      "plan_tag": "F5 : C3",
+      "has_pedestal": true,
+      "project_weight_pct": 3.93,
+      "piles": [
+        {
+          "id": "P10",
+          "x": -6.608,
+          "z": -10.152
+        },
+        {
+          "id": "P11",
+          "x": -4.908,
+          "z": -10.151
+        },
+        {
+          "id": "P12",
+          "x": -5.758,
+          "z": -9.301
+        },
+        {
+          "id": "P13",
+          "x": -6.608,
+          "z": -8.452
+        },
+        {
+          "id": "P14",
+          "x": -4.908,
+          "z": -8.451
+        }
+      ]
+    },
+    {
+      "id": "F6_6A",
+      "no": 4,
+      "zone": "north",
+      "mark": "F6 : C3",
+      "grid": "6-A",
+      "piles_count": 6,
+      "levels": {
+        "top": -0.9,
+        "bot": -2.1,
+        "pco": -2.025
+      },
+      "dim_note": "2.00×3.20×1.20m",
+      "boq": {
+        "lean_m2": 9.88,
+        "rebar_kg": 507,
+        "formwork_m2": 12.48,
+        "concrete_m3": 7.68,
+        "rebar_ftg_kg": 459.4,
+        "rebar_ped_kg": 47.6
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          20,
+          12.4,
+          -1.5
+        ],
+        "three_center": [
+          2.04,
+          -1.5,
+          -9.3
+        ],
+        "min_m": [
+          19,
+          10.8,
+          -2.1
+        ],
+        "max_m": [
+          21,
+          14,
+          -0.9
+        ]
+      },
+      "plan_tag": "F6 : C3",
+      "has_pedestal": true,
+      "project_weight_pct": 5.02,
+      "piles": [
+        {
+          "id": "P15",
+          "x": 1.442,
+          "z": -10.499
+        },
+        {
+          "id": "P16",
+          "x": 2.642,
+          "z": -10.499
+        },
+        {
+          "id": "P17",
+          "x": 1.442,
+          "z": -9.299
+        },
+        {
+          "id": "P18",
+          "x": 2.642,
+          "z": -9.299
+        },
+        {
+          "id": "P19",
+          "x": 1.442,
+          "z": -8.099
+        },
+        {
+          "id": "P20",
+          "x": 2.642,
+          "z": -8.099
+        }
+      ]
+    },
+    {
+      "id": "F6_7A",
+      "no": 5,
+      "zone": "north",
+      "mark": "F6 : C3A",
+      "grid": "7-A",
+      "piles_count": 6,
+      "levels": {
+        "top": -0.4,
+        "bot": -1.6,
+        "pco": -1.525
+      },
+      "dim_note": "2.00×3.20×1.20m",
+      "boq": {
+        "lean_m2": 9.88,
+        "rebar_kg": 507,
+        "formwork_m2": 12.48,
+        "concrete_m3": 7.68,
+        "rebar_ftg_kg": 459.4,
+        "rebar_ped_kg": 47.6
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          27.5,
+          12.4,
+          -1
+        ],
+        "three_center": [
+          9.54,
+          -1,
+          -9.3
+        ],
+        "min_m": [
+          26.5,
+          10.8,
+          -1.6
+        ],
+        "max_m": [
+          28.5,
+          14,
+          -0.4
+        ]
+      },
+      "plan_tag": "F6 : C3A",
+      "has_pedestal": true,
+      "project_weight_pct": 5.02,
+      "piles": [
+        {
+          "id": "P21",
+          "x": 8.942,
+          "z": -10.497
+        },
+        {
+          "id": "P22",
+          "x": 10.142,
+          "z": -10.496
+        },
+        {
+          "id": "P23",
+          "x": 8.942,
+          "z": -9.297
+        },
+        {
+          "id": "P24",
+          "x": 10.142,
+          "z": -9.296
+        },
+        {
+          "id": "P25",
+          "x": 8.942,
+          "z": -8.097
+        },
+        {
+          "id": "P26",
+          "x": 10.142,
+          "z": -8.096
+        }
+      ]
+    },
+    {
+      "id": "F3_9A",
+      "no": 6,
+      "zone": "north",
+      "mark": "F3 : C3B",
+      "grid": "9-A",
+      "piles_count": 3,
+      "levels": {
+        "top": -0.4,
+        "bot": -1.3,
+        "pco": -1.225
+      },
+      "dim_note": "3-Pile Δ · H=0.90m",
+      "boq": {
+        "lean_m2": 6.65,
+        "rebar_kg": 177.6,
+        "formwork_m2": 6.48,
+        "concrete_m3": 2.36,
+        "rebar_ftg_kg": 166.8,
+        "rebar_ped_kg": 10.8
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          32.7,
+          12.23,
+          -0.85
+        ],
+        "three_center": [
+          14.74,
+          -0.85,
+          -9.13
+        ],
+        "min_m": [
+          31.638,
+          11.31,
+          -1.3
+        ],
+        "max_m": [
+          33.762,
+          13.15,
+          -0.4
+        ]
+      },
+      "plan_tag": "F3 : C3B",
+      "has_pedestal": true,
+      "project_weight_pct": 1.8,
+      "piles": [
+        {
+          "id": "P27",
+          "x": 14.142,
+          "z": -9.645
+        },
+        {
+          "id": "P28",
+          "x": 15.342,
+          "z": -9.645
+        },
+        {
+          "id": "P29",
+          "x": 14.742,
+          "z": -8.605
+        }
+      ]
+    },
+    {
+      "id": "F6_1BC",
+      "no": 7,
+      "zone": "west",
+      "mark": "F6 : C4",
+      "grid": "1-B/C",
+      "piles_count": 6,
+      "levels": {
+        "top": -0.7,
+        "bot": -1.9,
+        "pco": -1.825
+      },
+      "dim_note": "2.00×3.20×1.20m",
+      "boq": {
+        "lean_m2": 9.88,
+        "rebar_kg": 507,
+        "formwork_m2": 12.48,
+        "concrete_m3": 7.68,
+        "rebar_ftg_kg": 459.4,
+        "rebar_ped_kg": 47.6
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          0,
+          3.95,
+          -1.3
+        ],
+        "three_center": [
+          -17.96,
+          -1.3,
+          -0.85
+        ],
+        "min_m": [
+          -1,
+          2.35,
+          -1.9
+        ],
+        "max_m": [
+          1,
+          5.55,
+          -0.7
+        ]
+      },
+      "plan_tag": "F6 : C4",
+      "has_pedestal": true,
+      "project_weight_pct": 5.02,
+      "piles": [
+        {
+          "id": "P30",
+          "x": -18.56,
+          "z": -2.056
+        },
+        {
+          "id": "P31",
+          "x": -17.36,
+          "z": -2.055
+        },
+        {
+          "id": "P32",
+          "x": -18.561,
+          "z": -0.855
+        },
+        {
+          "id": "P33",
+          "x": -17.361,
+          "z": -0.855
+        },
+        {
+          "id": "P34",
+          "x": -18.561,
+          "z": 0.344
+        },
+        {
+          "id": "P35",
+          "x": -17.361,
+          "z": 0.345
+        }
+      ]
+    },
+    {
+      "id": "F2_1D",
+      "no": 8,
+      "zone": "west",
+      "mark": "F2 : C1C",
+      "grid": "1-D",
+      "piles_count": 2,
+      "levels": {
+        "top": -0.7,
+        "bot": -1.5,
+        "pco": -1.425
+      },
+      "dim_note": "2.00×0.90×0.80m",
+      "boq": {
+        "lean_m2": 3.9,
+        "rebar_kg": 112.2,
+        "formwork_m2": 4.64,
+        "concrete_m3": 1.44,
+        "rebar_ftg_kg": 103.8,
+        "rebar_ped_kg": 8.4
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          0,
+          1.3,
+          -1.1
+        ],
+        "three_center": [
+          -17.96,
+          -1.1,
+          1.8
+        ],
+        "min_m": [
+          -1,
+          0.85,
+          -1.5
+        ],
+        "max_m": [
+          1,
+          1.75,
+          -0.7
+        ]
+      },
+      "plan_tag": "F2 : C1C",
+      "has_pedestal": true,
+      "project_weight_pct": 1.2,
+      "piles": [
+        {
+          "id": "P36",
+          "x": -18.562,
+          "z": 1.794
+        },
+        {
+          "id": "P37",
+          "x": -17.362,
+          "z": 1.795
+        }
+      ]
+    },
+    {
+      "id": "F1_3B",
+      "no": 9,
+      "zone": "west",
+      "mark": "F1 (3-B)",
+      "grid": "3-B",
+      "piles_count": 1,
+      "levels": {
+        "top": 0,
+        "bot": -0.7,
+        "pco": -0.625
+      },
+      "dim_note": "0.80×0.80×0.70m",
+      "boq": {
+        "lean_m2": 1.96,
+        "rebar_kg": 52.8,
+        "formwork_m2": 2.24,
+        "concrete_m3": 0.45,
+        "rebar_ftg_kg": 52.8,
+        "rebar_ped_kg": 0
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          5.7,
+          5.2,
+          -0.35
+        ],
+        "three_center": [
+          -12.26,
+          -0.35,
+          -2.1
+        ],
+        "min_m": [
+          5.3,
+          4.8,
+          -0.7
+        ],
+        "max_m": [
+          6.1,
+          5.6,
+          0
+        ]
+      },
+      "plan_tag": "F1",
+      "has_pedestal": false,
+      "project_weight_pct": 0.46,
+      "piles": [
+        {
+          "id": "P38",
+          "x": -12.26,
+          "z": -2.104
+        }
+      ]
+    },
+    {
+      "id": "F1_3D",
+      "no": 10,
+      "zone": "west",
+      "mark": "F1 (3-D)",
+      "grid": "3-D",
+      "piles_count": 1,
+      "levels": {
+        "top": 0,
+        "bot": -0.7,
+        "pco": -0.625
+      },
+      "dim_note": "0.80×0.80×0.70m",
+      "boq": {
+        "lean_m2": 1.96,
+        "rebar_kg": 52.8,
+        "formwork_m2": 2.24,
+        "concrete_m3": 0.45,
+        "rebar_ftg_kg": 52.8,
+        "rebar_ped_kg": 0
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          5.7,
+          1.3,
+          -0.35
+        ],
+        "three_center": [
+          -12.26,
+          -0.35,
+          1.8
+        ],
+        "min_m": [
+          5.3,
+          0.9,
+          -0.7
+        ],
+        "max_m": [
+          6.1,
+          1.7,
+          0
+        ]
+      },
+      "plan_tag": "F1",
+      "has_pedestal": false,
+      "project_weight_pct": 0.46,
+      "piles": [
+        {
+          "id": "P39",
+          "x": -12.262,
+          "z": 1.796
+        }
+      ]
+    },
+    {
+      "id": "F6A_8BC",
+      "no": 11,
+      "zone": "east",
+      "mark": "F6A : C1A,C3",
+      "grid": "8-B/C",
+      "piles_count": 6,
+      "levels": {
+        "top": -0.25,
+        "bot": -1.45,
+        "pco": -1.375
+      },
+      "dim_note": "2.00×3.25×1.20m",
+      "boq": {
+        "lean_m2": 10.01,
+        "rebar_kg": 662.5,
+        "formwork_m2": 12.6,
+        "concrete_m3": 7.8,
+        "rebar_ftg_kg": 602.5,
+        "rebar_ped_kg": 60
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          29.45,
+          4,
+          -0.85
+        ],
+        "three_center": [
+          11.49,
+          -0.85,
+          -0.9
+        ],
+        "min_m": [
+          28.45,
+          2.375,
+          -1.45
+        ],
+        "max_m": [
+          30.45,
+          5.625,
+          -0.25
+        ]
+      },
+      "plan_tag": "F6A : C1A,C3",
+      "has_pedestal": true,
+      "project_weight_pct": 5.58,
+      "piles": [
+        {
+          "id": "P81",
+          "x": 10.89,
+          "z": -2.071
+        },
+        {
+          "id": "P82",
+          "x": 12.09,
+          "z": -2.071
+        },
+        {
+          "id": "P83",
+          "x": 10.889,
+          "z": -0.871
+        },
+        {
+          "id": "P84",
+          "x": 12.089,
+          "z": -0.871
+        },
+        {
+          "id": "P85",
+          "x": 10.889,
+          "z": 0.329
+        },
+        {
+          "id": "P86",
+          "x": 12.089,
+          "z": 0.329
+        }
+      ]
+    },
+    {
+      "id": "F3_10C",
+      "no": 12,
+      "zone": "east",
+      "mark": "F3 : C3B (10C)",
+      "grid": "10-C",
+      "piles_count": 3,
+      "levels": {
+        "top": -0.4,
+        "bot": -1.3,
+        "pco": -1.225
+      },
+      "dim_note": "3-Pile Δ · H=0.90m",
+      "boq": {
+        "lean_m2": 6.65,
+        "rebar_kg": 177.6,
+        "formwork_m2": 6.48,
+        "concrete_m3": 2.36,
+        "rebar_ftg_kg": 166.8,
+        "rebar_ped_kg": 10.8
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          32.9,
+          3.33,
+          -0.85
+        ],
+        "three_center": [
+          14.94,
+          -0.85,
+          -0.23
+        ],
+        "min_m": [
+          31.838,
+          2.41,
+          -1.3
+        ],
+        "max_m": [
+          33.962,
+          4.25,
+          -0.4
+        ]
+      },
+      "plan_tag": "F3 : C3B",
+      "has_pedestal": true,
+      "project_weight_pct": 1.8,
+      "piles": [
+        {
+          "id": "P87",
+          "x": 14.338,
+          "z": -0.745
+        },
+        {
+          "id": "P88",
+          "x": 15.538,
+          "z": -0.745
+        },
+        {
+          "id": "P89",
+          "x": 14.938,
+          "z": 0.295
+        }
+      ]
+    },
+    {
+      "id": "F2_8E",
+      "no": 13,
+      "zone": "east",
+      "mark": "F2 : C1",
+      "grid": "8-E",
+      "piles_count": 2,
+      "levels": {
+        "top": -0.9,
+        "bot": -1.7,
+        "pco": -1.625
+      },
+      "dim_note": "2.00×0.80×0.80m",
+      "boq": {
+        "lean_m2": 3.64,
+        "rebar_kg": 109.9,
+        "formwork_m2": 4.48,
+        "concrete_m3": 1.28,
+        "rebar_ftg_kg": 101.5,
+        "rebar_ped_kg": 8.4
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          29.7,
+          0,
+          -1.3
+        ],
+        "three_center": [
+          11.74,
+          -1.3,
+          3.1
+        ],
+        "min_m": [
+          28.7,
+          -0.4,
+          -1.7
+        ],
+        "max_m": [
+          30.7,
+          0.4,
+          -0.9
+        ]
+      },
+      "plan_tag": "F2 : C1",
+      "has_pedestal": true,
+      "project_weight_pct": 1.13,
+      "piles": [
+        {
+          "id": "P90",
+          "x": 11.138,
+          "z": 3.104
+        },
+        {
+          "id": "P91",
+          "x": 12.338,
+          "z": 3.104
+        }
+      ]
+    },
+    {
+      "id": "F2_10E",
+      "no": 14,
+      "zone": "east",
+      "mark": "F2 : C1B",
+      "grid": "10-E",
+      "piles_count": 2,
+      "levels": {
+        "top": -0.9,
+        "bot": -1.7,
+        "pco": -1.625
+      },
+      "dim_note": "2.00×0.80×0.80m",
+      "boq": {
+        "lean_m2": 3.64,
+        "rebar_kg": 109.9,
+        "formwork_m2": 4.48,
+        "concrete_m3": 1.28,
+        "rebar_ftg_kg": 101.5,
+        "rebar_ped_kg": 8.4
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          32.9,
+          0,
+          -1.3
+        ],
+        "three_center": [
+          14.94,
+          -1.3,
+          3.1
+        ],
+        "min_m": [
+          31.9,
+          -0.4,
+          -1.7
+        ],
+        "max_m": [
+          33.9,
+          0.4,
+          -0.9
+        ]
+      },
+      "plan_tag": "F2 : C1B",
+      "has_pedestal": true,
+      "project_weight_pct": 1.13,
+      "piles": [
+        {
+          "id": "P92",
+          "x": 14.338,
+          "z": 3.105
+        },
+        {
+          "id": "P93",
+          "x": 15.538,
+          "z": 3.106
+        }
+      ]
+    },
+    {
+      "id": "WWT_1",
+      "no": 15,
+      "zone": "wwtp",
+      "mark": "WWT 1",
+      "grid": "4–6/A–B",
+      "piles_count": 90,
+      "levels": {
+        "top": -2.95,
+        "bot": -3.2,
+        "pco": -3.15
+      },
+      "dim_note": "10.95×3.50×0.25m",
+      "boq": {
+        "lean_m2": 47.35,
+        "rebar_kg": 708.7,
+        "formwork_m2": 7.23,
+        "concrete_m3": 9.58,
+        "rebar_ftg_kg": 708.7,
+        "rebar_ped_kg": 0
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          13.933,
+          8.672,
+          -3.075
+        ],
+        "three_center": [
+          -4.027,
+          -3.075,
+          -5.572
+        ],
+        "min_m": [
+          8.458,
+          6.922,
+          -3.2
+        ],
+        "max_m": [
+          19.408,
+          10.422,
+          -2.95
+        ]
+      },
+      "plan_tag": "WWT 1",
+      "has_pedestal": false,
+      "project_weight_pct": 6.22,
+      "piles": []
+    },
+    {
+      "id": "WWT_2",
+      "no": 16,
+      "zone": "wwtp",
+      "mark": "WWT 2",
+      "grid": "6–7/A–B",
+      "piles_count": 25,
+      "levels": {
+        "top": -2.9,
+        "bot": -3.1,
+        "pco": -3.05
+      },
+      "dim_note": "2.50×2.50×0.20m",
+      "boq": {
+        "lean_m2": 9.61,
+        "rebar_kg": 116.6,
+        "formwork_m2": 2,
+        "concrete_m3": 1.25,
+        "rebar_ftg_kg": 116.6,
+        "rebar_ped_kg": 0
+      },
+      "pit_step": null,
+      "coords": {
+        "skp_center": [
+          21.836,
+          8.672,
+          -3
+        ],
+        "three_center": [
+          3.876,
+          -3,
+          -5.572
+        ],
+        "min_m": [
+          20.586,
+          7.422,
+          -3.1
+        ],
+        "max_m": [
+          23.086,
+          9.922,
+          -2.9
+        ]
+      },
+      "plan_tag": "WWT 2",
+      "has_pedestal": false,
+      "project_weight_pct": 1.02,
+      "piles": []
+    },
+    {
+      "id": "F20A",
+      "no": 17,
+      "zone": "pit",
+      "mark": "F20A : CORE 1A",
+      "grid": "4–5/B–E",
+      "piles_count": 20,
+      "levels": {
+        "top": -1.7,
+        "bot": -2.7,
+        "pco": -2.625
+      },
+      "dim_note": "5.20×6.90×1.00m (Step 3)",
+      "boq": {
+        "lean_m2": 66.62,
+        "rebar_kg": 2274.7,
+        "formwork_m2": 24.2,
+        "concrete_m3": 35.88,
+        "rebar_ftg_kg": 2120.2,
+        "rebar_ped_kg": 154.5
+      },
+      "pit_step": "STEP3",
+      "coords": {
+        "skp_center": [
+          12.16,
+          3.05,
+          -2.2
+        ],
+        "three_center": [
+          -5.8,
+          -2.2,
+          0.05
+        ],
+        "min_m": [
+          9.56,
+          -0.4,
+          -2.7
+        ],
+        "max_m": [
+          14.76,
+          6.5,
+          -1.7
+        ]
+      },
+      "plan_tag": "F20A : CORE 1A",
+      "has_pedestal": true,
+      "project_weight_pct": 20.78,
+      "piles": [
+        {
+          "id": "P40",
+          "x": -8,
+          "z": -3.002
+        },
+        {
+          "id": "P41",
+          "x": -6.6,
+          "z": -3.002
+        },
+        {
+          "id": "P42",
+          "x": -5.1,
+          "z": -3.001
+        },
+        {
+          "id": "P43",
+          "x": -3.6,
+          "z": -3.001
+        },
+        {
+          "id": "P44",
+          "x": -8,
+          "z": -1.802
+        },
+        {
+          "id": "P45",
+          "x": -6.6,
+          "z": -1.802
+        },
+        {
+          "id": "P46",
+          "x": -5.1,
+          "z": -1.801
+        },
+        {
+          "id": "P47",
+          "x": -3.6,
+          "z": -1.801
+        },
+        {
+          "id": "P48",
+          "x": -8.001,
+          "z": -0.602
+        },
+        {
+          "id": "P49",
+          "x": -6.601,
+          "z": -0.602
+        },
+        {
+          "id": "P50",
+          "x": -5.101,
+          "z": -0.601
+        },
+        {
+          "id": "P51",
+          "x": -3.601,
+          "z": -0.601
+        },
+        {
+          "id": "P52",
+          "x": -8.001,
+          "z": 1.248
+        },
+        {
+          "id": "P53",
+          "x": -6.601,
+          "z": 1.248
+        },
+        {
+          "id": "P54",
+          "x": -5.101,
+          "z": 1.249
+        },
+        {
+          "id": "P55",
+          "x": -3.601,
+          "z": 1.249
+        },
+        {
+          "id": "P56",
+          "x": -8.002,
+          "z": 3.098
+        },
+        {
+          "id": "P57",
+          "x": -6.602,
+          "z": 3.098
+        },
+        {
+          "id": "P58",
+          "x": -5.102,
+          "z": 3.099
+        },
+        {
+          "id": "P59",
+          "x": -3.602,
+          "z": 3.099
+        }
+      ]
+    },
+    {
+      "id": "F1C0_B",
+      "no": 18,
+      "zone": "pit",
+      "mark": "F1 : C0 (B)",
+      "grid": "6–7/B",
+      "piles_count": 1,
+      "levels": {
+        "top": -2.75,
+        "bot": -3.45,
+        "pco": -3.25
+      },
+      "dim_note": "0.80×0.80×0.70m (Step 3)",
+      "boq": {
+        "lean_m2": 1,
+        "rebar_kg": 52.8,
+        "formwork_m2": 2.24,
+        "concrete_m3": 0.45,
+        "rebar_ftg_kg": 44.4,
+        "rebar_ped_kg": 8.4
+      },
+      "pit_step": "STEP3",
+      "coords": {
+        "skp_center": [
+          25.75,
+          5.435,
+          -3.1
+        ],
+        "three_center": [
+          7.79,
+          -3.1,
+          -2.335
+        ],
+        "min_m": [
+          25.35,
+          5.035,
+          -3.45
+        ],
+        "max_m": [
+          26.15,
+          5.835,
+          -2.75
+        ]
+      },
+      "plan_tag": "F1 : C0",
+      "has_pedestal": true,
+      "project_weight_pct": 0.56,
+      "piles": [
+        {
+          "id": "P78",
+          "x": 7.79,
+          "z": -2.332
+        }
+      ]
+    },
+    {
+      "id": "F1C0_C",
+      "no": 19,
+      "zone": "pit",
+      "mark": "F1 : C0 (C)",
+      "grid": "6–7/C",
+      "piles_count": 1,
+      "levels": {
+        "top": -2.75,
+        "bot": -3.45,
+        "pco": -3.25
+      },
+      "dim_note": "0.80×0.80×0.70m (Step 3)",
+      "boq": {
+        "lean_m2": 1,
+        "rebar_kg": 52.8,
+        "formwork_m2": 2.24,
+        "concrete_m3": 0.45,
+        "rebar_ftg_kg": 44.4,
+        "rebar_ped_kg": 8.4
+      },
+      "pit_step": "STEP3",
+      "coords": {
+        "skp_center": [
+          25.75,
+          2.713,
+          -3.1
+        ],
+        "three_center": [
+          7.79,
+          -3.1,
+          0.387
+        ],
+        "min_m": [
+          25.35,
+          2.313,
+          -3.45
+        ],
+        "max_m": [
+          26.15,
+          3.113,
+          -2.75
+        ]
+      },
+      "plan_tag": "F1 : C0",
+      "has_pedestal": true,
+      "project_weight_pct": 0.56,
+      "piles": [
+        {
+          "id": "P79",
+          "x": 7.789,
+          "z": 0.39
+        }
+      ]
+    },
+    {
+      "id": "F1C0_E",
+      "no": 20,
+      "zone": "pit",
+      "mark": "F1 : C0 (E)",
+      "grid": "6–7/E",
+      "piles_count": 1,
+      "levels": {
+        "top": -2.75,
+        "bot": -3.45,
+        "pco": -3.25
+      },
+      "dim_note": "0.80×0.80×0.70m (Step 3)",
+      "boq": {
+        "lean_m2": 1,
+        "rebar_kg": 52.8,
+        "formwork_m2": 2.24,
+        "concrete_m3": 0.45,
+        "rebar_ftg_kg": 44.4,
+        "rebar_ped_kg": 8.4
+      },
+      "pit_step": "STEP3",
+      "coords": {
+        "skp_center": [
+          25.75,
+          -0.01,
+          -3.1
+        ],
+        "three_center": [
+          7.79,
+          -3.1,
+          3.11
+        ],
+        "min_m": [
+          25.35,
+          -0.41,
+          -3.45
+        ],
+        "max_m": [
+          26.15,
+          0.39,
+          -2.75
+        ]
+      },
+      "plan_tag": "F1 : C0",
+      "has_pedestal": true,
+      "project_weight_pct": 0.56,
+      "piles": [
+        {
+          "id": "P80",
+          "x": 7.788,
+          "z": 3.113
+        }
+      ]
+    },
+    {
+      "id": "F18A",
+      "no": 21,
+      "zone": "pit",
+      "mark": "F18A : CORE 2A",
+      "grid": "5–6/B–E",
+      "piles_count": 18,
+      "levels": {
+        "top": -2.2,
+        "bot": -3.6,
+        "pco": -3.525
+      },
+      "dim_note": "5.40×6.80×1.40m (2 Lifts: -2.50/-2.20)",
+      "boq": {
+        "lean_m2": 103.39,
+        "rebar_kg": 3692.9,
+        "formwork_m2": 34.16,
+        "concrete_m3": 51.41,
+        "rebar_ftg_kg": 3482.9,
+        "rebar_ped_kg": 210
+      },
+      "pit_step": "STEP4_5",
+      "coords": {
+        "skp_center": [
+          19.165,
+          2.975,
+          -2.9
+        ],
+        "three_center": [
+          1.205,
+          -2.9,
+          0.125
+        ],
+        "min_m": [
+          16.465,
+          -0.425,
+          -3.6
+        ],
+        "max_m": [
+          21.865,
+          6.375,
+          -2.2
+        ]
+      },
+      "plan_tag": "F18A : CORE 2A",
+      "has_pedestal": true,
+      "project_weight_pct": 30.94,
+      "piles": [
+        {
+          "id": "P60",
+          "x": -1.095,
+          "z": -2.875
+        },
+        {
+          "id": "P61",
+          "x": 1.505,
+          "z": -2.874
+        },
+        {
+          "id": "P62",
+          "x": 3.505,
+          "z": -2.873
+        },
+        {
+          "id": "P63",
+          "x": 0.205,
+          "z": -1.874
+        },
+        {
+          "id": "P64",
+          "x": 2.505,
+          "z": -1.874
+        },
+        {
+          "id": "P65",
+          "x": -1.096,
+          "z": -0.875
+        },
+        {
+          "id": "P66",
+          "x": 1.504,
+          "z": -0.874
+        },
+        {
+          "id": "P67",
+          "x": 3.504,
+          "z": -0.873
+        },
+        {
+          "id": "P68",
+          "x": 0.204,
+          "z": 0.126
+        },
+        {
+          "id": "P69",
+          "x": 2.504,
+          "z": 0.126
+        },
+        {
+          "id": "P70",
+          "x": -1.096,
+          "z": 1.125
+        },
+        {
+          "id": "P71",
+          "x": 1.504,
+          "z": 1.126
+        },
+        {
+          "id": "P72",
+          "x": 3.504,
+          "z": 1.127
+        },
+        {
+          "id": "P73",
+          "x": 0.203,
+          "z": 2.126
+        },
+        {
+          "id": "P74",
+          "x": 2.503,
+          "z": 2.126
+        },
+        {
+          "id": "P75",
+          "x": -1.097,
+          "z": 3.125
+        },
+        {
+          "id": "P76",
+          "x": 1.503,
+          "z": 3.126
+        },
+        {
+          "id": "P77",
+          "x": 3.503,
+          "z": 3.127
+        }
+      ]
+    }
+  ],
+  "pit_steps": [
+    {
+      "id": "STEP1",
+      "step_no": 1,
+      "code": "Step 1",
+      "title": "ขุดดินในบ่อ Sheet Pile 2 ระดับ (Case B -2.90 / Case A -3.80 ม.)",
+      "short": "1. ขุดดิน -2.90/-3.80",
+      "el_note": "EL -2.90 / -3.80 ม.",
+      "auto_from_sheetpile": true,
+      "boq": {
+        "lean_m2": 0,
+        "rebar_kg": 0,
+        "formwork_m2": 0,
+        "concrete_m3": 0
+      },
+      "subtasks": [
+        {
+          "key": "excavate",
+          "label": "ขุดดิน 2 ระดับ 586.07 ลบ.ม. โผล่หัวเข็ม 41 ต้น"
+        }
+      ]
+    },
+    {
+      "id": "STEP2",
+      "step_no": 2,
+      "code": "Step 2",
+      "title": "เทลีนก้นบ่อ 20 ซม. + สกัดตัดหัวเข็ม 41 ต้น + เสียบเหล็กเดือย ACI Dowels",
+      "short": "2. ลีน 20ซม.+ตัดเข็ม",
+      "el_note": "EL -2.70 / -3.60 ม.",
+      "boq": {
+        "lean_m2": 170.01,
+        "lean_m3": 34,
+        "rebar_kg": 385,
+        "formwork_m2": 0,
+        "concrete_m3": 0
+      },
+      "subtasks": [
+        {
+          "key": "lean",
+          "label": "เทคอนกรีตลีนก้นบ่อหนา 20 ซม. (Case B 13.32 + Case A 20.68 = 34.0 ม³)"
+        },
+        {
+          "key": "pilecut",
+          "label": "สกัดตัดหัวเข็ม I-40 ในบ่อ 41 ต้น ถึงระดับ PCO (-2.625 / -3.525 ม.)"
+        },
+        {
+          "key": "rebar",
+          "label": "เจาะเสียบเหล็กเดือยหัวเข็ม ACI & Tower Crane Dowels 41 ชุด"
+        }
+      ]
+    },
+    {
+      "id": "STEP3",
+      "step_no": 3,
+      "code": "Step 3 (Pour 1)",
+      "title": "เทคอนกรีตชุดที่ 1: ฐานลิฟต์ F20A (CORE 1A) และฐาน F1:C0 × 3 ฐาน",
+      "short": "3. เท F20A & F1:C0×3",
+      "el_note": "EL -2.70 → -1.70 ม.",
+      "linked_footings": [
+        "F20A",
+        "F1C0_B",
+        "F1C0_C",
+        "F1C0_E"
+      ],
+      "boq": {
+        "lean_m2": 69.62,
+        "rebar_kg": 2433.1,
+        "formwork_m2": 30.92,
+        "concrete_m3": 37.23
+      },
+      "subtasks": [
+        {
+          "key": "rebar",
+          "label": "ผูกตะกร้าเหล็ก F20A (2,275 กก.) + F1:C0 ×3 (158 กก.) + เหล็กฝาก Core 1A"
+        },
+        {
+          "key": "formwork",
+          "label": "เข้าไม้แบบ PB4 ฐาน F20A และไม้แบบกังหัน F1:C0 × 3 ฐาน (30.9 ตร.ม.)"
+        },
+        {
+          "key": "concrete",
+          "label": "เทคอนกรีตโครงสร้าง F20A (35.88 ม³) + F1:C0 ×3 (1.35 ม³) รวม 37.23 ม³"
+        }
+      ]
+    },
+    {
+      "id": "STEP4",
+      "step_no": 4,
+      "code": "Step 4 (Pour 2)",
+      "title": "เทคอนกรีตชุดที่ 2: ฐาน F18A Lift 1 (ลดระดับ -2.50) พร้อมพื้นถังน้ำ SW1",
+      "short": "4. เท F18A(L1) & SW1",
+      "el_note": "EL -3.60 → -2.50 ม.",
+      "linked_footings": [
+        "F18A"
+      ],
+      "boq": {
+        "lean_m2": 126.19,
+        "rebar_kg": 4232.9,
+        "formwork_m2": 42.8,
+        "concrete_m3": 46.09
+      },
+      "subtasks": [
+        {
+          "key": "lean",
+          "label": "ถมทรายบดอัด + เทลีน 5 ซม. ใต้พื้นถังน้ำ SW1 (EL -2.75 ม.)"
+        },
+        {
+          "key": "rebar",
+          "label": "ผูกตะกร้าเหล็ก F18A (3,693 กก.) + ตะแกรงเหล็กพื้นถังน้ำ SW1 (540 กก.)"
+        },
+        {
+          "key": "formwork",
+          "label": "ก่ออิฐบล็อกแบบหล่อ 7 ซม. + ตั้งไม้แบบ F18A & ขอบนอก SW1 (42.8 ตร.ม.)"
+        },
+        {
+          "key": "concrete",
+          "label": "เทคอนกรีต F18A Lift 1 ถึง -2.50 (40.39 ม³) + พื้น SW1 (5.70 ม³) รวม 46.09 ม³"
+        }
+      ]
+    },
+    {
+      "id": "STEP5",
+      "step_no": 5,
+      "code": "Step 5 (Pour 3)",
+      "title": "เทคอนกรีตชุดที่ 3: ท็อปฐาน F18A Lift 2 (-2.20) + Waterstop + Starter Wall (-2.00)",
+      "short": "5. ท็อป F18A & Starter",
+      "el_note": "EL -2.50 → -2.00 ม.",
+      "boq": {
+        "lean_m2": 0,
+        "rebar_kg": 310,
+        "formwork_m2": 18.5,
+        "concrete_m3": 14.17
+      },
+      "subtasks": [
+        {
+          "key": "formwork",
+          "label": "กั้นแบบเหล็กกล่อง SHS 4×4 ท็อปฐาน F18A (+30 ซม.) & แบบผนัง Starter Wall"
+        },
+        {
+          "key": "rebar",
+          "label": "ติดตั้งแผ่นยางกันซึม PVC Waterstop 200 มม. รอบแนวผนังที่ EL -2.00 ม."
+        },
+        {
+          "key": "concrete",
+          "label": "เทคอนกรีตท็อป F18A Lift 2 (11.02 ม³) + Starter Wall ถึง -2.00 ม. (3.15 ม³)"
+        }
+      ]
+    },
+    {
+      "id": "STEP6",
+      "step_no": 6,
+      "code": "Step 6",
+      "title": "ถอดแบบฐาน + ถมทรายหลังฐาน (-1.75) + เทลีนค้ำยัน (-1.70) + รื้อค้ำยัน Strut",
+      "short": "6. ลีนยัน -1.70 & ถอด Strut",
+      "el_note": "EL -1.70 ม. (รื้อ Strut)",
+      "boq": {
+        "lean_m2": 64.5,
+        "lean_m3": 3.23,
+        "rebar_kg": 0,
+        "formwork_m2": 0,
+        "concrete_m3": 0
+      },
+      "subtasks": [
+        {
+          "key": "strip_fw",
+          "label": "ถอดไม้แบบข้างฐานราก F20A, F18A และ F1:C0 ภายในบ่อ"
+        },
+        {
+          "key": "lean",
+          "label": "ถมทรายบดอัดถึง EL -1.75 ม. + เทคอนกรีตลีน 5 ซม. (EL -1.70 ม.) ยันผนังชีตไพล์"
+        },
+        {
+          "key": "unstrut",
+          "label": "คลาย Preload Jack และรื้อถอนค้ำยันเหล็ก Strut / Waler H-350 (EL -1.00 ม.)"
+        }
+      ]
+    },
+    {
+      "id": "STEP7A",
+      "step_no": 7,
+      "code": "Step 7A (Pour 4)",
+      "title": "เทคอนกรีตชุดที่ 4: ผนังปล่องลิฟต์ CORE 1A (EL -1.70 → -0.25 ม.)",
+      "short": "7A. เทผนัง CORE 1A",
+      "el_note": "EL -1.70 → -0.25 ม.",
+      "boq": {
+        "lean_m2": 0,
+        "rebar_kg": 820,
+        "formwork_m2": 42.5,
+        "concrete_m3": 6.85
+      },
+      "subtasks": [
+        {
+          "key": "rebar",
+          "label": "ผูกเหล็กเสริมผนังปล่องลิฟต์ CORE 1A ขึ้นถึงระดับท้องพื้นชั้น 1"
+        },
+        {
+          "key": "formwork",
+          "label": "ตั้งไม้แบบผนังปล่องลิฟต์ CORE 1A ทั้งด้านในและด้านนอก (42.5 ตร.ม.)"
+        },
+        {
+          "key": "concrete",
+          "label": "เทคอนกรีตผนัง CORE 1A จาก EL -1.70 ถึง -0.25 ม. (6.85 ม³)"
+        }
+      ]
+    },
+    {
+      "id": "STEP7B",
+      "step_no": 8,
+      "code": "Step 7B (Pour 5)",
+      "title": "เทคอนกรีตชุดที่ 5: ผนัง CORE 2A + ผนังถังน้ำ W2 + พื้นห้องปั๊ม (-2.00 → -0.25 ม.)",
+      "short": "7B. เทผนัง CORE 2A & W2",
+      "el_note": "EL -2.00 → -0.25 ม.",
+      "boq": {
+        "lean_m2": 0,
+        "rebar_kg": 1650,
+        "formwork_m2": 86.4,
+        "concrete_m3": 16.4
+      },
+      "subtasks": [
+        {
+          "key": "rebar",
+          "label": "ผูกเหล็กผนัง CORE 2A, ผนังถังน้ำ WT01/02 (W2), พื้นห้องปั๊ม & ฝัง Sleeve ท่อ"
+        },
+        {
+          "key": "formwork",
+          "label": "ตั้งไม้แบบผนัง CORE 2A และผนังถังน้ำใต้ดิน W2 ครบทุกช่อง (86.4 ตร.ม.)"
+        },
+        {
+          "key": "concrete",
+          "label": "เทคอนกรีตผนัง CORE 2A + ผนังถังน้ำ W2 + พื้นห้องปั๊ม ถึง -0.25 ม. (16.40 ม³)"
+        }
+      ]
+    },
+    {
+      "id": "STEP8",
+      "step_no": 9,
+      "code": "Step 8",
+      "title": "ถอดไม้แบบผนังทั้งหมด บ่มคอนกรีต & ตรวจรับโครงสร้างใต้ดินในบ่อ 100%",
+      "short": "8. ถอดแบบผนังจบงานบ่อ",
+      "el_note": "สมบูรณ์ถึง EL -0.25 ม.",
+      "boq": {
+        "lean_m2": 0,
+        "rebar_kg": 0,
+        "formwork_m2": 0,
+        "concrete_m3": 0
+      },
+      "subtasks": [
+        {
+          "key": "complete",
+          "label": "ถอดไม้แบบผนัง CORE 1A, CORE 2A, ถังน้ำ W2 และตรวจ QC กันซึมครบ 100%"
+        }
+      ]
+    }
+  ],
+  "exported_nodes": [
+    "FTG_CONC_F3_2A",
+    "FTG_LEAN_F3_2A",
+    "FTG_REBAR_F3_2A",
+    "FTG_FORM_F3_2A",
+    "FTG_CONC_F6_3A",
+    "FTG_LEAN_F6_3A",
+    "FTG_REBAR_F6_3A",
+    "FTG_FORM_F6_3A",
+    "FTG_CONC_F5_5A",
+    "FTG_PED_CONC_F5_5A",
+    "FTG_LEAN_F5_5A",
+    "FTG_REBAR_F5_5A",
+    "FTG_FORM_F5_5A",
+    "FTG_CONC_F6_6A",
+    "FTG_PED_CONC_F6_6A",
+    "FTG_LEAN_F6_6A",
+    "FTG_REBAR_F6_6A",
+    "FTG_FORM_F6_6A",
+    "FTG_CONC_F6_7A",
+    "FTG_LEAN_F6_7A",
+    "FTG_REBAR_F6_7A",
+    "FTG_FORM_F6_7A",
+    "FTG_CONC_F3_9A",
+    "FTG_LEAN_F3_9A",
+    "FTG_REBAR_F3_9A",
+    "FTG_FORM_F3_9A",
+    "FTG_CONC_F6_1BC",
+    "FTG_PED_CONC_F6_1BC",
+    "FTG_LEAN_F6_1BC",
+    "FTG_REBAR_F6_1BC",
+    "FTG_FORM_F6_1BC",
+    "FTG_CONC_F2_1D",
+    "FTG_PED_CONC_F2_1D",
+    "FTG_LEAN_F2_1D",
+    "FTG_REBAR_F2_1D",
+    "FTG_FORM_F2_1D",
+    "FTG_CONC_F1_3B",
+    "FTG_LEAN_F1_3B",
+    "FTG_REBAR_F1_3B",
+    "FTG_FORM_F1_3B",
+    "FTG_CONC_F1_3D",
+    "FTG_LEAN_F1_3D",
+    "FTG_REBAR_F1_3D",
+    "FTG_FORM_F1_3D",
+    "FTG_CONC_F6A_8BC",
+    "FTG_LEAN_F6A_8BC",
+    "FTG_REBAR_F6A_8BC",
+    "FTG_FORM_F6A_8BC",
+    "FTG_CONC_F3_10C",
+    "FTG_LEAN_F3_10C",
+    "FTG_REBAR_F3_10C",
+    "FTG_FORM_F3_10C",
+    "FTG_CONC_F2_8E",
+    "FTG_PED_CONC_F2_8E",
+    "FTG_LEAN_F2_8E",
+    "FTG_REBAR_F2_8E",
+    "FTG_FORM_F2_8E",
+    "FTG_CONC_F2_10E",
+    "FTG_PED_CONC_F2_10E",
+    "FTG_LEAN_F2_10E",
+    "FTG_REBAR_F2_10E",
+    "FTG_FORM_F2_10E",
+    "FTG_CONC_WWT_1",
+    "FTG_LEAN_WWT_1",
+    "FTG_REBAR_WWT_1",
+    "FTG_FORM_WWT_1",
+    "FTG_CONC_WWT_2",
+    "FTG_LEAN_WWT_2",
+    "FTG_REBAR_WWT_2",
+    "FTG_FORM_WWT_2",
+    "FTG_CONC_F20A",
+    "FTG_PED_CONC_F20A",
+    "FTG_REBAR_F20A",
+    "FTG_FORM_F20A",
+    "FTG_CONC_F1C0_B",
+    "FTG_PED_CONC_F1C0_B",
+    "FTG_REBAR_F1C0_B",
+    "FTG_FORM_F1C0_B",
+    "FTG_CONC_F1C0_C",
+    "FTG_PED_CONC_F1C0_C",
+    "FTG_REBAR_F1C0_C",
+    "FTG_FORM_F1C0_C",
+    "FTG_CONC_F1C0_E",
+    "FTG_PED_CONC_F1C0_E",
+    "FTG_REBAR_F1C0_E",
+    "FTG_FORM_F1C0_E",
+    "FTG_CONC_F18A_LIFT1",
+    "FTG_CONC_F18A_LIFT2",
+    "FTG_REBAR_F18A",
+    "FTG_FORM_F18A",
+    "FTG_FORM_F18A_CAP30",
+    "PIT_SOIL_FLOOR",
+    "PIT_S2_LEAN20",
+    "PIT_S4_SW1_LEAN",
+    "PIT_S1_PILES_UNCUT",
+    "PIT_S2_PILES_CUT",
+    "PIT_S2_DOWELS",
+    "PIT_S4_SW1_CONC",
+    "PIT_S4_SW1_REBAR",
+    "PIT_S4_SW1_FORM",
+    "PIT_S5_WATERSTOP",
+    "PIT_S5_STARTER_CONC",
+    "PIT_S5_STARTER_FORM",
+    "PIT_S6_SAND",
+    "PIT_S6_LEAN170",
+    "PIT_S7A_CORE1A_CONC",
+    "PIT_S7A_CORE1A_REBAR",
+    "PIT_S7B_WALLS_CONC",
+    "PIT_S7B_WALLS_REBAR",
+    "CTX_PILES_OUTSIDE",
+    "CTX_PILES_WWTP",
+    "CTX_SHEETPILE_GHOST",
+    "CTX_BRACING_STRUTS"
+  ],
+  "sheet_piles": [
+    {
+      "id": "SP_S_001",
+      "side": "South",
+      "sideKey": "S",
+      "index": 1,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.48,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_002",
+      "side": "South",
+      "sideKey": "S",
+      "index": 2,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.88,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_003",
+      "side": "South",
+      "sideKey": "S",
+      "index": 3,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 9.28,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_004",
+      "side": "South",
+      "sideKey": "S",
+      "index": 4,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 9.68,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_005",
+      "side": "South",
+      "sideKey": "S",
+      "index": 5,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 10.08,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_006",
+      "side": "South",
+      "sideKey": "S",
+      "index": 6,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 10.48,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_007",
+      "side": "South",
+      "sideKey": "S",
+      "index": 7,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 10.88,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_008",
+      "side": "South",
+      "sideKey": "S",
+      "index": 8,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 11.28,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_009",
+      "side": "South",
+      "sideKey": "S",
+      "index": 9,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 11.68,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_010",
+      "side": "South",
+      "sideKey": "S",
+      "index": 10,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 12.08,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_011",
+      "side": "South",
+      "sideKey": "S",
+      "index": 11,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 12.48,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_012",
+      "side": "South",
+      "sideKey": "S",
+      "index": 12,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 12.88,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_013",
+      "side": "South",
+      "sideKey": "S",
+      "index": 13,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 13.28,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_014",
+      "side": "South",
+      "sideKey": "S",
+      "index": 14,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 13.68,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_015",
+      "side": "South",
+      "sideKey": "S",
+      "index": 15,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 14.08,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_016",
+      "side": "South",
+      "sideKey": "S",
+      "index": 16,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 14.48,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_017",
+      "side": "South",
+      "sideKey": "S",
+      "index": 17,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 14.88,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_018",
+      "side": "South",
+      "sideKey": "S",
+      "index": 18,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 15.28,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_019",
+      "side": "South",
+      "sideKey": "S",
+      "index": 19,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 15.68,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_020",
+      "side": "South",
+      "sideKey": "S",
+      "index": 20,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 16.08,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_021",
+      "side": "South",
+      "sideKey": "S",
+      "index": 21,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 16.48,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_022",
+      "side": "South",
+      "sideKey": "S",
+      "index": 22,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 16.88,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_023",
+      "side": "South",
+      "sideKey": "S",
+      "index": 23,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 17.28,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_024",
+      "side": "South",
+      "sideKey": "S",
+      "index": 24,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 17.68,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_025",
+      "side": "South",
+      "sideKey": "S",
+      "index": 25,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 18.08,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_026",
+      "side": "South",
+      "sideKey": "S",
+      "index": 26,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 18.48,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_027",
+      "side": "South",
+      "sideKey": "S",
+      "index": 27,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 18.88,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_028",
+      "side": "South",
+      "sideKey": "S",
+      "index": 28,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 19.28,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_029",
+      "side": "South",
+      "sideKey": "S",
+      "index": 29,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 19.68,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_030",
+      "side": "South",
+      "sideKey": "S",
+      "index": 30,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 20.08,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_031",
+      "side": "South",
+      "sideKey": "S",
+      "index": 31,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 20.48,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_032",
+      "side": "South",
+      "sideKey": "S",
+      "index": 32,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 20.88,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_033",
+      "side": "South",
+      "sideKey": "S",
+      "index": 33,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 21.28,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_034",
+      "side": "South",
+      "sideKey": "S",
+      "index": 34,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 21.68,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_035",
+      "side": "South",
+      "sideKey": "S",
+      "index": 35,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 22.08,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_036",
+      "side": "South",
+      "sideKey": "S",
+      "index": 36,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 22.48,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_037",
+      "side": "South",
+      "sideKey": "S",
+      "index": 37,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 22.88,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_038",
+      "side": "South",
+      "sideKey": "S",
+      "index": 38,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 23.28,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_039",
+      "side": "South",
+      "sideKey": "S",
+      "index": 39,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 23.68,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_040",
+      "side": "South",
+      "sideKey": "S",
+      "index": 40,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 24.08,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_041",
+      "side": "South",
+      "sideKey": "S",
+      "index": 41,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 24.48,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_042",
+      "side": "South",
+      "sideKey": "S",
+      "index": 42,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 24.88,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_043",
+      "side": "South",
+      "sideKey": "S",
+      "index": 43,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 25.28,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_044",
+      "side": "South",
+      "sideKey": "S",
+      "index": 44,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 25.68,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_045",
+      "side": "South",
+      "sideKey": "S",
+      "index": 45,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 26.08,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_046",
+      "side": "South",
+      "sideKey": "S",
+      "index": 46,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 26.48,
+      "y": -1.573
+    },
+    {
+      "id": "SP_S_047",
+      "side": "South",
+      "sideKey": "S",
+      "index": 47,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 26.88,
+      "y": -1.467
+    },
+    {
+      "id": "SP_S_048",
+      "side": "South",
+      "sideKey": "S",
+      "index": 48,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.286,
+      "y": -1.573
+    },
+    {
+      "id": "SP_N_001",
+      "side": "North",
+      "sideKey": "N",
+      "index": 1,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.333,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_002",
+      "side": "North",
+      "sideKey": "N",
+      "index": 2,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.738,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_003",
+      "side": "North",
+      "sideKey": "N",
+      "index": 3,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 9.138,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_004",
+      "side": "North",
+      "sideKey": "N",
+      "index": 4,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 9.538,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_005",
+      "side": "North",
+      "sideKey": "N",
+      "index": 5,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 9.938,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_006",
+      "side": "North",
+      "sideKey": "N",
+      "index": 6,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 10.338,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_007",
+      "side": "North",
+      "sideKey": "N",
+      "index": 7,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 10.738,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_008",
+      "side": "North",
+      "sideKey": "N",
+      "index": 8,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 11.138,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_009",
+      "side": "North",
+      "sideKey": "N",
+      "index": 9,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 11.538,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_010",
+      "side": "North",
+      "sideKey": "N",
+      "index": 10,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 11.938,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_011",
+      "side": "North",
+      "sideKey": "N",
+      "index": 11,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 12.338,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_012",
+      "side": "North",
+      "sideKey": "N",
+      "index": 12,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 12.738,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_013",
+      "side": "North",
+      "sideKey": "N",
+      "index": 13,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 13.138,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_014",
+      "side": "North",
+      "sideKey": "N",
+      "index": 14,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 13.538,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_015",
+      "side": "North",
+      "sideKey": "N",
+      "index": 15,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 13.938,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_016",
+      "side": "North",
+      "sideKey": "N",
+      "index": 16,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 14.338,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_017",
+      "side": "North",
+      "sideKey": "N",
+      "index": 17,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 14.738,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_018",
+      "side": "North",
+      "sideKey": "N",
+      "index": 18,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 15.138,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_019",
+      "side": "North",
+      "sideKey": "N",
+      "index": 19,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 15.538,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_020",
+      "side": "North",
+      "sideKey": "N",
+      "index": 20,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 15.938,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_021",
+      "side": "North",
+      "sideKey": "N",
+      "index": 21,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 16.338,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_022",
+      "side": "North",
+      "sideKey": "N",
+      "index": 22,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 16.738,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_023",
+      "side": "North",
+      "sideKey": "N",
+      "index": 23,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 17.138,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_024",
+      "side": "North",
+      "sideKey": "N",
+      "index": 24,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 17.538,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_025",
+      "side": "North",
+      "sideKey": "N",
+      "index": 25,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 17.938,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_026",
+      "side": "North",
+      "sideKey": "N",
+      "index": 26,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 18.338,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_027",
+      "side": "North",
+      "sideKey": "N",
+      "index": 27,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 18.738,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_028",
+      "side": "North",
+      "sideKey": "N",
+      "index": 28,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 19.138,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_029",
+      "side": "North",
+      "sideKey": "N",
+      "index": 29,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 19.538,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_030",
+      "side": "North",
+      "sideKey": "N",
+      "index": 30,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 19.938,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_031",
+      "side": "North",
+      "sideKey": "N",
+      "index": 31,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 20.338,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_032",
+      "side": "North",
+      "sideKey": "N",
+      "index": 32,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 20.738,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_033",
+      "side": "North",
+      "sideKey": "N",
+      "index": 33,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 21.138,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_034",
+      "side": "North",
+      "sideKey": "N",
+      "index": 34,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 21.538,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_035",
+      "side": "North",
+      "sideKey": "N",
+      "index": 35,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 21.938,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_036",
+      "side": "North",
+      "sideKey": "N",
+      "index": 36,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 22.338,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_037",
+      "side": "North",
+      "sideKey": "N",
+      "index": 37,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 22.738,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_038",
+      "side": "North",
+      "sideKey": "N",
+      "index": 38,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 23.138,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_039",
+      "side": "North",
+      "sideKey": "N",
+      "index": 39,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 23.538,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_040",
+      "side": "North",
+      "sideKey": "N",
+      "index": 40,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 23.938,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_041",
+      "side": "North",
+      "sideKey": "N",
+      "index": 41,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 24.338,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_042",
+      "side": "North",
+      "sideKey": "N",
+      "index": 42,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 24.738,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_043",
+      "side": "North",
+      "sideKey": "N",
+      "index": 43,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 25.138,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_044",
+      "side": "North",
+      "sideKey": "N",
+      "index": 44,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 25.538,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_045",
+      "side": "North",
+      "sideKey": "N",
+      "index": 45,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 25.938,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_046",
+      "side": "North",
+      "sideKey": "N",
+      "index": 46,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 26.338,
+      "y": 7.567
+    },
+    {
+      "id": "SP_N_047",
+      "side": "North",
+      "sideKey": "N",
+      "index": 47,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 26.738,
+      "y": 7.673
+    },
+    {
+      "id": "SP_N_048",
+      "side": "North",
+      "sideKey": "N",
+      "index": 48,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.138,
+      "y": 7.567
+    },
+    {
+      "id": "SP_W_001",
+      "side": "West",
+      "sideKey": "W",
+      "index": 1,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": -1.415
+    },
+    {
+      "id": "SP_W_002",
+      "side": "West",
+      "sideKey": "W",
+      "index": 2,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": -1.015
+    },
+    {
+      "id": "SP_W_003",
+      "side": "West",
+      "sideKey": "W",
+      "index": 3,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": -0.615
+    },
+    {
+      "id": "SP_W_004",
+      "side": "West",
+      "sideKey": "W",
+      "index": 4,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": -0.215
+    },
+    {
+      "id": "SP_W_005",
+      "side": "West",
+      "sideKey": "W",
+      "index": 5,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 0.185
+    },
+    {
+      "id": "SP_W_006",
+      "side": "West",
+      "sideKey": "W",
+      "index": 6,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 0.585
+    },
+    {
+      "id": "SP_W_007",
+      "side": "West",
+      "sideKey": "W",
+      "index": 7,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 0.985
+    },
+    {
+      "id": "SP_W_008",
+      "side": "West",
+      "sideKey": "W",
+      "index": 8,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 1.385
+    },
+    {
+      "id": "SP_W_009",
+      "side": "West",
+      "sideKey": "W",
+      "index": 9,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 1.785
+    },
+    {
+      "id": "SP_W_010",
+      "side": "West",
+      "sideKey": "W",
+      "index": 10,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 2.185
+    },
+    {
+      "id": "SP_W_011",
+      "side": "West",
+      "sideKey": "W",
+      "index": 11,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 2.585
+    },
+    {
+      "id": "SP_W_012",
+      "side": "West",
+      "sideKey": "W",
+      "index": 12,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 2.985
+    },
+    {
+      "id": "SP_W_013",
+      "side": "West",
+      "sideKey": "W",
+      "index": 13,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 3.385
+    },
+    {
+      "id": "SP_W_014",
+      "side": "West",
+      "sideKey": "W",
+      "index": 14,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 3.785
+    },
+    {
+      "id": "SP_W_015",
+      "side": "West",
+      "sideKey": "W",
+      "index": 15,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 4.185
+    },
+    {
+      "id": "SP_W_016",
+      "side": "West",
+      "sideKey": "W",
+      "index": 16,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 4.585
+    },
+    {
+      "id": "SP_W_017",
+      "side": "West",
+      "sideKey": "W",
+      "index": 17,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 4.985
+    },
+    {
+      "id": "SP_W_018",
+      "side": "West",
+      "sideKey": "W",
+      "index": 18,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 5.385
+    },
+    {
+      "id": "SP_W_019",
+      "side": "West",
+      "sideKey": "W",
+      "index": 19,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 5.785
+    },
+    {
+      "id": "SP_W_020",
+      "side": "West",
+      "sideKey": "W",
+      "index": 20,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 6.185
+    },
+    {
+      "id": "SP_W_021",
+      "side": "West",
+      "sideKey": "W",
+      "index": 21,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 6.585
+    },
+    {
+      "id": "SP_W_022",
+      "side": "West",
+      "sideKey": "W",
+      "index": 22,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.085,
+      "y": 6.985
+    },
+    {
+      "id": "SP_W_023",
+      "side": "West",
+      "sideKey": "W",
+      "index": 23,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.191,
+      "y": 7.385
+    },
+    {
+      "id": "SP_W_024",
+      "side": "West",
+      "sideKey": "W",
+      "index": 24,
+      "case": "B",
+      "depth_m": 12,
+      "weight_kg": 720,
+      "x": 8.077,
+      "y": 7.826
+    },
+    {
+      "id": "SP_E_001",
+      "side": "East",
+      "sideKey": "E",
+      "index": 1,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.541,
+      "y": -1.725
+    },
+    {
+      "id": "SP_E_002",
+      "side": "East",
+      "sideKey": "E",
+      "index": 2,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": -1.285
+    },
+    {
+      "id": "SP_E_003",
+      "side": "East",
+      "sideKey": "E",
+      "index": 3,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": -0.884
+    },
+    {
+      "id": "SP_E_004",
+      "side": "East",
+      "sideKey": "E",
+      "index": 4,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": -0.484
+    },
+    {
+      "id": "SP_E_005",
+      "side": "East",
+      "sideKey": "E",
+      "index": 5,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": -0.084
+    },
+    {
+      "id": "SP_E_006",
+      "side": "East",
+      "sideKey": "E",
+      "index": 6,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 0.316
+    },
+    {
+      "id": "SP_E_007",
+      "side": "East",
+      "sideKey": "E",
+      "index": 7,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 0.716
+    },
+    {
+      "id": "SP_E_008",
+      "side": "East",
+      "sideKey": "E",
+      "index": 8,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 1.116
+    },
+    {
+      "id": "SP_E_009",
+      "side": "East",
+      "sideKey": "E",
+      "index": 9,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 1.516
+    },
+    {
+      "id": "SP_E_010",
+      "side": "East",
+      "sideKey": "E",
+      "index": 10,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 1.916
+    },
+    {
+      "id": "SP_E_011",
+      "side": "East",
+      "sideKey": "E",
+      "index": 11,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 2.315
+    },
+    {
+      "id": "SP_E_012",
+      "side": "East",
+      "sideKey": "E",
+      "index": 12,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 2.716
+    },
+    {
+      "id": "SP_E_013",
+      "side": "East",
+      "sideKey": "E",
+      "index": 13,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 3.116
+    },
+    {
+      "id": "SP_E_014",
+      "side": "East",
+      "sideKey": "E",
+      "index": 14,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 3.516
+    },
+    {
+      "id": "SP_E_015",
+      "side": "East",
+      "sideKey": "E",
+      "index": 15,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 3.916
+    },
+    {
+      "id": "SP_E_016",
+      "side": "East",
+      "sideKey": "E",
+      "index": 16,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 4.316
+    },
+    {
+      "id": "SP_E_017",
+      "side": "East",
+      "sideKey": "E",
+      "index": 17,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 4.716
+    },
+    {
+      "id": "SP_E_018",
+      "side": "East",
+      "sideKey": "E",
+      "index": 18,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 5.116
+    },
+    {
+      "id": "SP_E_019",
+      "side": "East",
+      "sideKey": "E",
+      "index": 19,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 5.516
+    },
+    {
+      "id": "SP_E_020",
+      "side": "East",
+      "sideKey": "E",
+      "index": 20,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 5.916
+    },
+    {
+      "id": "SP_E_021",
+      "side": "East",
+      "sideKey": "E",
+      "index": 21,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 6.316
+    },
+    {
+      "id": "SP_E_022",
+      "side": "East",
+      "sideKey": "E",
+      "index": 22,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 6.716
+    },
+    {
+      "id": "SP_E_023",
+      "side": "East",
+      "sideKey": "E",
+      "index": 23,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.533,
+      "y": 7.116
+    },
+    {
+      "id": "SP_E_024",
+      "side": "East",
+      "sideKey": "E",
+      "index": 24,
+      "case": "A",
+      "depth_m": 13.5,
+      "weight_kg": 810,
+      "x": 27.427,
+      "y": 7.516
+    }
+  ],
+  "bracing_members": [
+    {
+      "id": "WALER_North",
+      "label": "Waler เหนือ (Grid A–B)",
+      "len_m": 18.92
+    },
+    {
+      "id": "WALER_South",
+      "label": "Waler ใต้ (Grid E)",
+      "len_m": 18.92
+    },
+    {
+      "id": "WALER_West",
+      "label": "Waler ตะวันตก (Grid 3–4)",
+      "len_m": 8.02
+    },
+    {
+      "id": "WALER_East",
+      "label": "Waler ตะวันออก (Grid 7)",
+      "len_m": 8.02
+    },
+    {
+      "id": "STRUT_01_West",
+      "label": "ค้ำยันกลาง Strut 1 (ซ้าย)",
+      "len_m": 6.57
+    },
+    {
+      "id": "STRUT_02_East",
+      "label": "ค้ำยันกลาง Strut 2 (ขวา)",
+      "len_m": 6.57
+    },
+    {
+      "id": "CORNER_NW",
+      "label": "ค้ำยันมุม NW",
+      "len_m": 6.405
+    },
+    {
+      "id": "CORNER_NE",
+      "label": "ค้ำยันมุม NE",
+      "len_m": 6.405
+    },
+    {
+      "id": "CORNER_SW",
+      "label": "ค้ำยันมุม SW",
+      "len_m": 6.405
+    },
+    {
+      "id": "CORNER_SE",
+      "label": "ค้ำยันมุม SE",
+      "len_m": 6.405
+    }
+  ]
+}
