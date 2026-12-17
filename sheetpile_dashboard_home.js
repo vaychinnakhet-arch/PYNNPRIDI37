@@ -54,7 +54,7 @@
       if (raw) {
         const p = JSON.parse(raw);
         return {
-          reportDate: p.reportDate || todayIso(),
+          reportDate: (!p.reportDate || p.reportDate < todayIso()) ? todayIso() : p.reportDate,
           footings: p.footings && typeof p.footings === 'object' ? p.footings : {},
           pit4: p.pit4 && typeof p.pit4 === 'object' ? p.pit4 : { dates: {} },
           pitSteps: p.pitSteps && typeof p.pitSteps === 'object' ? p.pitSteps : { STEP1: { subtasks: { excavate: true } } },
@@ -897,7 +897,7 @@
           excavationDepth: Math.max(0, Math.min(3.80, Number(p.excavationDepth) || 0)),
           statuses: p.statuses && typeof p.statuses === 'object' ? p.statuses : {},
           statusDates: p.statusDates && typeof p.statusDates === 'object' ? p.statusDates : {},
-          reportDate: p.reportDate || todayIso(),
+          reportDate: (!p.reportDate || p.reportDate < todayIso()) ? todayIso() : p.reportDate,
           preloadTons: Number(p.preloadTons) || 0,
         };
       }

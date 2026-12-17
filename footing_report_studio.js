@@ -1218,6 +1218,7 @@
             <div class="px-2 py-1 bg-white space-y-0.5 text-[7.8px] leading-tight">
               <div class="flex flex-wrap gap-0.5">
                 ${stageMini(c.leanDone, 'ลีน')}
+                ${stageMini(c.pileCutDone, c.pileCutTotal > 0 && c.pileCutCount > 0 && !c.pileCutDone ? `ตัดเข็ม ${c.pileCutCount}/${c.pileCutTotal}` : 'ตัดเข็ม')}
                 ${stageMini(c.rebarDone, 'เหล็กฐาน')}
                 ${c.hasPedestal ? stageMini(c.pedDone, 'ตอม่อ') : ''}
                 ${stageMini(c.formDone, 'ไม้แบบ')}
