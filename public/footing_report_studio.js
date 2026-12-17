@@ -648,7 +648,6 @@
       return `• ${g.baseMark} : ${donePhrase} · ${pctPhrase}`;
     });
     if (spR.today > 0) todayBullets.push(`• รื้อถอนชีตไพล์วันนี้ ${spR.today} แผ่น`);
-    if (todayBullets.length === 0) todayBullets.push('• เตรียมหน้างานและดำเนินการต่อเนื่องตามแผน');
 
     const PIT_PLAIN_DESC = {
       STEP1: 'ตัดหัวเข็ม 41 ต้น & เทลีนรองก้นฐานครบ 5 ฐาน',
@@ -676,18 +675,61 @@
     }
     if (spR.removed > 0) cumBullets.push(`• รื้อถอนชีตไพล์ทั้งโครงการ: ${spR.pct}% (${spR.removed}/${spR.total} แผ่น)`);
 
+    // Per-footing cumulative progress — ONLY footings that already have progress!
+    const pfActive = (Array.isArray(s.perFooting) ? s.perFooting : []).filter((pf) => pf.isActive && pf.pct > 0);
+    const pfGrouped = new Map();
+    pfActive.forEach((pf) => {
+      const baseMark = String(pf.mark || '').replace(/\s*\([BCE]\)$/i, '').trim();
+      const doneList = [];
+      if (pf.leanDone) doneList.push('เทลีน');
+      if (pf.pileCutDone) doneList.push('ตัดเข็มครบ');
+      else if ((pf.pileCutCount || 0) > 0) doneList.push(`ตัดเข็ม ${pf.pileCutCount}/${pf.pileCutTotal}`);
+      if (pf.rebarDone) doneList.push('ลงเหล็กฐาน');
+      if (pf.hasPedestal && pf.pedDone) doneList.push('เหล็กตอม่อ');
+      if (pf.formDone) doneList.push('ไม้แบบ');
+      if (pf.concDone) doneList.push('เทคอนกรีต');
+      else if (pf.lift1Only) doneList.push('เทชั้น 1');
+      if (pf.stripDone) doneList.push('รื้อแบบ');
+      const stageTxt = doneList.join(', ');
+      const gKey = `${baseMark}||${stageTxt}||${pf.pct}`;
+      if (!pfGrouped.has(gKey)) pfGrouped.set(gKey, { baseMark, stageTxt, pct: pf.pct, count: 1 });
+      else pfGrouped.get(gKey).count += 1;
+    });
+    const perFootingBullets = Array.from(pfGrouped.values()).map((g) => {
+      const namePart = g.count > 1 ? `${g.baseMark} (${g.count} ฐาน)` : g.baseMark;
+      const pctPart = g.pct >= 100
+        ? (g.count > 1 ? `ฐานละ 100%` : `100%`)
+        : (g.count > 1 ? `ฐานละ ${g.pct}%` : `${g.pct}%`);
+      return `• ${namePart} — ${pctPart}${g.stageTxt ? ` (${g.stageTxt})` : ''}`;
+    });
+
     const lines = [
       `📌 ${cfg.projectName} | อัปเดตงานฐานราก`,
-      `📅 ${dateLabel} · ภาพรวมทั้งหมด ${t.overallPct}%`,
+      `📅 ${dateLabel} · ความก้าวหน้ารวม ${t.overallPct}%`,
+    ];
+    if (todayBullets.length > 0) {
+      lines.push(
+        ``,
+        `🔹 งานวันนี้${s.todayItems.length ? ` (${s.todayItems.length} ฐาน)` : ''}`,
+        ...todayBullets,
+      );
+    }
+    lines.push(
       ``,
-      `🔹 งานวันนี้ — % เฉพาะฐาน${s.todayItems.length ? ` (${s.todayItems.length} ฐาน)` : ''}`,
-      ...todayBullets,
-      ``,
-      `📊 ภาพรวมสะสมทั้งโครงการ (21 ฐาน)`,
+      `📊 ความก้าวหน้ารวมทั้งโครงการ (21 ฐาน)`,
       ...cumBullets,
+    );
+    if (perFootingBullets.length > 0) {
+      lines.push(
+        ``,
+        `📋 ความก้าวหน้าย่อยรายฐาน (เริ่มแล้ว ${pfActive.length} ฐาน)`,
+        ...perFootingBullets,
+      );
+    }
+    lines.push(
       ``,
       `(งานเสาเข็ม 93 ต้น & ชีตไพล์/ขุดดิน -3.80ม. เสร็จ 100% แล้ว)`,
-    ];
+    );
     return lines.join('\n');
   }
   window.buildFootingLineMessage = () => buildFootingLineMessage();
