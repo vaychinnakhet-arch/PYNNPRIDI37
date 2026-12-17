@@ -1113,7 +1113,7 @@
       const mv = cachedMultiViews || {};
       const dateShort = formatThaiDateShort(cfg.date);
       const topImg = mv.top?.dataUrl || '';
-      const show3d = cfg.show3dStripInReport !== false;
+      const show3d = true;
 
       const pfList = Array.isArray(s.perFooting) ? s.perFooting : [];
       const activeList = pfList.filter((x) => x.isActive);
@@ -1303,7 +1303,6 @@
                 <figure class="border-2 border-[#1D2B45] bg-white m-0 overflow-hidden">
                   <div class="bg-[#FFF4EB] border-b-2 border-[#1D2B45] px-3 py-1.5 flex items-center justify-between">
                     <span class="font-display text-[14.5px] font-black text-[#1D2B45] tracking-tight">Progress วันนี้</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#F26B2A] text-white font-display text-[11px] font-black">${(s.todayItems?.length || 0) > 0 ? `ทำวันนี้ ${s.todayItems.length} ฐาน` : `เริ่มแล้ว ${activeList.length} ฐาน`}</span>
                   </div>
                   ${mv.active3dOverview?.dataUrl ? `<img src="${mv.active3dOverview.dataUrl}" alt="Progress วันนี้ 3D" class="w-full h-auto block bg-white" />` : `<div class="p-8 text-center text-xs text-slate-500">กำลังโหลดภาพ Progress วันนี้...</div>`}
                 </figure>
@@ -1323,53 +1322,12 @@
             </div>
 
             <!-- ============================================================
-                 2. งานในบ่อ SHEET PILE (STEP 1–6 — ตัวหนังสือใหญ่เห็นชัด ไม่มีแถบโปรเกรสด้านล่าง!)
-                 ============================================================ -->
-            <div>
-              <div class="flex items-center justify-between border-b border-[#1D2B45] pb-0.5 mb-1.5">
-                <h3 class="font-display text-[11.5px] font-black text-[#1D2B45]">
-                  2. ความก้าวหน้างานในบ่อ Sheet Pile (STEP 1–6 · รวม ${s.pit?.overallPct || 0}%)
-                </h3>
-                <span class="text-[9.5px] font-mono font-extrabold text-[#059669]">
-                  คอนกรีตในบ่อ ${s.pit?.concDoneM3 || 0} / ${s.pit?.concTotalM3 || 123.44} ม³ · เสร็จครบ = สีเขียว
-                </span>
-              </div>
-
-              <!-- 6 Step Cards (3x2 Grid — Large crisp typography, no clutter bars below!) -->
-              <div class="grid grid-cols-3 gap-2">
-                ${pitSteps.map((st) => {
-                  const headCls = st.isDone
-                    ? 'bg-[#10B981] text-white'
-                    : (st.pct > 0 ? 'bg-[#0066FF] text-white' : 'bg-[#FAF5EE] text-[#1D2B45]');
-                  const boxCls = st.isDone
-                    ? 'border-[#10B981] bg-[#ECFDF5]'
-                    : (st.pct > 0 ? 'border-[#0066FF] bg-[#EFF6FF]/60' : 'border-[#1D2B45] bg-white');
-                  return `
-                    <div class="border-[1.8px] ${boxCls} rounded-lg flex flex-col overflow-hidden">
-                      <div class="${headCls} border-b border-[#1D2B45]/25 px-2.5 py-1 flex items-center justify-between gap-1.5">
-                        <span class="font-display text-[10.8px] font-black leading-tight">${st.isDone ? '✓ ' : ''}${esc(st.code)} · ${esc(st.title)}</span>
-                        <span class="font-mono text-[11px] font-black shrink-0">${st.pct}%</span>
-                      </div>
-                      <div class="px-2.5 py-1.5 space-y-1">
-                        ${(st.items || []).map((it) => `
-                          <div class="text-[9.5px] leading-snug ${it.done ? 'text-[#065F46] font-extrabold' : 'text-[#1E293B] font-semibold'}">
-                            ${it.done ? '✓' : '○'} ${esc(it.label)}
-                          </div>
-                        `).join('')}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- ============================================================
-                 3. รายงานฐานรากที่ดำเนินงาน (เฉพาะฐานที่เริ่มทำแล้ว)
+                 2. รายงานฐานรากที่ดำเนินงาน (เฉพาะฐานที่เริ่มทำแล้ว)
                  ============================================================ -->
             <div>
               <div class="flex items-center justify-between border-b border-[#1D2B45] pb-0.5 mb-1">
                 <h3 class="font-display text-[11px] font-black text-[#1D2B45]">
-                  3. รายงานฐานรากที่ดำเนินงาน (${activeList.length} ฐาน จากทั้งหมด 21 ฐาน · ทำวันนี้ ${s.todayItems?.length || 0} ฐาน)
+                  2. รายงานฐานรากที่ดำเนินงาน (${activeList.length} ฐาน จากทั้งหมด 21 ฐาน · ทำวันนี้ ${s.todayItems?.length || 0} ฐาน)
                 </h3>
                 <span class="text-[8.5px] font-semibold text-[#3E4B69]">แสดงเฉพาะฐานที่มีผลงาน (ตารางรวมครบทั้ง 21 ฐานอยู่หน้าถัดไป)</span>
               </div>
@@ -1379,7 +1337,7 @@
 
           ${isCapture ? '' : `
           <div class="mt-1 pt-1 border-t border-slate-300 flex items-center justify-between text-[9px] text-slate-500 font-mono">
-            <span>รายงานความก้าวหน้า: 1.แปลนรวม &amp; Progress วันนี้ · 2.งานในบ่อ Sheet Pile (STEP 1–6) · 3.ฐานรากที่ทำ · ${esc(cfg.projectName)}</span>
+            <span>รายงานความก้าวหน้า: 1.แปลนรวม &amp; Progress วันนี้ · 2.ฐานรากที่ดำเนินงาน · ${esc(cfg.projectName)}</span>
             <span>หน้า 2 / 5</span>
           </div>
           `}
@@ -1804,9 +1762,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="ftg-toggle-3d-strip" type="button" class="px-2.5 py-1 rounded-full border-2 border-[#1D2B45] text-[11px] font-extrabold cursor-pointer ${cfg.show3dStripInReport !== false ? 'bg-[#F26B2A] text-white' : 'bg-[#FAF5EE] text-[#1D2B45]'}">
-                🌟 ${cfg.show3dStripInReport !== false ? 'แสดง 3D ฐานที่ทำ (เปิดอยู่)' : 'แสดง 3D ฐานที่ทำ (ปิด)'}
-              </button>
               <div class="inline-flex rounded-full border-2 border-[#1D2B45] overflow-hidden bg-[#FAF5EE] text-[11px] font-bold">
                 <button id="ftg-rep-status" type="button" class="px-2.5 py-1 cursor-pointer ${reportViewMode === 'status' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">ขาวใส · สถานะ</button>
                 <button id="ftg-rep-skp" type="button" class="px-2.5 py-1 cursor-pointer border-l border-[#1D2B45] ${reportViewMode === 'sketchup' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">สี SketchUp</button>
@@ -1882,7 +1837,6 @@
 
         root.querySelector('#ftg-rep-close').onclick = () => root.classList.add('hidden');
         root.querySelector('#ftg-switch-daily').onclick = () => { studioMode = 'daily'; draw(); };
-        root.querySelector('#ftg-toggle-3d-strip').onclick = () => { cfg.show3dStripInReport = !(cfg.show3dStripInReport !== false); saveCfg(cfg); draw(); };
         root.querySelector('#ftg-rep-status').onclick = () => { refreshMultiViews('status'); draw(); };
         root.querySelector('#ftg-rep-skp').onclick = () => { refreshMultiViews('sketchup'); draw(); };
         root.querySelector('#ftg-sum-dl-pdf').onclick = () => exportExactPDF('summary');
@@ -2018,9 +1972,6 @@
               ${tabBtn('p3', '4. ภาพถ่าย')}
               ${tabBtn('p4', '5. Consult')}
             </div>
-            <button id="ftg-toggle-3d-strip" type="button" class="px-2 py-1 rounded border border-slate-900 text-[11px] font-bold cursor-pointer whitespace-nowrap ${cfg.show3dStripInReport !== false ? 'bg-[#F26B2A] text-white' : 'bg-white text-slate-900'}">
-              🌟 3D ฐานที่ทำ
-            </button>
             <div class="inline-flex rounded border border-slate-900 overflow-hidden bg-slate-50 text-[11px] font-bold">
               <button id="ftg-rep-status" type="button" class="px-2 py-1 cursor-pointer whitespace-nowrap ${reportViewMode === 'status' ? 'bg-slate-900 text-white' : 'text-slate-900'}">ขาวใส·สถานะ</button>
               <button id="ftg-rep-skp" type="button" class="px-2 py-1 border-l border-slate-900 cursor-pointer whitespace-nowrap ${reportViewMode === 'sketchup' ? 'bg-slate-900 text-white' : 'text-slate-900'}">สี SketchUp</button>
@@ -2139,7 +2090,6 @@
       root.querySelector('#ftg-rep-dl-pdf').onclick = () => exportExactPDF('daily');
       root.querySelector('#ftg-rep-print').onclick = () => window.print();
       root.querySelector('#ftg-rep-summary-mode').onclick = () => { studioMode = 'summary'; draw(); };
-      root.querySelector('#ftg-toggle-3d-strip').onclick = () => { cfg.show3dStripInReport = !(cfg.show3dStripInReport !== false); saveCfg(cfg); draw(); };
       root.querySelector('#ftg-rep-status').onclick = () => { refreshMultiViews('status'); draw(); };
       root.querySelector('#ftg-rep-skp').onclick = () => { refreshMultiViews('sketchup'); draw(); };
       root.querySelector('#ftg-rep-recapture').onclick = () => { refreshMultiViews(reportViewMode); draw(); getBridge()?.showToast?.('🔄 อัปเดตภาพ 3D ล่าสุดแล้ว'); };
