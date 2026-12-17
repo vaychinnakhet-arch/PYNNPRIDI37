@@ -86,9 +86,15 @@
 
   function sanitizeLegacyMaterials(list, defaults) {
     if (!Array.isArray(list) || list.length === 0) return defaults.map((x) => ({ ...x }));
-    const isLegacyDefault = list.some((m) => /Lean Concrete|คอนกรีตหยาบ|คอนกรีตโครงสร้างฐานราก|Waterstop/i.test(String(m?.label || '')));
-    if (!isLegacyDefault) return list;
-    const kept = list.filter((m) => !/Lean Concrete|คอนกรีตหยาบ|คอนกรีตโครงสร้างฐานราก|Waterstop/i.test(String(m?.label || '')));
+    const renamed = list.map((m) => {
+      if (m && typeof m.label === 'string' && /โครงเคร่าเหล็ก SHS 50×50/.test(m.label)) {
+        return { ...m, label: 'ชุดไม้แบบไม้อัดฟิล์มดำ 20 มม. + เฟรมเหล็กกล่อง' };
+      }
+      return m;
+    });
+    const isLegacyDefault = renamed.some((m) => /Lean Concrete|คอนกรีตหยาบ|คอนกรีตโครงสร้างฐานราก|Waterstop/i.test(String(m?.label || '')));
+    if (!isLegacyDefault) return renamed;
+    const kept = renamed.filter((m) => !/Lean Concrete|คอนกรีตหยาบ|คอนกรีตโครงสร้างฐานราก|Waterstop/i.test(String(m?.label || '')));
     const extras = [
       { label: 'น้ำยาประสานคอนกรีต (Bonding Agent)', count: 2, unit: 'ถัง' },
       { label: 'น้ำยาบ่มคอนกรีต (Curing Compound)', count: 2, unit: 'ถัง' },
@@ -157,7 +163,7 @@
       solutions: '',
       materials: [
         { label: 'เหล็กเส้นเสริมฐานราก DB12 / DB16 / DB20 / DB25 (SD40)', count: 11.05, unit: 'ตัน' },
-        { label: 'ชุดไม้แบบฟิล์มดำ 20 มม. + โครงเคร่าเหล็ก SHS 50×50', count: 183.4, unit: 'ตร.ม.' },
+        { label: 'ชุดไม้แบบไม้อัดฟิล์มดำ 20 มม. + เฟรมเหล็กกล่อง', count: 183.4, unit: 'ตร.ม.' },
         { label: 'น้ำยาประสานคอนกรีต (Bonding Agent)', count: 2, unit: 'ถัง' },
         { label: 'น้ำยาบ่มคอนกรีต (Curing Compound)', count: 2, unit: 'ถัง' },
         { label: 'น้ำยาทาแบบ (Form Oil) + ลวดผูกเหล็ก / ลูกปูน', count: 1, unit: 'ชุด' },
