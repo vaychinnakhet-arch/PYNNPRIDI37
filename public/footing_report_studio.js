@@ -1659,13 +1659,22 @@
       const bodyHtml = mode === 'table'
         ? renderConzolTableHtml()
         : (imgUrl ? `
-            <div class="w-full h-full min-h-[205mm] flex items-center justify-center overflow-hidden p-2 relative bg-white">
+            <div class="w-full h-full min-h-[205mm] flex items-center justify-center overflow-hidden p-2 relative bg-white group">
+              <div class="no-print absolute top-2 right-2 z-20 flex items-center gap-1.5 bg-white/95 border border-slate-900 rounded-lg px-2 py-1 shadow-md">
+                <label class="px-2 py-0.5 rounded bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-[11px] cursor-pointer whitespace-nowrap">
+                  📤 เปลี่ยนรูป
+                  <input id="ftg-conzol-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="ftg-conzol-rotate-inline" type="button" class="px-2 py-0.5 rounded border border-slate-900 bg-white hover:bg-slate-100 text-slate-900 font-bold text-[11px] cursor-pointer whitespace-nowrap">🔄 หมุน 90°</button>
+                <button id="ftg-conzol-del-inline" type="button" class="px-2 py-0.5 rounded border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] cursor-pointer whitespace-nowrap">🗑️ ลบรูป</button>
+              </div>
               <img src="${imgUrl}" alt="Consult" style="${rot ? 'max-width:210mm;max-height:170mm;transform:rotate(90deg);' : 'max-width:100%;max-height:205mm;'}object-fit:contain;" />
             </div>
           ` : `
             <label class="no-print w-full h-full min-h-[200mm] border-2 border-dashed border-slate-300 rounded flex flex-col items-center justify-center bg-slate-50 hover:bg-slate-100 cursor-pointer p-6 text-center">
               <span class="text-2xl mb-2">📄</span>
               <div class="text-sm font-black text-slate-800">+ คลิกเพื่อเพิ่มภาพเอกสาร Consult ประจำวัน</div>
+              <div class="text-xs text-slate-500 mt-1">รองรับ JPG / PNG หรือกดปุ่ม "📋 วางรูป" ด้านบนเพื่อวางภาพที่แคปไว้ได้ทันที</div>
               <input id="ftg-conzol-file" type="file" accept="image/*" class="hidden" />
             </label>
           `);
@@ -2083,7 +2092,15 @@
             <button id="ftg-cz-add-group" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-400 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">+ เพิ่มหมวด</button>
             <button id="ftg-cz-paste-excel" type="button" class="px-2.5 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer whitespace-nowrap">📊 วางจาก Excel</button>
             <button id="ftg-cz-sync-supabase" type="button" class="px-2.5 py-0.5 rounded font-bold border border-sky-700 bg-sky-50 text-sky-900 hover:bg-sky-100 cursor-pointer whitespace-nowrap">☁️ ซิงค์ Supabase</button>
-            ${cfg.conzolMode === 'image' ? `<button id="ftg-conzol-rotate-top" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-900 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">🔄 หมุน 90°</button>` : ''}
+            ${cfg.conzolMode === 'image' ? `
+              <label class="px-2.5 py-0.5 rounded font-bold border border-[#0066FF] bg-[#EFF6FF] text-[#0052CC] hover:bg-[#DBEAFE] cursor-pointer whitespace-nowrap">
+                📤 ${cfg.conzolImageUrl ? 'เปลี่ยนรูป' : 'อัปโหลดรูป'}
+                <input id="ftg-conzol-file-top" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="ftg-conzol-paste-img" type="button" class="px-2 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer whitespace-nowrap">📋 วางรูป</button>
+              <button id="ftg-conzol-rotate-top" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-900 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">🔄 หมุน 90°</button>
+              ${cfg.conzolImageUrl ? `<button id="ftg-conzol-del-top" type="button" class="px-2 py-0.5 rounded font-bold border border-rose-600 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer whitespace-nowrap">🗑️ ลบรูป</button>` : ''}
+            ` : ''}
           </div>
         </div>
 
@@ -2325,18 +2342,50 @@
       // Conzol Mode, Image, Groups & Excel Paste
       root.querySelector('#ftg-cz-mode-table').onclick = () => { cfg.conzolMode = 'table'; saveCfg(cfg, { conzol: true }); draw(); };
       root.querySelector('#ftg-cz-mode-image').onclick = () => { cfg.conzolMode = 'image'; saveCfg(cfg, { conzol: true }); draw(); };
+      const applyConzolFile = (f) => {
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          cfg.conzolImageUrl = r.result;
+          cfg.conzolMode = 'image';
+          saveCfg(cfg, { conzol: true, immediate: true, showToast: true, toastMsg: '🖼️ อัปเดตรูปเอกสาร Consult และซิงค์แล้ว' });
+          draw();
+        };
+        r.readAsDataURL(f);
+      };
       const czFile = root.querySelector('#ftg-conzol-file');
-      if (czFile) {
-        czFile.onchange = (e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          const r = new FileReader();
-          r.onload = () => { cfg.conzolImageUrl = r.result; saveCfg(cfg, { conzol: true }); draw(); };
-          r.readAsDataURL(f);
+      if (czFile) czFile.onchange = (e) => applyConzolFile(e.target.files?.[0]);
+      const czFileTop = root.querySelector('#ftg-conzol-file-top');
+      if (czFileTop) czFileTop.onchange = (e) => applyConzolFile(e.target.files?.[0]);
+      const czPasteImg = root.querySelector('#ftg-conzol-paste-img');
+      if (czPasteImg) {
+        czPasteImg.onclick = async () => {
+          try {
+            const items = await navigator.clipboard.read();
+            for (const item of items) {
+              const imgType = item.types.find((tp) => tp.startsWith('image/'));
+              if (imgType) {
+                const blob = await item.getType(imgType);
+                applyConzolFile(blob);
+                return;
+              }
+            }
+            getBridge()?.showToast?.('⚠️ ไม่พบรูปภาพในคลิปบอร์ด — แคปภาพแล้วลองกดวางใหม่ครับ');
+          } catch (_) {
+            getBridge()?.showToast?.('⚠️ เบราว์เซอร์ไม่อนุญาตอ่านคลิปบอร์ด — กดปุ่ม "📤 เปลี่ยนรูป" แทนได้เลยครับ');
+          }
         };
       }
+      const doRotateConzol = () => { cfg.conzolRotate90 = !cfg.conzolRotate90; saveCfg(cfg, { conzol: true, immediate: true }); draw(); };
+      const doDeleteConzol = () => { cfg.conzolImageUrl = ''; saveCfg(cfg, { conzol: true, immediate: true, showToast: true, toastMsg: '🗑️ ลบรูปเอกสาร Consult แล้ว' }); draw(); };
       const czRot = root.querySelector('#ftg-conzol-rotate-top');
-      if (czRot) czRot.onclick = () => { cfg.conzolRotate90 = !cfg.conzolRotate90; saveCfg(cfg, { conzol: true }); draw(); };
+      if (czRot) czRot.onclick = doRotateConzol;
+      const czRotIn = root.querySelector('#ftg-conzol-rotate-inline');
+      if (czRotIn) czRotIn.onclick = doRotateConzol;
+      const czDelTop = root.querySelector('#ftg-conzol-del-top');
+      if (czDelTop) czDelTop.onclick = doDeleteConzol;
+      const czDelIn = root.querySelector('#ftg-conzol-del-inline');
+      if (czDelIn) czDelIn.onclick = doDeleteConzol;
 
       root.querySelector('#ftg-cz-add-row').onclick = () => {
         const rows = cfg.conzolTable.rows;
