@@ -3941,10 +3941,31 @@
         });
       }
 
+      function closeOtherTopPanels(keep) {
+        if (keep !== 'drawer' && typeof setDrawerOpen === 'function') setDrawerOpen(false);
+        if (keep !== 'rapid' && rapidUpdateActive) {
+          rapidUpdateActive = false;
+          rapidSelectedIds.clear();
+          document.getElementById('today-update-banner')?.classList.add('hidden');
+        }
+        if (keep !== 'report') document.getElementById('ftg-report-dropdown')?.classList.add('hidden');
+        if (keep !== 'layers') {
+          document.getElementById('left-tool-body')?.classList.add('hidden');
+          document.getElementById('btn-toggle-left-dock')?.setAttribute('aria-expanded', 'false');
+          const chev = document.getElementById('ico-left-dock-chev');
+          if (chev) chev.style.transform = 'rotate(0deg)';
+        }
+      }
+
       function setRapidMode(active) {
+        if (active) {
+          closeOtherTopPanels('rapid');
+          closeSelectionHud();
+          closeSpSelectionHud();
+          closePitStepModal();
+        }
         rapidUpdateActive = active;
         rapidSelectedIds.clear();
-        if (active) { closeSelectionHud(); closeSpSelectionHud(); }
         document.getElementById('today-update-banner')?.classList.toggle('hidden', !active);
         const rDateInp = document.getElementById('inp-rapid-date');
         if (rDateInp) rDateInp.value = state.reportDate || todayIso();
@@ -4056,6 +4077,8 @@
       const leftToolBody = document.getElementById('left-tool-body');
       const icoLeftChev = document.getElementById('ico-left-dock-chev');
       btnLeftDock?.addEventListener('click', () => {
+        const willOpen = leftToolBody.classList.contains('hidden');
+        if (willOpen) closeOtherTopPanels('layers');
         const open = leftToolBody.classList.toggle('hidden') === false;
         btnLeftDock.setAttribute('aria-expanded', String(open));
         if (icoLeftChev) icoLeftChev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
@@ -4106,6 +4129,7 @@
       const btnToggleDrawer = document.getElementById('btn-toggle-drawer');
       function setDrawerOpen(open) {
         if (!progressDrawer) return;
+        if (open) closeOtherTopPanels('drawer');
         progressDrawer.classList.toggle('is-collapsed', !open);
         btnToggleDrawer?.setAttribute('aria-expanded', String(open));
       }
@@ -4142,7 +4166,12 @@
 
       const btnRepMenu = document.getElementById('btn-ftg-report-menu');
       const repDropdown = document.getElementById('ftg-report-dropdown');
-      btnRepMenu?.addEventListener('click', (e) => { e.stopPropagation(); repDropdown?.classList.toggle('hidden'); });
+      btnRepMenu?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = repDropdown?.classList.contains('hidden');
+        if (willOpen) closeOtherTopPanels('report');
+        repDropdown?.classList.toggle('hidden');
+      });
       document.addEventListener('click', (e) => {
         if (repDropdown && !repDropdown.contains(e.target) && e.target !== btnRepMenu) repDropdown.classList.add('hidden');
       });
