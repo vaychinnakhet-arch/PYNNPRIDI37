@@ -1117,7 +1117,8 @@
 
       const pfList = Array.isArray(s.perFooting) ? s.perFooting : [];
       const activeList = pfList.filter((x) => x.isActive);
-      const activeCards = Array.isArray(mv.activeCards) ? mv.activeCards : [];
+      const todayList = pfList.filter((x) => x.workedToday);
+      const activeCards = (Array.isArray(mv.activeCards) ? mv.activeCards : []).filter((c) => c.workedToday);
       const pitFtgs = pfList.filter((x) => x.zone === 'pit');
       const pitSteps = (Array.isArray(s.pit?.steps) && s.pit.steps.length >= 6) ? s.pit.steps : [
         { id: 'STEP1', code: 'STEP 1', title: 'เตรียมก้นบ่อ & เทลีน 5 ฐาน',       targetNote: '173 ตร.ม.', pct: 0, isDone: false, items: [] },
@@ -1156,7 +1157,7 @@
             </tr>
           </thead>
           <tbody>
-            ${activeList.map((pf) => {
+            ${todayList.map((pf) => {
               const rowBg = pf.pct >= 100 ? 'bg-[#ECFDF5]/80' : (pf.workedToday ? 'bg-[#EFF6FF]' : 'bg-white');
               const pileCell = (pf.pileCutCount || 0) > 0
                 ? `<span class="font-bold ${(pf.pileCutTodayCount || 0) > 0 ? 'text-[#0066FF]' : 'text-[#059669]'}">${pf.pileCutDone ? `✓ ${pf.pileCutTotal || pf.pileCutCount}` : `${pf.pileCutCount}/${pf.pileCutTotal}`}</span>`
@@ -1234,16 +1235,16 @@
         `;
       };
 
-      // Section 3: Worked Footings ONLY on Page 2 (full 21-footing summary table is on its own dedicated Page 3!)
+      // Section 2: Footings worked TODAY ONLY (yesterday's work is already in Top Plan & Page 2 21-footing table!)
       let section2BodyHtml = '';
-      if (activeList.length === 0) {
+      if (todayList.length === 0) {
         section2BodyHtml = `
           <div class="border-[1.5px] border-dashed border-[#1D2B45]/50 bg-[#FAF5EE]/60 px-3 py-2 flex items-center justify-between text-[9.5px] text-[#3E4B69]">
-            <span class="font-bold text-[#1D2B45]">ยังไม่มีฐานรากที่เริ่มบันทึกผลงาน</span>
-            <span>เมื่อกดอัปเดตฐานใด ระบบจะแสดงตารางฐานที่ดำเนินงานในส่วนนี้อัตโนมัติ</span>
+            <span class="font-bold text-[#1D2B45]">วันนี้ยังไม่มีการอัปเดตงานฐานรากใหม่</span>
+            <span>ดูผลงานสะสมครบทั้ง 21 ฐานได้ในตารางสรุปหน้าถัดไป</span>
           </div>
         `;
-      } else if (show3d && activeCards.length === 1 && activeList.length === 1) {
+      } else if (show3d && activeCards.length === 1 && todayList.length === 1) {
         section2BodyHtml = `
           <div class="grid grid-cols-12 gap-2.5 items-stretch">
             <div class="col-span-4">${render3dCard(activeCards[0], 'height:118px;')}</div>
@@ -1252,7 +1253,7 @@
         `;
       } else {
         const cardsToShow = activeCards.slice(0, 4);
-        const colsCls = cardsToShow.length === 2 ? 'grid-cols-2' : (cardsToShow.length === 3 ? 'grid-cols-3' : 'grid-cols-4');
+        const colsCls = cardsToShow.length === 1 ? 'grid-cols-1 max-w-[260px]' : (cardsToShow.length === 2 ? 'grid-cols-2' : (cardsToShow.length === 3 ? 'grid-cols-3' : 'grid-cols-4'));
         const imgH = cardsToShow.length >= 4 ? 'height:92px;' : 'height:106px;';
         section2BodyHtml = `
           <div class="space-y-1.5">
@@ -1327,9 +1328,9 @@
             <div>
               <div class="flex items-center justify-between border-b border-[#1D2B45] pb-0.5 mb-1">
                 <h3 class="font-display text-[11px] font-black text-[#1D2B45]">
-                  2. รายงานฐานรากที่ดำเนินงาน (${activeList.length} ฐาน จากทั้งหมด 21 ฐาน · ทำวันนี้ ${s.todayItems?.length || 0} ฐาน)
+                  2. รายงานฐานรากที่ดำเนินงานวันนี้ (${todayList.length} ฐาน · สะสมเริ่มแล้ว ${activeList.length}/21 ฐาน)
                 </h3>
-                <span class="text-[8.5px] font-semibold text-[#3E4B69]">แสดงเฉพาะฐานที่มีผลงาน (ตารางรวมครบทั้ง 21 ฐานอยู่หน้าถัดไป)</span>
+                <span class="text-[8.5px] font-semibold text-[#3E4B69]">แสดงเฉพาะฐานที่มีผลงานวันนี้ (ตารางสะสมครบทั้ง 21 ฐานอยู่หน้าถัดไป)</span>
               </div>
               ${section2BodyHtml}
             </div>
