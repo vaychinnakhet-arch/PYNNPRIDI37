@@ -4330,41 +4330,28 @@
       };
 
       // =========================================================================
-      // 10. EMBED MODE FOR HOME DASHBOARD (?embed=top / ?embed=active3d)
+      // 10. EMBED MODE FOR HOME DASHBOARD (?embed=top / ?embed=active3d — LOCKED STATIC READ-ONLY!)
       // =========================================================================
       function initEmbedMode() {
         const embedMode = new URLSearchParams(window.location.search).get('embed');
         if (!embedMode) return;
         document.body.classList.add('is-embed-mode');
 
-        const pill = document.createElement('div');
-        pill.className = 'absolute bottom-2 right-2 z-30 inline-flex items-center gap-1 bg-white/95 border-[1.5px] border-[#1D2B45] rounded-full px-1.5 py-1 shadow-[2px_2px_0px_#1D2B45] text-[10px] font-bold font-display';
-        pill.innerHTML = [
-          { id: 'top',      label: 'แปลน Top' },
-          { id: 'active3d', label: '🌟 3D ฐานที่ทำ' },
-          { id: 'iso',      label: '3D ทั้งหมด' },
-          { id: 'pit',      label: 'ในบ่อ SP' },
-        ].map((v) => `<button type="button" data-ecam="${v.id}" class="px-2 py-0.5 rounded-full cursor-pointer transition-colors ${embedMode === v.id ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45] hover:bg-[#FAF5EE]'}">${v.label}</button>`).join('');
-        container.appendChild(pill);
-
+        // Lock viewport completely (no rotation, no pan, no zoom, no floating buttons!)
         const applyEmbedView = (vId) => {
-          colorMode = vId === 'active3d' ? 'sketchup' : 'status';
+          const is3d = vId === 'active3d' || vId === 'iso' || vId === 'pit';
+          colorMode = is3d ? 'sketchup' : 'status';
           showFullDesign = false;
           setCameraPreset(vId);
-          applyVisualState(colorMode);
+          if (orthoControls) orthoControls.enabled = false;
+          if (perspControls) perspControls.enabled = false;
+          if (renderer?.domElement) renderer.domElement.style.pointerEvents = 'none';
+          if (is3d) {
+            applyVisualState('sketchup', { onlyActiveFootings: true, studioShowcase: true, hidePiles: true, hideUnworked: true, hideGrid: true, force3DPersp: true });
+          } else {
+            applyVisualState('status', { forceTopPlanOnly: true });
+          }
         };
-
-        pill.querySelectorAll('[data-ecam]').forEach((b) => {
-          b.addEventListener('click', () => {
-            applyEmbedView(b.dataset.ecam);
-            pill.querySelectorAll('[data-ecam]').forEach((x) => {
-              const act = x === b;
-              x.classList.toggle('bg-[#1D2B45]', act);
-              x.classList.toggle('text-white', act);
-              x.classList.toggle('text-[#1D2B45]', !act);
-            });
-          });
-        });
 
         const waitReady = () => {
           const ov = document.getElementById('loading-overlay');
@@ -4379,15 +4366,13 @@
         window.addEventListener('storage', (e) => {
           if (e.key === STORAGE_KEY) {
             state = loadState();
-            if (currentCamMode === 'active3d') setCameraPreset('active3d');
-            else applyVisualState();
+            applyEmbedView(['active3d', 'iso', 'pit'].includes(embedMode) ? embedMode : 'top');
           }
         });
         window.addEventListener('message', (e) => {
           if (e.data?.type === 'FTG_STATE_UPDATED') {
             state = loadState();
-            if (currentCamMode === 'active3d') setCameraPreset('active3d');
-            else applyVisualState();
+            applyEmbedView(['active3d', 'iso', 'pit'].includes(embedMode) ? embedMode : 'top');
           }
         });
       }

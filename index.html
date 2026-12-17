@@ -7826,7 +7826,7 @@ body.manga-screentone-bg,
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script defer src="sheetpile_dashboard_home.js?v=20261216_ftg5"></script>
+    <script defer src="sheetpile_dashboard_home.js?v=20261217_v1"></script>
   </head>
   <body class="p-2 sm:p-4 md:p-6 bg-[#FAF5EE] relative min-h-screen text-[#1D2B45] font-body selection:bg-[#F26B2A] selection:text-white">
     <!-- Splash Screen (DoodleWeb Warm Craft Cockpit) -->
@@ -7846,40 +7846,46 @@ body.manga-screentone-bg,
             </span>
           </div>
 
-          <!-- 3-Phase Menu Switcher: งานฐานราก 21 ฐาน (Active) | งาน Sheet Pile & ขุดดิน | งานเสาเข็ม 93 ต้น -->
-          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <!-- Unified 4-Mode Top Navigation Bar (Single clear place to switch work phases!) -->
+          <nav aria-label="เมนูหลักเลือกหมวดงาน" class="flex items-center gap-1.5 shrink-0 flex-wrap bg-white p-1 rounded-2xl border-2 border-[#1D2B45] shadow-[3px_3px_0px_#1D2B45]">
             <button
               id="btn-phase-footing"
               type="button"
               aria-pressed="true"
               onclick="switchHomePhase('footing')"
-              class="px-3.5 py-2 rounded-full border-2 border-[#1D2B45] bg-[#1D2B45] text-white font-display text-xs font-bold shadow-[3px_3px_0px_#F26B2A] inline-flex items-center gap-1.5 cursor-pointer transition-all"
+              class="px-3.5 py-2 rounded-xl bg-[#1D2B45] text-white font-display text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
-              <span>🧱 งานฐานราก 21 ฐาน</span>
-              <span id="badge-phase-footing" class="px-1.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] font-mono text-[10px] font-black">LIVE</span>
+              <span>งานฐานราก</span>
+              <span id="badge-phase-footing" class="px-1.5 py-0.5 rounded-md bg-[#F26B2A] text-white font-mono text-[10px] font-black">LIVE</span>
             </button>
             <button
               id="btn-phase-sheetpile"
               type="button"
               aria-pressed="false"
               onclick="switchHomePhase('sheetpile')"
-              class="px-3.5 py-2 rounded-full border-2 border-[#1D2B45] bg-white hover:bg-[#FAF5EE] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] inline-flex items-center gap-1.5 cursor-pointer transition-all"
+              class="px-3.5 py-2 rounded-xl bg-transparent hover:bg-[#FAF5EE] text-[#1D2B45] font-display text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <span>🛡️ งาน Sheet Pile &amp; ขุดดิน</span>
-              <span id="badge-phase-sheetpile" class="px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#10B981] font-mono text-[10px] font-black">100%</span>
+              <span>Sheet Pile</span>
+              <span id="badge-phase-sheetpile" class="px-1.5 py-0.5 rounded-md bg-[#ECFDF5] text-[#065F46] font-mono text-[10px] font-black">100%</span>
             </button>
             <button
               id="btn-phase-piling"
               type="button"
               aria-pressed="false"
               onclick="switchHomePhase('piling')"
-              class="px-3.5 py-2 rounded-full border-2 border-[#1D2B45] bg-white hover:bg-[#FAF5EE] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] inline-flex items-center gap-1.5 cursor-pointer transition-all"
+              class="px-3.5 py-2 rounded-xl bg-transparent hover:bg-[#FAF5EE] text-[#1D2B45] font-display text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <span>🏗️ งานเสาเข็ม 93 ต้น</span>
-              <span class="px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#10B981] font-mono text-[10px] font-black">100%</span>
+              <span>เสาเข็ม 93 ต้น</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-[#ECFDF5] text-[#065F46] font-mono text-[10px] font-black">100%</span>
             </button>
-          </div>
+            <button
+              type="button"
+              onclick="enterAppView('residential')"
+              class="px-3.5 py-2 rounded-xl bg-transparent hover:bg-[#FFF1F2] text-[#1D2B45] font-display text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors border-l border-[#E2D9CC]"
+            >
+              <span>ตรวจห้อง QC</span>
+            </button>
+          </nav>
         </div>
 
         <!-- ACTIVE PHASE: FOOTING (LEAN · REBAR · FORMWORK · CONCRETE) & MULTI-STEP PIT DASHBOARD -->

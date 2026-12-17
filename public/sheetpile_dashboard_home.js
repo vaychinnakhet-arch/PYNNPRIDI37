@@ -678,30 +678,59 @@
         }">${label} <span class="font-mono text-[10px] opacity-85">(${count})</span></button>
     `;
 
-    // Clean, Read-Only Executive Summary Strip ONLY (no edit clutter on Home Dashboard!)
+    // Clean Flat Engineering Progress Table (replaces generic SaaS KPI cards!)
     const pileCutCnt = Object.values(readFootingState().footings || {}).reduce((acc, r) => acc + Object.keys(r?.cutPiles || {}).length, 0);
     const pileCutPct = +(Math.min(100, (pileCutCnt / 93) * 100)).toFixed(1);
 
+    const rows = [
+      { no: '1', name: 'งานเทลีนรองก้นฐาน',        done: `${t.leanM2} ตร.ม. (${t.leanCnt}/21 ฐาน)`, target: `${t.leanTotalM2} ตร.ม.`, pct: t.leanPct },
+      { no: '2', name: 'งานตัดหัวเข็ม & เสียบโดเวล', done: `${pileCutCnt} ต้น`,                       target: '93 ต้น',                 pct: pileCutPct },
+      { no: '3', name: 'งานลงเหล็กฟุตติ้ง',          done: `${t.rebarFtgKg} กก. (${t.rebarFtgCnt}/21 ฐาน)`, target: `${t.rebarFtgTotalKg} กก.`, pct: t.rebarFtgPct },
+      { no: '4', name: 'งานเหล็กเสาตอม่อ',          done: `${t.rebarPedKg} กก. (${t.rebarPedCnt}/${t.rebarPedTargetCnt || 17} ฐาน)`, target: `${t.rebarPedTotalKg} กก.`, pct: t.rebarPedPct },
+      { no: '5', name: 'งานติดตั้งไม้แบบฟุตติ้ง',    done: `${t.formM2} ตร.ม. (${t.formCnt}/21 ฐาน)`, target: `${t.formTotalM2} ตร.ม.`, pct: t.formPct },
+      { no: '6', name: 'งานเทคอนกรีตฟุตติ้ง',       done: `${t.concM3} ม³ (${t.concCnt}/21 ฐาน)`,    target: `${t.concTotalM3} ม³`,    pct: t.concPct },
+      { no: '7', name: 'งานรื้อถอนชีตไพล์',         done: `${spR.removed} แผ่น`,                     target: '144 แผ่น',               pct: spR.pct },
+    ];
+
     return `
       <div class="lg:col-span-12">
-        <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
-          ${[
-            { title: 'ภาพรวมงานฐานราก', pct: `${t.overallPct}%`, qty: `ครบ 21 ฐาน`, sub: `เทคอนกรีตแล้ว ${t.concCnt}/21 ฐาน`, isDark: true },
-            { title: '1. เทลีนรองก้นฐาน', pct: `${t.leanPct}%`, qty: `${t.leanM2} / ${t.leanTotalM2} ตร.ม.`, sub: `เสร็จ ${t.leanCnt}/21 ฐาน` },
-            { title: '2. ตัดหัวเข็ม 93 ต้น', pct: `${pileCutPct}%`, qty: `${pileCutCnt} / 93 ต้น`, sub: `เสาเข็มโครงสร้าง` },
-            { title: '3. เหล็กฟุตติ้ง & ตอม่อ', pct: `${t.rebarFtgPct}%`, qty: `${t.rebarFtgKg} กก.`, sub: `ตอม่อ ${t.rebarPedKg} กก.` },
-            { title: '4. ไม้แบบฐานราก', pct: `${t.formPct}%`, qty: `${t.formM2} / ${t.formTotalM2} ตร.ม.`, sub: `รื้อแบบแล้ว ${t.stripCnt}/21 ฐาน` },
-            { title: '5. คอนกรีตฟุตติ้ง', pct: `${t.concPct}%`, qty: `${t.concM3} / ${t.concTotalM3} ม³`, sub: `รื้อชีตไพล์ ${spR.removed}/144 แผ่น` },
-          ].map((k) => `
-            <div class="rounded-2xl border-2 border-[#1D2B45] p-3 ${k.isDark ? 'bg-[#1D2B45] text-white shadow-[3px_3px_0px_#F26B2A]' : 'bg-[#FAF5EE]/75 text-[#1D2B45]'} flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-display text-[11px] font-extrabold truncate">${k.title}</span>
-                <span class="font-mono text-sm font-black ${k.isDark ? 'text-[#34D399]' : 'text-[#059669]'}">${k.pct}</span>
-              </div>
-              <div class="font-mono text-xs font-bold mt-1.5 ${k.isDark ? 'text-amber-200' : 'text-[#1D2B45]'}">${k.qty}</div>
-              <div class="text-[10px] ${k.isDark ? 'text-slate-300' : 'text-[#3E4B69]'} font-semibold mt-0.5">${k.sub}</div>
-            </div>
-          `).join('')}
+        <div class="border-2 border-[#1D2B45] rounded-2xl overflow-hidden bg-white">
+          <table class="w-full border-collapse text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-[#FAF7F2] border-b-2 border-[#1D2B45] text-[#1D2B45]">
+                <th class="py-2.5 px-3 text-left font-display font-black">หมวดงานฐานราก</th>
+                <th class="py-2.5 px-3 text-right font-display font-black">ผลงานสะสม</th>
+                <th class="py-2.5 px-3 text-right font-display font-black hidden sm:table-cell">เป้าหมายตามแบบ</th>
+                <th class="py-2.5 px-3 text-right font-display font-black w-40">ความก้าวหน้า</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2D9CC]">
+              ${rows.map((r) => `
+                <tr class="bg-white">
+                  <td class="py-2 px-3 font-semibold text-[#1D2B45]">
+                    <span class="font-mono text-[#64748B] mr-2">${r.no}.</span>${r.name}
+                  </td>
+                  <td class="py-2 px-3 text-right font-mono font-bold ${r.pct > 0 ? 'text-[#1D2B45]' : 'text-[#94A3B8]'}">${r.done}</td>
+                  <td class="py-2 px-3 text-right font-mono text-[#475569] hidden sm:table-cell">${r.target}</td>
+                  <td class="py-2 px-3 text-right">
+                    <div class="inline-flex items-center justify-end gap-2.5 w-full">
+                      <div class="w-20 h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden hidden sm:block">
+                        <div class="h-full ${r.pct >= 100 ? 'bg-[#10B981]' : 'bg-[#0066FF]'}" style="width:${r.pct}%"></div>
+                      </div>
+                      <span class="font-mono font-black w-12 text-right ${r.pct >= 100 ? 'text-[#059669]' : (r.pct > 0 ? 'text-[#0066FF]' : 'text-[#94A3B8]')}">${r.pct}%</span>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr class="bg-[#1D2B45] text-white">
+                <td colspan="2" class="py-2.5 px-3 font-display font-black">รวมความก้าวหน้างานฐานรากทั้งหมด (21 ฐาน)</td>
+                <td class="py-2.5 px-3 text-right font-mono text-xs text-slate-300 hidden sm:table-cell">เทแล้ว ${t.concM3} / ${t.concTotalM3} ม³</td>
+                <td class="py-2.5 px-3 text-right font-mono text-base font-black text-[#34D399]">${t.overallPct}%</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
       </div>
     `;
@@ -736,77 +765,60 @@
       const embedActive3dSrc = isVercel ? '/footing?embed=active3d' : 'footing.html?embed=active3d';
 
       host.innerHTML = `
-        <div class="doodle-card-hero mb-6 p-4 sm:p-5 md:p-6 relative bg-white border-2.5 border-[#1D2B45] rounded-3xl shadow-[6px_6px_0px_#1D2B45] space-y-4">
-          <!-- Header & Mode Launcher Bar (Read-Only Executive Overview) -->
-          <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 border-b-2 border-[#1D2B45] pb-3.5">
+        <div class="doodle-card-hero mb-6 p-4 sm:p-6 relative bg-white border-2 border-[#1D2B45] rounded-3xl shadow-[5px_5px_0px_#1D2B45] space-y-4">
+          <!-- Clean Single-Purpose Header: Title + ONLY 2 Unmistakable Actions -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-[#E2D9CC] pb-3.5">
             <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-display text-lg sm:text-xl font-black text-[#1D2B45] tracking-tight">
-                  ภาพรวมงานฐานราก ค.ส.ล. 21 ฐาน
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 class="font-display text-xl sm:text-2xl font-black text-[#1D2B45] tracking-tight">
+                  รายงานความก้าวหน้างานฐานราก
                 </h2>
-                <span id="home-ftg-summary-pill" class="doodle-pill bg-[#ECFDF5] border-[#10B981] text-[#065F46] text-[10.5px] font-mono font-bold"></span>
+                <span id="home-ftg-summary-pill" class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#10B981] text-[#065F46] text-xs font-mono font-black"></span>
               </div>
-              <p id="home-ftg-date-sub" class="text-xs text-[#3E4B69] font-semibold mt-1"></p>
+              <p id="home-ftg-date-sub" class="text-xs text-[#475569] font-semibold mt-1"></p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <a href="footing.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F26B2A] hover:bg-[#E05615] text-white border-2 border-[#1D2B45] font-display text-xs sm:text-sm font-bold shadow-[3px_3px_0px_#1D2B45] transition-all">
-                <span>🧱 อัปเดตงานฐานราก 3D</span>
-                <span>→</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="footing.html" class="px-4 py-2.5 rounded-xl bg-[#F26B2A] hover:bg-[#E05615] text-white border-2 border-[#1D2B45] font-display text-xs sm:text-sm font-black shadow-[3px_3px_0px_#1D2B45] transition-colors">
+                อัปเดตงานฐานราก 3D
               </a>
-              <a href="footing.html?report=summary" class="px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#1D2B45] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] transition-all">
-                📸 แคปส่ง LINE
+              <a href="footing.html?report=summary" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border-2 border-[#1D2B45] text-[#1D2B45] font-display text-xs sm:text-sm font-bold shadow-[2px_2px_0px_#1D2B45] transition-colors">
+                ออกรายงาน / ส่ง LINE
               </a>
-              <a href="footing.html?report=daily" class="px-3 py-2 rounded-xl bg-white hover:bg-[#FEF3C7] border-2 border-[#1D2B45] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] transition-all">
-                📄 Daily Report
-              </a>
-              <a href="sheetpile.html" class="px-3 py-2 rounded-xl bg-white hover:bg-[#ECFDF5] border-2 border-[#1D2B45] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] transition-all">
-                🚧 งาน Sheet Pile
-              </a>
-              <a href="piling.html" class="px-3 py-2 rounded-xl bg-white hover:bg-[#FAF5EE] border-2 border-[#1D2B45] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] transition-all">
-                🔩 งานเสาเข็ม 93 ต้น
-              </a>
-              <button type="button" onclick="enterAppView('residential')" class="px-3 py-2 rounded-xl bg-white hover:bg-[#FFF1F2] border-2 border-[#1D2B45] text-[#1D2B45] font-display text-xs font-bold shadow-[2px_2px_0px_#1D2B45] cursor-pointer transition-all">
-                📋 ตรวจห้อง QC
-              </button>
             </div>
           </div>
 
-          <!-- 2 Clean Live Read-Only Visual Plates (Top Plan + 3D Worked Footings) -->
+          <!-- 2 Locked Static Read-Only Visual Plates (Zero Rotate / Zero Pan / Zero Clicks) -->
           <div>
             <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
-              <h3 class="font-display text-xs sm:text-sm font-black text-[#1D2B45]">
-                ผังแปลน TOP VIEW &amp; โมเดล 3D เฉพาะฐานที่ดำเนินงาน
-              </h3>
-              <div id="home-ftg-legend" class="flex items-center gap-2.5 text-[11px] font-bold text-[#1D2B45] flex-wrap"></div>
+              <span class="font-display text-xs font-bold text-[#475569]">ภาพรวมแบบดูอย่างเดียว (อัปเดตอัตโนมัติจากหน้า 3D)</span>
+              <div id="home-ftg-legend" class="flex items-center gap-3 text-[11px] font-bold text-[#1D2B45] flex-wrap"></div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-4">
-              <!-- Plate 1: Top Plan -->
-              <figure class="border-2 border-[#1D2B45] rounded-xl overflow-hidden bg-white shadow-[3px_3px_0px_#1D2B45] m-0">
-                <div class="bg-[#FAF5EE] border-b-2 border-[#1D2B45] px-2.5 sm:px-3 py-1.5 text-[10.5px] sm:text-[11px] font-mono font-bold text-[#1D2B45] flex items-center justify-between gap-2">
-                  <span class="truncate">1. แปลน TOP VIEW ฐานราก 21 ฐาน &amp; ชีตไพล์ 144 แผ่น</span>
-                  <span id="home-ftg-3d-badge" class="text-[#065F46] shrink-0"></span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <figure class="border-2 border-[#1D2B45] rounded-2xl overflow-hidden bg-white m-0">
+                <div class="bg-[#FAF7F2] border-b border-[#1D2B45]/20 px-3 py-2 text-xs font-display font-black text-[#1D2B45] flex items-center justify-between gap-2">
+                  <span>ผังแปลน TOP VIEW (21 ฐาน)</span>
+                  <span id="home-ftg-3d-badge" class="font-mono text-[11px] font-bold text-[#059669]"></span>
                 </div>
-                <div id="home-ftg-3d-slot" class="w-full aspect-[4/3] sm:aspect-[16/10] bg-white">
-                  <iframe id="home-ftg-3d-frame" src="${embedTopSrc}" title="แปลน TOP VIEW งานฐานราก 21 ฐาน" class="w-full h-full border-0 bg-white block" loading="eager"></iframe>
+                <div id="home-ftg-3d-slot" class="w-full aspect-[4/3] sm:aspect-[16/10] bg-white pointer-events-none select-none">
+                  <iframe id="home-ftg-3d-frame" src="${embedTopSrc}" title="แปลน TOP VIEW งานฐานราก 21 ฐาน" tabindex="-1" class="w-full h-full border-0 bg-white block pointer-events-none" loading="eager"></iframe>
                 </div>
               </figure>
 
-              <!-- Plate 2: Live 3D Active-Footings Spotlight -->
-              <figure class="border-2 border-[#1D2B45] rounded-xl overflow-hidden bg-white shadow-[3px_3px_0px_#1D2B45] m-0">
-                <div class="bg-[#FAF5EE] border-b-2 border-[#1D2B45] px-2.5 sm:px-3 py-1.5 text-[10.5px] sm:text-[11px] font-mono font-bold text-[#1D2B45] flex items-center justify-between gap-2">
-                  <span id="home-plate2-title" class="truncate">2. โมเดล 3D เฉพาะฐานรากที่ดำเนินงาน</span>
+              <figure class="border-2 border-[#1D2B45] rounded-2xl overflow-hidden bg-white m-0">
+                <div class="bg-[#FAF7F2] border-b border-[#1D2B45]/20 px-3 py-2 text-xs font-display font-black text-[#1D2B45] flex items-center justify-between gap-2">
+                  <span id="home-plate2-title">ภาพ 3D Progress ปัจจุบัน</span>
                 </div>
-                <div id="home-ftg-active3d-wrap" class="w-full aspect-[4/3] sm:aspect-[16/10] bg-white">
-                  <iframe id="home-ftg-active3d-frame" src="${embedActive3dSrc}" title="โมเดล 3D เฉพาะฐานรากที่ดำเนินงาน" class="w-full h-full border-0 bg-white block" loading="lazy"></iframe>
+                <div id="home-ftg-active3d-wrap" class="w-full aspect-[4/3] sm:aspect-[16/10] bg-white pointer-events-none select-none">
+                  <iframe id="home-ftg-active3d-frame" src="${embedActive3dSrc}" title="ภาพ 3D Progress งานฐานราก" tabindex="-1" class="w-full h-full border-0 bg-white block pointer-events-none" loading="lazy"></iframe>
                 </div>
                 <div id="home-ftg-sec-slot" class="hidden w-full aspect-[4/3] sm:aspect-[16/10] bg-white"></div>
               </figure>
             </div>
           </div>
 
-          <!-- Compact Read-Only Summary KPI Strip -->
+          <!-- Clean Flat Engineering Progress Table -->
           <div id="home-ftg-tables-slot" class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1"></div>
         </div>
       `;
@@ -842,12 +854,12 @@
 
     const pillEl = document.getElementById('home-ftg-summary-pill');
     if (pillEl) {
-      pillEl.textContent = `โปรเกรสรวม ${t.overallPct}% (ตามปริมาณ) · เทแล้ว ${t.concM3}/${t.concTotalM3} ม³ (${t.concCnt}/21 ฐาน) · รื้อ SP ${s.spRemoval.removed}/144`;
+      pillEl.textContent = `ภาพรวม ${t.overallPct}%`;
     }
 
     const dateEl = document.getElementById('home-ftg-date-sub');
     if (dateEl) {
-      dateEl.textContent = `อัปเดต ณ วันที่ ${dateFull} · คิด % ตามปริมาณงานจริงทุกหมวด · กดปุ่มในตารางด้านล่างเพื่ออัปเดตงานรายฐานได้ทันที`;
+      dateEl.textContent = `อัปเดต ณ วันที่ ${dateFull} · แสดงผลแบบดูอย่างเดียว (กดปุ่มสีส้มด้านขวาเพื่อเข้าหน้าอัปเดต 3D)`;
     }
 
     const legEl = document.getElementById('home-ftg-legend');
