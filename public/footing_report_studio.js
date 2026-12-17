@@ -84,6 +84,22 @@
     return h;
   }
 
+  function sanitizeLegacyMaterials(list, defaults) {
+    if (!Array.isArray(list) || list.length === 0) return defaults.map((x) => ({ ...x }));
+    const isLegacyDefault = list.some((m) => /Lean Concrete|คอนกรีตหยาบ|คอนกรีตโครงสร้างฐานราก|Waterstop/i.test(String(m?.label || '')));
+    if (!isLegacyDefault) return list;
+    const kept = list.filter((m) => !/Lean Concrete|คอนกรีตหยาบ|คอนกรีตโครงสร้างฐานราก|Waterstop/i.test(String(m?.label || '')));
+    const extras = [
+      { label: 'น้ำยาประสานคอนกรีต (Bonding Agent)', count: 2, unit: 'ถัง' },
+      { label: 'น้ำยาบ่มคอนกรีต (Curing Compound)', count: 2, unit: 'ถัง' },
+      { label: 'น้ำยาทาแบบ (Form Oil) + ลวดผูกเหล็ก / ลูกปูน', count: 1, unit: 'ชุด' },
+    ];
+    extras.forEach((ex) => {
+      if (!kept.some((k) => String(k?.label || '').includes(ex.label.slice(0, 10)))) kept.push({ ...ex });
+    });
+    return kept;
+  }
+
   function loadCfg() {
     const base = {
       projectName: 'PYNN EKKAMAI 12',
@@ -140,11 +156,11 @@
       obstacles: '',
       solutions: '',
       materials: [
-        { label: 'คอนกรีตหยาบ Lean Concrete 180–210 ksc', count: 48.2, unit: 'ม³' },
         { label: 'เหล็กเส้นเสริมฐานราก DB12 / DB16 / DB20 / DB25 (SD40)', count: 11.05, unit: 'ตัน' },
         { label: 'ชุดไม้แบบฟิล์มดำ 20 มม. + โครงเคร่าเหล็ก SHS 50×50', count: 183.4, unit: 'ตร.ม.' },
-        { label: 'คอนกรีตโครงสร้างฐานราก ค.ส.ล. 280 ksc (Cyl)', count: 155.59, unit: 'ม³' },
-        { label: 'แผ่นยางกันซึม PVC Waterstop กว้าง 200 มม. (บ่อถังน้ำ)', count: 38.0, unit: 'ม.' },
+        { label: 'น้ำยาประสานคอนกรีต (Bonding Agent)', count: 2, unit: 'ถัง' },
+        { label: 'น้ำยาบ่มคอนกรีต (Curing Compound)', count: 2, unit: 'ถัง' },
+        { label: 'น้ำยาทาแบบ (Form Oil) + ลวดผูกเหล็ก / ลูกปูน', count: 1, unit: 'ชุด' },
       ],
       authorCompany: 'บริษัท แสนสิริ จำกัด (มหาชน)',
       author: 'นายนิวัฒน์ เวียงชัย',
@@ -192,7 +208,7 @@
             workers: parsed.manpower?.workers || base.manpower.workers,
             machinery: parsed.manpower?.machinery || base.manpower.machinery,
           },
-          materials: parsed.materials || base.materials,
+          materials: sanitizeLegacyMaterials(parsed.materials, base.materials),
           extraRows: Array.isArray(parsed.extraRows) ? parsed.extraRows.slice(0, 1) : base.extraRows,
         };
       }
@@ -360,7 +376,7 @@
         if (!localTs || remoteTs > localTs) {
           Object.keys(rf).forEach((k) => {
             if (rf[k] !== undefined && JSON.stringify(cfg[k]) !== JSON.stringify(rf[k])) {
-              cfg[k] = rf[k];
+              cfg[k] = k === 'materials' ? sanitizeLegacyMaterials(rf[k], defaultCfg().materials) : rf[k];
               changed = true;
             }
           });
