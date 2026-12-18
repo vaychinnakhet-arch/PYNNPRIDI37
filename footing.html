@@ -233,7 +233,7 @@
       }
 
       /* Clean BIM Studio HUD surface polish */
-      #selection-hud, #sp-selection-hud {
+      #selection-hud, #sp-selection-hud, #crane-hud {
         background: rgba(255, 255, 255, 0.95) !important;
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
@@ -242,14 +242,30 @@
         border-radius: 20px !important;
         font-variant-numeric: tabular-nums;
       }
-      #selection-hud::-webkit-scrollbar, .ftg-drawer *::-webkit-scrollbar {
+      #selection-hud::-webkit-scrollbar, #crane-hud::-webkit-scrollbar, .ftg-drawer *::-webkit-scrollbar {
         width: 5px;
         height: 5px;
       }
-      #selection-hud::-webkit-scrollbar-thumb, .ftg-drawer *::-webkit-scrollbar-thumb {
+      #selection-hud::-webkit-scrollbar-thumb, #crane-hud::-webkit-scrollbar-thumb, .ftg-drawer *::-webkit-scrollbar-thumb {
         background: rgba(148, 163, 184, 0.45);
         border-radius: 999px;
       }
+      .crane-mast-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 7px 6px;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 120ms ease;
+      }
+      .crane-mast-row:last-child { border-bottom: none; }
+      .crane-mast-row:hover { background: rgba(241, 245, 249, 0.85); }
+      .crane-mast-row.is-hovered-3d { background: rgba(224, 242, 254, 0.95); }
 
       .stage-chip-btn {
         display: inline-flex;
@@ -558,6 +574,13 @@
             <span class="sp-btn-lbl-short">อัปเดต</span>
           </button>
 
+          <button id="btn-toggle-crane" type="button" aria-expanded="false" aria-controls="crane-hud" class="sp-island-action-btn bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#B45309]" title="โหมดตั้งทาวเวอร์เครน — คลิก Mast แต่ละท่อนบน 3D เพื่ออัปเดตได้ทันที">
+            <span class="text-sm leading-none shrink-0">🏗️</span>
+            <span class="sp-btn-lbl-full">ตั้งเครน</span>
+            <span class="sp-btn-lbl-short">เครน</span>
+            <span id="crane-btn-badge" class="hidden px-1.5 py-0.2 rounded-full bg-[#F59E0B] text-white pynn-mono-id text-[9.5px] font-black">0/8</span>
+          </button>
+
           <button id="btn-toggle-drawer" type="button" aria-expanded="false" aria-controls="progress-drawer" class="sp-island-action-btn bg-[#F26B2A] hover:bg-[#E05615] text-white" title="เปิดตารางอัปเดตรายฐาน 21 ฐาน (นอกบ่อ + ในบ่อ SP) & รื้อชีตไพล์">
             <i data-lucide="check-square" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0"></i>
             <span class="sp-btn-lbl-full">อัปเดตรายฐาน</span>
@@ -754,6 +777,10 @@
                     <input id="tog-pit-ctx" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
                   </label>
                   <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
+                    <span class="truncate">7. ทาวเวอร์เครน QTD120</span>
+                    <input id="tog-crane" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
                     <span class="truncate">เสาเข็มใต้ดิน (เฉพาะมุม 3D)</span>
                     <input id="tog-piles" type="checkbox" class="sr-only peer" /><span class="sp-layer-switch"></span>
                   </label>
@@ -823,6 +850,58 @@
             <div class="flex items-center justify-between gap-2 text-[10.5px]">
               <button id="btn-sel-zoom-3d" type="button" class="px-2.5 py-1 rounded-full bg-[#FFF7ED] border border-[#1D2B45] text-[#C2410C] font-extrabold cursor-pointer">🌟 ซูมดู 3D ฐานนี้</button>
               <button id="btn-sel-open-in-drawer" type="button" class="text-[#1D2B45] font-extrabold hover:underline shrink-0 cursor-pointer">เปิดตาราง 21 ฐาน →</button>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               TOWER CRANE ERECTION INSPECTOR (REAL SKETCHUP QTD120 MODEL)
+               ================================================================ -->
+          <div id="crane-hud" class="hidden absolute top-[128px] left-2 sm:left-3 z-25 w-[min(344px,calc(100vw-16px))] max-h-[calc(100dvh-144px)] overflow-y-auto p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm leading-none">🏗️</span>
+                  <h2 class="font-display text-sm font-black text-slate-900 truncate">Tower Crane SCM QTD120 (30m)</h2>
+                </div>
+                <p id="crane-hud-subtitle" class="text-[10.5px] text-slate-500 mt-0.5 font-semibold">พิกัดจริงบนฐาน F18A · คลิก Mast บน 3D เพื่ออัปเดตได้ทันที</p>
+              </div>
+              <button id="btn-crane-close" type="button" class="w-7 h-7 rounded-full border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600 cursor-pointer shrink-0">✕</button>
+            </div>
+
+            <!-- Live Progress Summary Line -->
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="crane-progress-label" class="font-display text-[11px] font-extrabold text-slate-700">ยังไม่ได้เริ่มติดตั้ง</span>
+              <span id="crane-progress-pct" class="pynn-mono-id text-[13px] font-black text-amber-600">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div id="crane-progress-bar" class="h-full rounded-full bg-amber-500 transition-[width] duration-200" style="width:0%;"></div>
+            </div>
+
+            <!-- Clickable Mast Sections Stack (Top -> Bottom, Real QTD120 Elevations) -->
+            <div id="crane-parts-list" class="border-t border-b border-slate-200/80 divide-y divide-slate-100"></div>
+
+            <!-- Clean Inline Controls: Jib Slewing Rotation + Quick Actions -->
+            <div class="space-y-2 pt-0.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[10.5px]">
+                  <span class="font-display font-bold text-slate-700">หมุนบูมเครน (0° = ทิศตามแบบ BIM)</span>
+                  <span id="crane-jib-val" class="pynn-mono-id font-bold text-slate-500">0°</span>
+                </div>
+                <input id="crane-jib-slider" type="range" min="-180" max="180" step="1" value="0" class="rebar-pct-range" style="height:22px;" />
+              </div>
+
+              <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-slate-200/80 text-[10.5px]">
+                <div class="inline-flex items-center gap-2">
+                  <button id="btn-crane-vis" type="button" class="font-display font-bold text-slate-700 hover:text-slate-900 cursor-pointer">👁️ โชว์เครน</button>
+                  <span class="text-slate-300">|</span>
+                  <button id="btn-crane-focus" type="button" class="font-display font-bold text-slate-500 hover:text-slate-900 cursor-pointer">🎯 ซูมดู</button>
+                </div>
+                <div class="inline-flex items-center gap-2">
+                  <button id="btn-crane-all" type="button" class="font-display font-extrabold text-emerald-700 hover:underline cursor-pointer">ตั้งครบ 100%</button>
+                  <span class="text-slate-300">|</span>
+                  <button id="btn-crane-reset" type="button" class="font-display font-bold text-slate-400 hover:text-rose-600 cursor-pointer">ล้าง</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1013,6 +1092,14 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
+      function defaultCraneState() {
+        return {
+          jibDeltaDeg: 0,
+          parts: {},
+          dates: {},
+        };
+      }
+
       function defaultState() {
         return {
           reportDate: todayIso(),
@@ -1021,15 +1108,17 @@
           pitSteps: { STEP1: { subtasks: { excavate: true }, dates: {} } },
           spRemoved: {},
           bracingRemoved: {},
+          crane: defaultCraneState(),
           updatedAt: '',
         };
       }
 
       function isStateEmpty(st) {
         if (!st || typeof st !== 'object') return true;
-        const hasFtg = Object.values(st.footings || {}).some((f) => f && (f.lean || f.rebar || f.pedRebar || f.formwork || f.concrete || f.lift1Only || f.stripForm));
+        const hasFtg = Object.values(st.footings || {}).some((f) => f && (f.lean || f.rebar || (f.rebarPct || 0) > 0 || f.pedRebar || f.formwork || f.concrete || f.lift1Only || f.stripForm));
         const hasSpRem = Object.keys(st.spRemoved || {}).length > 0 || Object.keys(st.bracingRemoved || {}).length > 0;
-        return !hasFtg && !hasSpRem;
+        const hasCrane = Object.values(st.crane?.parts || {}).some(Boolean);
+        return !hasFtg && !hasSpRem && !hasCrane;
       }
 
       function loadState() {
@@ -1049,10 +1138,24 @@
               pitSteps: { ...base.pitSteps, ...(p.pitSteps || {}) },
               spRemoved: p.spRemoved && typeof p.spRemoved === 'object' ? p.spRemoved : {},
               bracingRemoved: p.bracingRemoved && typeof p.bracingRemoved === 'object' ? p.bracingRemoved : {},
+              crane: {
+                ...defaultCraneState(),
+                ...(p.crane && typeof p.crane === 'object' ? p.crane : {}),
+                parts: { ...(p.crane?.parts || {}) },
+                dates: { ...(p.crane?.dates || {}) },
+              },
             };
           }
         } catch (e) {}
         return base;
+      }
+
+      function ensureCraneState() {
+        if (!state.crane || typeof state.crane !== 'object') state.crane = defaultCraneState();
+        if (!state.crane.parts || typeof state.crane.parts !== 'object') state.crane.parts = {};
+        if (!state.crane.dates || typeof state.crane.dates !== 'object') state.crane.dates = {};
+        if (typeof state.crane.jibDeltaDeg !== 'number' || Number.isNaN(state.crane.jibDeltaDeg)) state.crane.jibDeltaDeg = 0;
+        return state.crane;
       }
 
       let state = loadState();
@@ -1064,6 +1167,361 @@
       let singleSpotlightFid = null;    // used during studio 3D close-up capture
       let activeDrawerTab = 'footings'; // 'footings' | 'spremove'
       let activeZoneFilter = 'all';
+      // =========================================================================
+      // REAL SKETCHUP TOWER CRANE (SCM QTD120 30m — EXACT BIM COORDINATES ON F18A)
+      // =========================================================================
+      const CRANE_PIVOT_THREE = [0.4321, 26.45, -1.4054];
+      const CRANE_STAGES = [
+        { key: 'anchor', nodes: ['CRANE_01_ANCHOR'], label: 'Fixing Angles ฐาน F18A',       el: 'EL -3.48 / -1.94 ม.', topY: -1.94 },
+        { key: 'basic',  nodes: ['CRANE_02_BASIC'],  label: 'Basic Mast 7.50 ม.',            el: 'EL -2.05 / +5.45 ม.', topY:  5.45 },
+        { key: 'mast1',  nodes: ['CRANE_03_MAST1'],  label: 'Mast #01 (3.00 ม.)',            el: 'EL +5.45 / +8.45 ม.', topY:  8.45 },
+        { key: 'mast2',  nodes: ['CRANE_04_MAST2'],  label: 'Mast #02 (3.00 ม.)',            el: 'EL +8.45 / +11.45 ม.',topY: 11.45 },
+        { key: 'mast3',  nodes: ['CRANE_05_MAST3'],  label: 'Mast #03 (3.00 ม.)',            el: 'EL +11.45 / +14.45 ม.',topY: 14.45 },
+        { key: 'mast4',  nodes: ['CRANE_06_MAST4'],  label: 'Mast #04 (3.00 ม.)',            el: 'EL +14.45 / +17.45 ม.',topY: 17.45 },
+        { key: 'mast5',  nodes: ['CRANE_07_MAST5'],  label: 'Mast #05 (3.00 ม.)',            el: 'EL +17.45 / +20.45 ม.',topY: 20.45 },
+        { key: 'mast6',  nodes: ['CRANE_08_MAST6'],  label: 'Mast #06 (3.00 ม.)',            el: 'EL +20.45 / +23.45 ม.',topY: 23.45 },
+        { key: 'mast7',  nodes: ['CRANE_09_MAST7'],  label: 'Mast #07 + โคมไฟ LED (3.00 ม.)',el: 'EL +23.45 / +26.45 ม.',topY: 26.45 },
+        { key: 'upper',  nodes: ['CRANE_10_SADDLE', 'CRANE_10_UPPER'], label: 'หัวเครน · ห้องคนขับ · บูม 30 ม.', el: 'Luffing Jib · H=30.55 ม.', topY: 30.55 },
+      ];
+
+      let craneModeActive = false;
+      let craneRelocating = false;
+      let hoveredCraneKey = null;
+      const cranePickables = [];
+      const cranePartEntries = new Map(); // key -> { nodes: [], meshes: [], hitMeshes: [] }
+      const craneGroup = new THREE.Group();
+      craneGroup.name = 'TOWER_CRANE_QTD120_ROOT';
+      let craneGlbLoaded = false;
+
+      function getCraneStageMeta(key) {
+        return CRANE_STAGES.find((s) => s.key === key) || null;
+      }
+
+      function getCranePartLabel(key) {
+        const s = getCraneStageMeta(key);
+        return s ? `${s.label} (${s.el})` : key;
+      }
+
+      function buildTowerCrane3D() {
+        if (craneGlbLoaded) {
+          updateTowerCrane3D();
+          return;
+        }
+        const loader = new GLTFLoader();
+        loader.load(
+          './tower_crane_qtd120.glb?v=20261218_v1',
+          (gltf) => {
+            craneGlbLoaded = true;
+            while (craneGroup.children.length > 0) craneGroup.remove(craneGroup.children[0]);
+            cranePickables.length = 0;
+            cranePartEntries.clear();
+
+            const glbRoot = gltf.scene;
+            const byNodeName = new Map();
+            glbRoot.children.forEach((child) => {
+              byNodeName.set(child.name, child);
+            });
+
+            CRANE_STAGES.forEach((st) => {
+              const entry = { nodes: [], meshes: [], hitMeshes: [], saddleNode: null, upperNode: null };
+              st.nodes.forEach((nm) => {
+                const nodeObj = byNodeName.get(nm);
+                if (!nodeObj) return;
+                entry.nodes.push(nodeObj);
+                if (nm === 'CRANE_10_SADDLE') entry.saddleNode = nodeObj;
+                if (nm === 'CRANE_10_UPPER')  entry.upperNode = nodeObj;
+
+                const box = new THREE.Box3();
+                nodeObj.traverse((obj) => {
+                  if (!obj.isMesh) return;
+                  const origArr = Array.isArray(obj.material) ? obj.material : [obj.material];
+                  const skpMats = origArr.map((om) => {
+                    const col = om?.color ? om.color.clone() : new THREE.Color(0xF59E0B);
+                    return new THREE.MeshLambertMaterial({
+                      color: col,
+                      side: THREE.DoubleSide,
+                      transparent: om?.transparent || false,
+                      opacity: om?.opacity ?? 1.0,
+                    });
+                  });
+                  const todayMat = new THREE.MeshLambertMaterial({
+                    color: 0x0066FF,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.96,
+                  });
+                  const hoverDoneMat = new THREE.MeshLambertMaterial({
+                    color: 0xFBBF24,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 1.0,
+                  });
+                  const ghostMat = new THREE.MeshLambertMaterial({
+                    color: 0x94A3B8,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.24,
+                    depthWrite: false,
+                  });
+                  const hoverGhostMat = new THREE.MeshLambertMaterial({
+                    color: 0x38BDF8,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.54,
+                    depthWrite: false,
+                  });
+                  obj.userData.craneMats = {
+                    skp: skpMats.length === 1 ? skpMats[0] : skpMats,
+                    today: todayMat,
+                    hoverDone: hoverDoneMat,
+                    ghost: ghostMat,
+                    hoverGhost: hoverGhostMat,
+                  };
+                  obj.material = obj.userData.craneMats.skp;
+                  entry.meshes.push(obj);
+                  obj.geometry.computeBoundingBox();
+                  if (obj.geometry.boundingBox) box.union(obj.geometry.boundingBox);
+                });
+
+                // Add generous invisible bounding-box hitbox attached to this node for effortless 3D clicking
+                if (!box.isEmpty()) {
+                  const sz = new THREE.Vector3();
+                  const ct = new THREE.Vector3();
+                  box.getSize(sz);
+                  box.getCenter(ct);
+                  const pad = st.key === 'upper' ? 0.5 : 0.35;
+                  const hit = new THREE.Mesh(
+                    new THREE.BoxGeometry(Math.max(1.2, sz.x + pad), Math.max(0.8, sz.y), Math.max(1.2, sz.z + pad)),
+                    new THREE.MeshBasicMaterial({ visible: false })
+                  );
+                  hit.position.copy(ct);
+                  hit.userData = { kind: 'crane_part', craneKey: st.key, craneLabel: st.label };
+                  nodeObj.add(hit);
+                  entry.hitMeshes.push(hit);
+                  cranePickables.push(hit);
+                }
+              });
+              cranePartEntries.set(st.key, entry);
+            });
+
+            craneGroup.add(glbRoot);
+            if (!scene.children.includes(craneGroup)) scene.add(craneGroup);
+            updateTowerCrane3D();
+            updateCraneButtonBadge();
+            if (craneModeActive) renderCraneHud();
+          },
+          undefined,
+          (err) => {
+            console.error('Failed to load tower_crane_qtd120.glb:', err);
+          }
+        );
+      }
+
+      function getHighestErectedCraneTopY(cr) {
+        let topY = 5.45;
+        for (const st of CRANE_STAGES) {
+          if (st.key === 'upper') continue;
+          if (cr.parts[st.key]) topY = st.topY;
+        }
+        return topY;
+      }
+
+      function updateTowerCrane3D() {
+        if (!craneGlbLoaded) return;
+        const cr = ensureCraneState();
+        const rDate = state.reportDate || todayIso();
+
+        const targetUpperY = craneModeActive ? CRANE_PIVOT_THREE[1] : Math.max(5.45, getHighestErectedCraneTopY(cr));
+        const jibRad = ((cr.jibDeltaDeg || 0) * Math.PI) / 180;
+
+        CRANE_STAGES.forEach((st) => {
+          const entry = cranePartEntries.get(st.key);
+          if (!entry) return;
+          const isDone = Boolean(cr.parts[st.key]);
+          const isToday = isDone && cr.dates[st.key] === rDate;
+          const isHover = hoveredCraneKey === st.key;
+          const showPart = layerVis.crane && !singleSpotlightFid && (isDone || craneModeActive);
+
+          entry.nodes.forEach((nd) => { nd.visible = showPart; });
+          entry.hitMeshes.forEach((hm) => { hm.visible = showPart; });
+
+          if (st.key === 'upper') {
+            if (entry.saddleNode) {
+              entry.saddleNode.position.set(CRANE_PIVOT_THREE[0], targetUpperY, CRANE_PIVOT_THREE[2]);
+            }
+            if (entry.upperNode) {
+              entry.upperNode.position.set(CRANE_PIVOT_THREE[0], targetUpperY, CRANE_PIVOT_THREE[2]);
+              entry.upperNode.rotation.y = jibRad;
+            }
+          }
+
+          if (!showPart) return;
+
+          entry.meshes.forEach((m) => {
+            const mats = m.userData.craneMats;
+            if (!mats) return;
+            if (isDone) {
+              if (isHover) m.material = mats.hoverDone;
+              else if (isToday && colorMode === 'status') m.material = mats.today;
+              else m.material = mats.skp;
+            } else {
+              m.material = isHover ? mats.hoverGhost : mats.ghost;
+            }
+          });
+        });
+      }
+
+      function toggleCranePart(key) {
+        const cr = ensureCraneState();
+        const rDate = state.reportDate || todayIso();
+        const idx = CRANE_STAGES.findIndex((s) => s.key === key);
+        if (idx < 0) return;
+        const nextVal = !Boolean(cr.parts[key]);
+        if (nextVal) {
+          for (let i = 0; i <= idx; i++) {
+            const k = CRANE_STAGES[i].key;
+            if (!cr.parts[k]) {
+              cr.parts[k] = true;
+              cr.dates[k] = rDate;
+            }
+          }
+        } else {
+          for (let i = idx; i < CRANE_STAGES.length; i++) {
+            const k = CRANE_STAGES[i].key;
+            cr.parts[k] = false;
+            delete cr.dates[k];
+          }
+        }
+        saveState();
+        updateTowerCrane3D();
+        renderCraneHud();
+        updateCraneButtonBadge();
+        showToast(nextVal ? `🏗️ ตั้ง ${getCranePartLabel(key)} แล้ว` : `↩️ ยกเลิก ${getCranePartLabel(key)}`);
+      }
+
+      function updateCraneButtonBadge() {
+        const cr = ensureCraneState();
+        const total = CRANE_STAGES.length;
+        const done = CRANE_STAGES.filter((s) => cr.parts[s.key]).length;
+        const badge = document.getElementById('crane-btn-badge');
+        const btn = document.getElementById('btn-toggle-crane');
+        if (badge) {
+          if (done > 0) {
+            badge.classList.remove('hidden');
+            badge.textContent = done >= total ? '100%' : `${done}/${total}`;
+            badge.className = `px-1.5 py-0.2 rounded-full pynn-mono-id text-[9.5px] font-black text-white ${done >= total ? 'bg-emerald-600' : 'bg-amber-500'}`;
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(craneModeActive));
+          btn.classList.toggle('ring-2', craneModeActive);
+          btn.classList.toggle('ring-amber-500', craneModeActive);
+        }
+      }
+
+      function renderCraneHud() {
+        const cr = ensureCraneState();
+        const rDate = state.reportDate || todayIso();
+        const total = CRANE_STAGES.length;
+        const doneCnt = CRANE_STAGES.filter((s) => cr.parts[s.key]).length;
+        const pct = Math.round((doneCnt / total) * 100);
+        const topEl = doneCnt > 0 ? getHighestErectedCraneTopY(cr) : 0;
+
+        const lblEl = document.getElementById('crane-progress-label');
+        const pctEl = document.getElementById('crane-progress-pct');
+        const barEl = document.getElementById('crane-progress-bar');
+        const jibVal = document.getElementById('crane-jib-val');
+        const jibSl = document.getElementById('crane-jib-slider');
+        const listEl = document.getElementById('crane-parts-list');
+
+        if (lblEl) {
+          lblEl.textContent = doneCnt === 0
+            ? 'ยังไม่ได้เริ่มติดตั้ง'
+            : (doneCnt >= total
+              ? 'ติดตั้งครบ QTD120 แล้ว · H = 30.55 ม.'
+              : `ตั้งแล้ว ${doneCnt}/${total} ส่วน · EL ${topEl >= 0 ? '+' : ''}${topEl.toFixed(2)} ม.`);
+        }
+        if (pctEl) {
+          pctEl.textContent = `${pct}%`;
+          pctEl.className = `pynn-mono-id text-[13px] font-black ${pct >= 100 ? 'text-emerald-600' : (pct > 0 ? 'text-amber-600' : 'text-slate-400')}`;
+        }
+        if (barEl) {
+          barEl.style.width = `${pct}%`;
+          barEl.style.background = pct >= 100 ? '#10B981' : '#F59E0B';
+        }
+        const deg = Math.round(cr.jibDeltaDeg || 0);
+        if (jibVal) jibVal.textContent = `${deg > 0 ? '+' : ''}${deg}°`;
+        if (jibSl) jibSl.value = String(deg);
+        const visBtn = document.getElementById('btn-crane-vis');
+        if (visBtn) {
+          visBtn.textContent = layerVis.crane ? '👁️ ซ่อนเครน' : '🚫 ซ่อนอยู่ (กดโชว์)';
+          visBtn.className = `font-display font-bold cursor-pointer ${layerVis.crane ? 'text-slate-700 hover:text-slate-900' : 'text-rose-600 hover:text-rose-700'}`;
+        }
+
+        if (listEl) {
+          const revStages = [...CRANE_STAGES].reverse();
+          listEl.innerHTML = revStages.map((st) => {
+            const isDone = Boolean(cr.parts[st.key]);
+            const isToday = isDone && cr.dates[st.key] === rDate;
+            const isHov = hoveredCraneKey === st.key;
+            const dotCls = isToday ? 'bg-blue-600' : (isDone ? 'bg-amber-500' : 'bg-slate-300');
+            const statusTxt = isToday ? 'ตั้งวันนี้' : (isDone ? (cr.dates[st.key] ? cr.dates[st.key].slice(5) : 'ตั้งแล้ว') : 'คลิกตั้ง');
+            const statusCls = isToday ? 'text-blue-600 font-extrabold' : (isDone ? 'text-amber-700 font-bold' : 'text-slate-400');
+            return `
+              <button type="button" data-crane-key="${st.key}" class="crane-mast-row ${isHov ? 'is-hovered-3d' : ''}">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotCls}"></span>
+                  <span class="min-w-0">
+                    <span class="block font-display text-[11px] truncate ${isDone ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-500'}">${st.label}</span>
+                    <span class="block pynn-mono-id text-[9px] text-slate-400">${st.el}</span>
+                  </span>
+                </span>
+                <span class="pynn-mono-id text-[10px] shrink-0 ${statusCls}">${statusTxt}</span>
+              </button>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-crane-key]').forEach((btn) => {
+            const k = btn.dataset.craneKey;
+            btn.addEventListener('click', () => toggleCranePart(k));
+            btn.addEventListener('mouseenter', () => { hoveredCraneKey = k; updateTowerCrane3D(); });
+            btn.addEventListener('mouseleave', () => { if (hoveredCraneKey === k) { hoveredCraneKey = null; updateTowerCrane3D(); } });
+          });
+        }
+      }
+
+      function focusCameraOnCrane() {
+        if (currentCamMode === 'top') setCameraPreset('iso');
+        if (perspControls && perspCamera) {
+          perspControls.target.set(CRANE_PIVOT_THREE[0], 14.5, CRANE_PIVOT_THREE[2]);
+          perspCamera.position.set(CRANE_PIVOT_THREE[0] + 34, 28, CRANE_PIVOT_THREE[2] + 36);
+          perspControls.update();
+        }
+      }
+
+      function openCraneHud() {
+        closeSelectionHud();
+        closeSpSelectionHud();
+        craneModeActive = true;
+        craneRelocating = false;
+        document.getElementById('crane-hud')?.classList.remove('hidden');
+        updateTowerCrane3D();
+        renderCraneHud();
+        updateCraneButtonBadge();
+        focusCameraOnCrane();
+      }
+
+      function closeCraneHud() {
+        craneModeActive = false;
+        craneRelocating = false;
+        hoveredCraneKey = null;
+        document.getElementById('crane-hud')?.classList.add('hidden');
+        updateTowerCrane3D();
+        updateCraneButtonBadge();
+      }
+
       let selectedFootingId = null;
       let hoveredPileKey = null;
       let selectedSpId = null;
@@ -1078,6 +1536,7 @@
         formwork: true,
         concrete: true,
         pitCtx: true,
+        crane: true,
         piles: false,
         grid: true,
         labels: true,
@@ -2354,6 +2813,7 @@
 
             scene.add(root);
             buildCutPiles3D();
+            buildTowerCrane3D();
             build3DFootingLabels();
             setCameraPreset(currentCamMode);
             applyVisualState();
@@ -2380,6 +2840,7 @@
       function applyVisualState(overrideColorMode, opts = {}) {
         const mode = overrideColorMode || colorMode;
         const rDate = state.reportDate || todayIso();
+        updateTowerCrane3D();
         const isTopOrtho = opts.forceTopPlanOnly || (!opts.force3DPersp && currentCamMode === 'top');
         const isActiveOnly = opts.onlyActiveFootings || currentCamMode === 'active3d' || Boolean(singleSpotlightFid);
         // If user switched to "🌟 3D เฉพาะฐานที่ทำ" when 0 footings have started yet, show all cleanly so screen isn't blank
@@ -3115,7 +3576,27 @@
         if (now - lastHoverCheckTs < 45) return;
         lastHoverCheckTs = now;
 
-        // Show hand pointer cursor ("รูปมือ") whenever hovering over a footing label, footing mesh, or sheet pile!
+        // Show hand pointer cursor ("รูปมือ") whenever hovering over a crane mast, footing label, footing mesh, or sheet pile!
+        if (craneRelocating) {
+          renderer.domElement.style.cursor = 'crosshair';
+          return;
+        }
+        const craneHoverHits = raycastAtClient(e.clientX, e.clientY, cranePickables);
+        if (craneHoverHits.length > 0) {
+          const cKey = craneHoverHits[0].object.userData?.craneKey || null;
+          renderer.domElement.style.cursor = 'pointer';
+          if (cKey !== hoveredCraneKey) {
+            hoveredCraneKey = cKey;
+            updateTowerCrane3D();
+            if (craneModeActive) renderCraneHud();
+          }
+          return;
+        } else if (hoveredCraneKey) {
+          hoveredCraneKey = null;
+          updateTowerCrane3D();
+          if (craneModeActive) renderCraneHud();
+        }
+
         let hoverFid = null;
         for (const [fid, pt] of labelScreenCenters.entries()) {
           if (Math.hypot(e.clientX - pt.x, e.clientY - pt.y) < 26) { hoverFid = fid; break; }
@@ -3155,6 +3636,41 @@
         if (IS_EMBED_MODE || e.button !== 0) return;
         const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
         if (dist > 6) return;
+
+        if (craneRelocating) {
+          const cr = ensureCraneState();
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, activeCamera);
+          const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -cr.baseY);
+          const hitPt = new THREE.Vector3();
+          if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
+            cr.posX = +hitPt.x.toFixed(2);
+            cr.posZ = +hitPt.z.toFixed(2);
+            craneRelocating = false;
+            saveState();
+            updateTowerCrane3D();
+            renderCraneHud();
+            showToast(`📍 ย้ายตำแหน่งเครนไปที่ (${cr.posX}, ${cr.posZ}) แล้ว`);
+          }
+          return;
+        }
+
+        // Direct 3D click on any Tower Crane mast / base / head section!
+        const craneHits = raycastAtClient(e.clientX, e.clientY, cranePickables);
+        if (craneHits.length > 0) {
+          const cKey = craneHits[0].object.userData?.craneKey;
+          if (cKey) {
+            if (!craneModeActive) {
+              openCraneHud();
+              showToast('🏗️ เปิดโหมดตั้งเครน — คลิกที่ Mast แต่ละท่อนเพื่ออัปเดตได้เลย');
+            } else {
+              toggleCranePart(cKey);
+            }
+            return;
+          }
+        }
 
         if (rapidUpdateActive && rapidStageKey === 'spRemove') {
           const spHits = raycastAtClient(e.clientX, e.clientY, spPickables);
@@ -4416,6 +4932,8 @@
         const stats = computeFootingStats();
         refreshTopKPIs(stats);
         renderDrawerList(stats);
+        updateCraneButtonBadge();
+        if (craneModeActive) renderCraneHud();
         if (selectedFootingId) renderSelectionStages(selectedFootingId);
       }
 
@@ -4655,6 +5173,51 @@
       }
 
       document.getElementById('btn-sel-close')?.addEventListener('click', closeSelectionHud);
+      document.getElementById('btn-toggle-crane')?.addEventListener('click', () => {
+        if (craneModeActive) closeCraneHud();
+        else openCraneHud();
+      });
+      document.getElementById('btn-crane-close')?.addEventListener('click', closeCraneHud);
+      document.getElementById('crane-jib-slider')?.addEventListener('input', (e) => {
+        const cr = ensureCraneState();
+        cr.jibDeltaDeg = parseInt(e.target.value, 10) || 0;
+        const jibVal = document.getElementById('crane-jib-val');
+        if (jibVal) jibVal.textContent = `${cr.jibDeltaDeg > 0 ? '+' : ''}${cr.jibDeltaDeg}°`;
+        updateTowerCrane3D();
+      });
+      document.getElementById('crane-jib-slider')?.addEventListener('change', () => saveState());
+      document.getElementById('btn-crane-focus')?.addEventListener('click', focusCameraOnCrane);
+      document.getElementById('btn-crane-vis')?.addEventListener('click', () => {
+        layerVis.crane = !layerVis.crane;
+        const tog = document.getElementById('tog-crane');
+        if (tog) tog.checked = layerVis.crane;
+        updateTowerCrane3D();
+        renderCraneHud();
+        showToast(layerVis.crane ? '👁️ แสดงทาวเวอร์เครน QTD120 แล้ว' : '🙈 ซ่อนทาวเวอร์เครนชั่วคราวแล้ว');
+      });
+      document.getElementById('btn-crane-all')?.addEventListener('click', () => {
+        const cr = ensureCraneState();
+        const rDate = state.reportDate || todayIso();
+        CRANE_STAGES.forEach((st) => {
+          if (!cr.parts[st.key]) cr.dates[st.key] = rDate;
+          cr.parts[st.key] = true;
+        });
+        saveState();
+        updateTowerCrane3D();
+        renderCraneHud();
+        updateCraneButtonBadge();
+        showToast('🏗️ ตั้งทาวเวอร์เครน QTD120 ครบทุกท่อน (100%) แล้ว');
+      });
+      document.getElementById('btn-crane-reset')?.addEventListener('click', () => {
+        const cr = ensureCraneState();
+        cr.parts = {};
+        cr.dates = {};
+        saveState();
+        updateTowerCrane3D();
+        renderCraneHud();
+        updateCraneButtonBadge();
+        showToast('↩️ รีเซ็ตสถานะการตั้งเครนแล้ว');
+      });
       document.getElementById('btn-sel-all4')?.addEventListener('click', () => {
         if (!selectedFootingId) return;
         toggleFootingStage(selectedFootingId, 'concrete', true);
@@ -4708,6 +5271,7 @@
       bindLayerToggle('tog-formwork', 'formwork');
       bindLayerToggle('tog-concrete', 'concrete');
       bindLayerToggle('tog-pit-ctx', 'pitCtx');
+      bindLayerToggle('tog-crane', 'crane');
       bindLayerToggle('tog-piles', 'piles');
       bindLayerToggle('tog-grid', 'grid');
       bindLayerToggle('tog-labels', 'labels');
