@@ -18,7 +18,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="html-to-image.min.js?v=20261216"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script defer src="footing_report_studio.js?v=20261217_v10"></script>
+    <script defer src="footing_report_studio.js?v=20261218_ribbon"></script>
     <script type="importmap">
       {
         "imports": {
@@ -48,155 +48,277 @@
       }
       .font-display { font-family: 'Prompt', sans-serif; }
       .pynn-mono-id { font-family: 'Space Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      /* ================================================================
+         MICROSOFT WORD / EXCEL / REVIT FLUENT RIBBON UI (Light & Crisp)
+         Clean #F3F2F1 tab strip + #FFFFFF collapsible ribbon + status bar
+         ================================================================ */
       .pynn-hud {
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 2px solid #1D2B45;
-        border-radius: 16px;
-        box-shadow: 3px 3px 0px #1D2B45;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid #1D1D1F;
+        border-radius: 14px;
+        box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06);
       }
-      .sp-island {
-        height: 48px;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 2px solid #1D2B45;
-        border-radius: 16px;
-        box-shadow: 3px 3px 0px #1D2B45;
-        pointer-events: auto;
+      .ribbon-shell {
+        background: #F5F5F7;
+        border-bottom: 1px solid #1D1D1F;
+        user-select: none;
+        position: relative;
+        z-index: 30;
+      }
+      .ribbon-tab-strip {
+        height: 44px;
+        padding: 0 16px;
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #F5F5F7;
       }
-      .sp-island-action-btn {
-        height: 36px;
+      .ribbon-tab-btn {
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 10px 10px 0 0;
+        font-family: 'Prompt', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6E6E73;
+        background: transparent;
+        border: 1px solid transparent;
+        border-bottom: none;
+        position: relative;
+        cursor: pointer;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
         gap: 6px;
-        padding: 0 12px;
-        border-radius: 9999px;
-        border: 2px solid #1D2B45;
-        font-family: 'Prompt', sans-serif;
-        font-size: 12px;
-        font-weight: 800;
         white-space: nowrap;
-        box-shadow: 2px 2px 0px #1D2B45;
-        cursor: pointer;
-        transition: all 140ms ease;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
       }
-      .sp-island-action-btn:hover {
-        transform: translate(-1px, -1px);
-        box-shadow: 3px 3px 0px #F26B2A;
+      .ribbon-tab-btn:hover {
+        background: rgba(29, 29, 31, 0.05);
+        color: #1D1D1F;
       }
-      .sp-kpi-col {
+      .ribbon-tab-btn.is-active {
+        background: #FFFFFF;
+        color: #1D1D1F;
+        font-weight: 700;
+        border-color: rgba(29, 29, 31, 0.22);
+      }
+      .ribbon-tab-btn.is-active::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: #1D1D1F;
+      }
+      .ribbon-body {
+        background: #FFFFFF;
+        margin: 0 12px 10px 12px;
+        border: 1px solid #1D1D1F;
+        border-radius: 14px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        padding: 8px 14px 7px 14px;
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        overflow-x: auto;
+      }
+      .ribbon-body.is-collapsed {
+        display: none !important;
+      }
+      .ribbon-group {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        line-height: 1.1;
-        white-space: nowrap;
+        justify-content: space-between;
+        padding: 0 16px;
+        border-right: 1px solid rgba(29, 29, 31, 0.16);
+        flex-shrink: 0;
       }
-      .sp-kpi-k {
-        font-family: 'Space Mono', ui-monospace, monospace;
-        font-size: 9px;
-        font-weight: 700;
-        color: #475569;
-        text-transform: uppercase;
+      .ribbon-group:first-child { padding-left: 2px; }
+      .ribbon-group:last-child { border-right: none; padding-right: 2px; }
+      @media (min-width: 1180px) {
+        .ribbon-group.ribbon-group-end {
+          margin-left: auto;
+          border-right: none;
+          border-left: 1px solid rgba(29, 29, 31, 0.16);
+          padding-left: 18px;
+          padding-right: 2px;
+        }
+        .ribbon-group:has(+ .ribbon-group-end) {
+          border-right: none;
+        }
+      }
+      .ribbon-group-controls {
         display: flex;
         align-items: center;
+        gap: 8px;
+        min-height: 58px;
+      }
+      .ribbon-group-label {
+        font-family: 'Prompt', sans-serif;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #6E6E73;
+        text-align: center;
+        margin-top: 5px;
+        line-height: 1.2;
+      }
+      .ribbon-btn-lg {
+        min-width: 74px;
+        height: 56px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #1D1D1F;
+        font-family: 'Prompt', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         gap: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
       }
-      .sp-kpi-v {
-        font-family: 'Space Mono', ui-monospace, monospace;
+      .ribbon-btn-lg:hover {
+        background: #F5F5F7;
+        border-color: rgba(29, 29, 31, 0.28);
+      }
+      .ribbon-btn-lg.is-primary {
+        background: #0071E3;
+        border-color: #005BB5;
+        color: #FFFFFF;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0, 113, 227, 0.22);
+      }
+      .ribbon-btn-lg.is-primary:hover {
+        background: #0062C4;
+        border-color: #0050A3;
+      }
+      .ribbon-btn-lg.is-active {
+        background: #F5F5F7;
+        border-color: #1D1D1F;
+        color: #1D1D1F;
+        font-weight: 700;
+      }
+      .ribbon-btn-sm {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #1D1D1F;
+        font-family: 'Prompt', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+      .ribbon-btn-sm:hover {
+        background: #F5F5F7;
+        border-color: rgba(29, 29, 31, 0.25);
+        color: #1D1D1F;
+      }
+      .ribbon-btn-sm.is-active,
+      .sp-mode-pill-btn.is-active {
+        background: #FFFFFF;
+        border: 1px solid #1D1D1F;
+        color: #1D1D1F;
+        font-weight: 700;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .sp-mode-pill-btn.is-inactive {
+        background: transparent;
+        border: 1px solid transparent;
+        color: #6E6E73;
+      }
+      .sp-mode-pill-btn.is-inactive:hover {
+        background: #FFFFFF;
+        border-color: rgba(29, 29, 31, 0.25);
+        color: #1D1D1F;
+      }
+      .ribbon-status-bar {
+        height: 32px;
+        background: #F5F5F7;
+        border-top: 1px solid #1D1D1F;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
         font-size: 11.5px;
-        font-weight: 800;
-        color: #1D2B45;
-        margin-top: 1px;
+        color: #6E6E73;
+        user-select: none;
+        z-index: 25;
       }
-      .sp-mod-switcher { display: none; }
-      .sp-kpi-island { display: none; }
-      .sp-kpi-rebar { display: none; }
-      .sp-kpi-form { display: none; }
-      .sp-btn-lbl-full { display: none; }
-      .sp-btn-lbl-short { display: inline; }
-
-      @media (min-width: 1024px) { .sp-kpi-island { display: flex; } }
-      @media (min-width: 1220px) {
-        .sp-btn-lbl-full { display: inline; }
-        .sp-btn-lbl-short { display: none; }
-        .sp-kpi-rebar { display: flex; }
+      .spatial-popover-light {
+        background: #FFFFFF;
+        border: 1px solid #1D1D1F;
+        border-radius: 14px;
+        box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06);
       }
-      @media (min-width: 1420px) {
-        .sp-mod-switcher { display: inline-flex; }
-        .sp-kpi-form { display: flex; }
+      .spatial-layer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 2px;
+        border-bottom: 1px solid #F1F5F9;
+        cursor: pointer;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #1E293B;
       }
-      @media (max-width: 767px) {
-        .sp-island {
-          height: 42px;
-          border-radius: 13px;
-          padding-left: 6px !important;
-          padding-right: 6px !important;
-          gap: 4px !important;
-        }
-        .sp-island-action-btn {
-          height: 30px;
-          padding: 0 8px;
-          font-size: 11px;
-          gap: 4px;
-        }
-      }
+      .spatial-layer-row:last-child { border-bottom: none; }
+      .spatial-layer-row:hover { color: #0F6CBD; }
 
       .sp-layer-switch {
         position: relative;
-        width: 34px;
-        height: 19px;
+        width: 30px;
+        height: 17px;
         border-radius: 9999px;
         background: #CBD5E1;
-        border: 1.5px solid #1D2B45;
         transition: background-color 150ms ease;
         flex-shrink: 0;
       }
       .sp-layer-switch::after {
         content: '';
         position: absolute;
-        top: 1.5px;
-        left: 1.5px;
+        top: 2px;
+        left: 2px;
         width: 13px;
         height: 13px;
         border-radius: 9999px;
         background: #FFFFFF;
-        border: 1.5px solid #1D2B45;
-        transition: transform 150ms ease;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .peer:checked + .sp-layer-switch { background: #10B981; }
-      .peer:checked + .sp-layer-switch::after { transform: translateX(15px); }
+      .peer:checked + .sp-layer-switch { background: #0F172A; }
+      .peer:checked + .sp-layer-switch::after { transform: translateX(13px); }
 
       .sp-mode-pill-btn {
-        height: 28px;
+        height: 26px;
         padding: 0 10px;
-        border-radius: 9999px;
+        border-radius: 6px;
         font-family: 'Prompt', sans-serif;
-        font-size: 11.5px;
-        font-weight: 800;
+        font-size: 12px;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        justify-content: flex-start;
+        gap: 6px;
         cursor: pointer;
-        transition: all 140ms ease;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
         white-space: nowrap;
-      }
-      .sp-mode-pill-btn.is-active {
-        background: #1D2B45;
-        color: #FFFFFF;
-        box-shadow: 1.5px 1.5px 0px #F26B2A;
-      }
-      .sp-mode-pill-btn.is-inactive {
-        background: transparent;
-        color: #475569;
-      }
-      .sp-mode-pill-btn.is-inactive:hover {
-        background: #FAF5EE;
-        color: #1D2B45;
       }
 
       .ftg-drawer {
@@ -232,14 +354,12 @@
         .ftg-drawer.is-collapsed { transform: translateY(calc(100% + 24px)); }
       }
 
-      /* Clean BIM Studio HUD surface polish */
+      /* Apple / Swiss Minimal Floating Inspector HUDs */
       #selection-hud, #sp-selection-hud, #crane-hud {
-        background: rgba(255, 255, 255, 0.95) !important;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1.5px solid rgba(29, 43, 69, 0.18) !important;
-        box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
-        border-radius: 20px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #1D1D1F !important;
+        box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+        border-radius: 16px !important;
         font-variant-numeric: tabular-nums;
       }
       #selection-hud::-webkit-scrollbar, #crane-hud::-webkit-scrollbar, .ftg-drawer *::-webkit-scrollbar {
@@ -271,25 +391,24 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 3px;
-        min-height: 31px;
-        padding: 4px 6px;
+        gap: 4px;
+        min-height: 32px;
+        padding: 4px 7px;
         border-radius: 10px;
-        border: 1px solid #E2E8F0;
-        background: #F8FAFC;
-        color: #475569;
+        border: 1px solid rgba(29, 29, 31, 0.22);
+        background: #FAFAFC;
+        color: #1D1D1F;
         font-family: 'Prompt', sans-serif;
-        font-size: 10.4px;
-        font-weight: 700;
+        font-size: 10.5px;
+        font-weight: 600;
         cursor: pointer;
         transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
         user-select: none;
       }
       .stage-chip-btn:hover:not(:disabled) {
-        border-color: #94A3B8;
+        border-color: #1D1D1F;
         background: #FFFFFF;
-        color: #0F172A;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        color: #1D1D1F;
       }
       .stage-chip-btn:active:not(:disabled) {
         transform: scale(0.97);
@@ -299,38 +418,38 @@
         cursor: not-allowed;
       }
       .stage-chip-btn.is-done {
-        border-color: #10B981;
+        border-color: #059669;
         background: #ECFDF5;
         color: #065F46;
-        font-weight: 800;
+        font-weight: 700;
       }
       .stage-chip-btn.is-partial {
-        border-color: #F59E0B;
+        border-color: #D97706;
         background: #FFFBEB;
         color: #92400E;
-        font-weight: 800;
+        font-weight: 700;
       }
       .stage-chip-btn.is-today {
-        border-color: #0052CC;
-        background: #0066FF;
+        border-color: #005BB5;
+        background: #0071E3;
         color: #FFFFFF;
-        font-weight: 800;
-        box-shadow: 0 3px 10px -2px rgba(0, 102, 255, 0.42);
+        font-weight: 700;
+        box-shadow: 0 2px 8px -2px rgba(0, 113, 227, 0.38);
       }
       .stage-chip-btn.is-remove-today {
         border-color: #0891B2;
         background: #06B6D4;
         color: #FFFFFF;
-        font-weight: 800;
-        box-shadow: 0 3px 10px -2px rgba(6, 182, 212, 0.42);
+        font-weight: 700;
+        box-shadow: 0 2px 8px -2px rgba(6, 182, 212, 0.38);
       }
 
-      /* World-Class Rebar Milestone Slider */
+      /* Apple / Swiss Precision Architectural Rebar Slider */
       input[type="range"].rebar-pct-range {
         -webkit-appearance: none;
         appearance: none;
         width: 100%;
-        height: 28px;
+        height: 24px;
         background: transparent;
         cursor: pointer;
         margin: 0;
@@ -340,32 +459,33 @@
       input[type="range"].rebar-pct-range::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         border-radius: 999px;
         background: #FFFFFF;
-        border: 2.5px solid #0F172A;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25), 0 0 0 3px rgba(255, 255, 255, 0.85);
+        border: 2px solid #1D1D1F;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22), 0 0 0 2px rgba(255, 255, 255, 0.9);
         cursor: grab;
         transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 130ms ease, border-color 130ms ease;
       }
       input[type="range"].rebar-pct-range:hover::-webkit-slider-thumb {
-        transform: scale(1.1);
-        box-shadow: 0 3px 10px rgba(0, 102, 255, 0.28), 0 0 0 4px rgba(0, 102, 255, 0.14);
+        transform: scale(1.12);
+        border-color: #0071E3;
+        box-shadow: 0 2px 8px rgba(0, 113, 227, 0.28), 0 0 0 3px rgba(0, 113, 227, 0.14);
       }
-      input[type="range"].rebar-pct-range::-webkit-slider-thumb:active {
+      input[type="range"].rebar-pct-range:active::-webkit-slider-thumb {
         cursor: grabbing;
         transform: scale(1.18);
-        border-color: #0066FF;
-        box-shadow: 0 4px 12px rgba(0, 102, 255, 0.35), 0 0 0 5px rgba(0, 102, 255, 0.18);
+        border-color: #0071E3;
+        box-shadow: 0 3px 10px rgba(0, 113, 227, 0.34), 0 0 0 4px rgba(0, 113, 227, 0.18);
       }
       input[type="range"].rebar-pct-range::-moz-range-thumb {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         border-radius: 999px;
         background: #FFFFFF;
-        border: 2.5px solid #0F172A;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+        border: 2px solid #1D1D1F;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
         cursor: grab;
         transition: transform 130ms ease;
       }
@@ -464,8 +584,14 @@
 
       .sp-toolbar-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .sp-toolbar-scroll::-webkit-scrollbar { display: none; }
+      #viewport-container > canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
 
       body.is-embed-mode header,
+      body.is-embed-mode #ftg-status-bar,
       body.is-embed-mode #left-tool-dock,
       body.is-embed-mode #progress-drawer,
       body.is-embed-mode #selection-hud,
@@ -509,131 +635,245 @@
   <body>
     <div class="ftg-app-shell relative flex flex-col w-screen h-[100dvh] overflow-hidden">
       <!-- ====================================================================
-           TOP 3-ISLAND FLOATING HUD (QUANTITY-WEIGHTED BOQ KPIs)
+           MICROSOFT WORD / EXCEL STYLE COLLAPSIBLE FLUENT RIBBON
            ==================================================================== -->
-      <header id="ftg-top-navbar" class="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-30 pointer-events-none flex items-center justify-between gap-1.5 sm:gap-2.5">
-        <!-- ISLAND 1 (LEFT) -->
-        <div class="sp-island px-2.5 gap-2.5 shrink-0 min-w-0">
-          <a href="index.html" aria-label="กลับหน้าแรกโครงการ" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FAF5EE] hover:bg-white border-[1.5px] border-[#1D2B45] text-[#1D2B45] flex items-center justify-center shadow-[1.5px_1.5px_0px_#1D2B45] hover:shadow-[2px_2px_0px_#F26B2A] transition-all shrink-0" title="กลับหน้าภาพรวมโครงการ (Dashboard)">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          </a>
-          <div class="min-w-0 pr-0.5">
-            <h1 class="text-[12.5px] sm:text-[13.5px] font-black tracking-tight text-[#1D2B45] uppercase leading-none font-display whitespace-nowrap">
-              PYNN <span class="hidden sm:inline text-[#F26B2A] italic">EKKAMAI</span> <span class="text-[#F26B2A] sm:text-[#1D2B45]">12</span>
-            </h1>
-            <p class="text-[10.5px] text-[#475569] font-semibold leading-none mt-1 hidden sm:block whitespace-nowrap">งานฐานราก 21 ฐาน (คิด % ตามปริมาณจริง)</p>
-          </div>
-          <nav aria-label="สลับโมดูล 3D" class="sp-mod-switcher items-center gap-0.5 bg-[#FAF5EE] border-[1.5px] border-[#1D2B45] rounded-full p-0.5 text-[11.5px] font-display font-bold shrink-0">
-            <a href="sheetpile.html" class="px-2.5 py-1 rounded-full text-[#3E4B69] hover:text-[#1D2B45] hover:bg-white transition-colors whitespace-nowrap">กดชีตไพล์</a>
-            <a href="piling.html" class="px-2.5 py-1 rounded-full text-[#3E4B69] hover:text-[#1D2B45] hover:bg-white transition-colors whitespace-nowrap">เสาเข็ม 93</a>
-            <span class="px-3 py-1 rounded-full bg-[#1D2B45] text-white whitespace-nowrap">ฐานราก 21</span>
-          </nav>
-        </div>
-
-        <!-- ISLAND 2 (CENTER): Quantity-Weighted Live KPIs -->
-        <div class="sp-island sp-kpi-island px-3 gap-2.5 shrink-0">
-          <div class="sp-kpi-col pr-2 border-r border-[#E2D9CC]">
-            <span class="sp-kpi-k"><span class="w-2 h-2 rounded-full bg-[#F26B2A]"></span>รวมตามปริมาณ</span>
-            <span class="sp-kpi-v"><span id="kpi-overall-pct" class="text-[#C2410C]">0.0%</span></span>
-          </div>
-
-          <div class="sp-kpi-col sp-kpi-rebar pr-2 border-r border-[#E2D9CC]">
-            <span class="sp-kpi-k"><span class="w-2 h-2 rounded-full bg-[#0066FF]"></span>เหล็กฐาน+ตอม่อ</span>
-            <span class="sp-kpi-v"><span id="kpi-rebar-ton" class="text-[#0369A1]">0.00</span><span class="text-[#64748B] text-[10px]">/11.05t</span></span>
-          </div>
-
-          <div class="sp-kpi-col sp-kpi-form pr-2 border-r border-[#E2D9CC]">
-            <span class="sp-kpi-k"><span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>ไม้แบบ/รื้อ</span>
-            <span class="sp-kpi-v"><span id="kpi-form-m2" class="text-[#0369A1]">0</span><span class="text-[#64748B] text-[10px]">/</span><span id="kpi-strip-m2" class="text-[#0891B2]">0</span><span class="text-[#64748B] text-[10px]">ตร.ม.</span></span>
-          </div>
-
-          <div class="sp-kpi-col pr-2 border-r border-[#E2D9CC]">
-            <span class="sp-kpi-k"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span>เทคอนกรีต</span>
-            <span class="sp-kpi-v">
-              <span id="kpi-conc-m3" class="text-[#059669]">0.0</span><span class="text-[#64748B] text-[10px]">/155.6ม³</span>
-              <span class="text-[10px] text-[#059669] font-bold">(<span id="kpi-conc-cnt">0</span>/21)</span>
+      <header id="ftg-top-navbar" class="ribbon-shell shrink-0">
+        <!-- TOP ROW: Project Title + Ribbon Tabs + Module Switcher + Collapse/Expand Toggle -->
+        <div class="ribbon-tab-strip">
+          <div class="flex items-center gap-2 min-w-0 h-full">
+            <a href="index.html" aria-label="กลับหน้า Dashboard" class="size-8 rounded-full hover:bg-black/[0.06] text-[#1D1D1F] flex items-center justify-center transition-colors shrink-0" title="กลับหน้าภาพรวมโครงการ (Dashboard)">
+              <i data-lucide="arrow-left" class="size-4"></i>
+            </a>
+            <span class="font-display text-[13.5px] font-bold tracking-[-0.02em] text-[#1D1D1F] whitespace-nowrap pr-3 border-r border-[#1D1D1F]/25">
+              PYNN EKKAMAI 12
             </span>
+
+            <!-- Ribbon Tabs (Double-click any tab to collapse/expand, just like Word/Excel!) -->
+            <div role="tablist" aria-label="แถบเครื่องมือ" class="flex items-end gap-1 h-full pt-2">
+              <button type="button" data-ribbon-tab="home" class="ribbon-tab-btn is-active">หน้าแรก</button>
+              <button type="button" data-ribbon-tab="layers" class="ribbon-tab-btn">เลเยอร์ &amp; มุมมอง</button>
+              <button type="button" data-ribbon-tab="export" class="ribbon-tab-btn">รายงาน &amp; ส่งออก</button>
+            </div>
           </div>
 
-          <div class="sp-kpi-col pr-2 border-r border-[#E2D9CC]">
-            <span class="sp-kpi-k"><span class="w-2 h-2 rounded-full bg-[#06B6D4]"></span>รื้อชีตไพล์</span>
-            <span class="sp-kpi-v"><span id="kpi-sp-rem-cnt" class="text-[#0891B2]">0</span><span class="text-[#64748B] text-[10px]">/144</span></span>
-          </div>
+          <!-- Right side of Tab Strip: Module Switcher + Collapse/Expand Ribbon Button -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <nav aria-label="สลับโมดูล 3D" class="hidden md:inline-flex items-center gap-0.5 text-[12px] font-display font-medium bg-black/[0.04] border border-[#1D1D1F]/25 rounded-full p-0.5">
+              <a href="sheetpile.html" class="px-3 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition-colors">ชีตไพล์</a>
+              <a href="piling.html" class="px-3 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition-colors">เสาเข็ม 93</a>
+              <span class="px-3 py-1 rounded-full bg-[#1D1D1F] text-white font-semibold">ฐานราก 21</span>
+            </nav>
 
-          <div class="flex items-center">
-            <label for="inp-ftg-report-date" class="sr-only">วันที่รายงาน</label>
-            <input id="inp-ftg-report-date" type="date" class="h-8 text-[12px] bg-[#FAF5EE] border-[1.5px] border-[#1D2B45] rounded-full px-2.5 font-bold text-[#1D2B45] pynn-mono-id focus:outline-none focus:ring-2 focus:ring-[#0284C7] cursor-pointer" title="วันที่รายงาน" />
+            <button id="btn-ribbon-collapse" type="button" aria-expanded="true" class="h-8 px-3 rounded-full hover:bg-black/[0.06] text-[#1D1D1F] border border-transparent hover:border-[#1D1D1F]/20 text-[12px] font-display font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors" title="ย่อ / ขยายแถบเครื่องมือ (เหมือน Word / Excel)">
+              <i id="ico-ribbon-collapse" data-lucide="chevron-up" class="size-4 transition-transform duration-150"></i>
+              <span id="lbl-ribbon-collapse" class="hidden sm:inline">ย่อเครื่องมือ</span>
+            </button>
           </div>
         </div>
 
-        <!-- ISLAND 3 (RIGHT) -->
-        <div class="sp-island px-2 gap-1.5 shrink-0 relative">
-          <button id="btn-today-update-mode" type="button" class="sp-island-action-btn bg-[#0066FF] hover:bg-[#0052CC] text-white" title="คลิกเลือกหลายฐานหรือลากเม้าส์รื้อชีตไพล์บนแปลน">
-            <i data-lucide="zap" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0"></i>
-            <span class="sp-btn-lbl-full">อัปเดตงานวันนี้</span>
-            <span class="sp-btn-lbl-short">อัปเดต</span>
-          </button>
-
-          <button id="btn-toggle-crane" type="button" aria-expanded="false" aria-controls="crane-hud" class="sp-island-action-btn bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#B45309]" title="โหมดตั้งทาวเวอร์เครน — คลิก Mast แต่ละท่อนบน 3D เพื่ออัปเดตได้ทันที">
-            <span class="text-sm leading-none shrink-0">🏗️</span>
-            <span class="sp-btn-lbl-full">ตั้งเครน</span>
-            <span class="sp-btn-lbl-short">เครน</span>
-            <span id="crane-btn-badge" class="hidden px-1.5 py-0.2 rounded-full bg-[#F59E0B] text-white pynn-mono-id text-[9.5px] font-black">0/8</span>
-          </button>
-
-          <button id="btn-toggle-drawer" type="button" aria-expanded="false" aria-controls="progress-drawer" class="sp-island-action-btn bg-[#F26B2A] hover:bg-[#E05615] text-white" title="เปิดตารางอัปเดตรายฐาน 21 ฐาน (นอกบ่อ + ในบ่อ SP) & รื้อชีตไพล์">
-            <i data-lucide="check-square" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0"></i>
-            <span class="sp-btn-lbl-full">อัปเดตรายฐาน</span>
-            <span class="sp-btn-lbl-short">รายฐาน</span>
-          </button>
-
-          <div class="relative">
-            <button id="btn-ftg-report-menu" type="button" class="sp-island-action-btn bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E]">
-              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#92400E] shrink-0"></i>
-              <span>รายงาน</span>
-              <i data-lucide="chevron-down" class="hidden sm:inline w-3.5 h-3.5 shrink-0"></i>
-            </button>
-
-            <div id="ftg-report-dropdown" class="hidden absolute right-0 top-full mt-2 w-[min(350px,calc(100vw-16px))] bg-white border-2 border-[#1D2B45] rounded-2xl shadow-[4px_4px_0px_#1D2B45] p-2.5 z-50 space-y-1.5">
-              <div class="text-[10px] pynn-mono-id font-black text-[#92400E] uppercase tracking-wider px-1 pb-1 border-b border-[#E2D9CC]">
-                รายงานแปลน Top + ภาพ 3D เฉพาะฐานที่ทำ &amp; ตารางรายฐาน
+        <!-- RIBBON TRAY 1: หน้าแรก (HOME — Apple / Swiss Minimal Ribbon) -->
+        <div id="ribbon-panel-home" data-ribbon-panel="home" class="ribbon-body sp-toolbar-scroll">
+          <!-- Group 1: อัปเดตงาน -->
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <button id="btn-today-update-mode" type="button" class="ribbon-btn-lg is-primary min-w-[84px]" title="คลิกเลือกหลายฐานหรือลากเม้าส์รื้อชีตไพล์บนแปลน">
+                <i data-lucide="zap" class="size-[19px] text-white"></i>
+                <span>อัปเดตวันนี้</span>
+              </button>
+              <button id="btn-toggle-drawer" type="button" aria-expanded="false" aria-controls="progress-drawer" class="ribbon-btn-lg min-w-[80px]" title="เปิดรายการฐานราก 21 ฐาน & รื้อชีตไพล์">
+                <i data-lucide="list-checks" class="size-[19px] text-[#4F46E5]"></i>
+                <span>รายฐาน 21</span>
+              </button>
+              <button id="btn-toggle-crane" type="button" aria-expanded="false" aria-controls="crane-hud" class="ribbon-btn-lg min-w-[74px] relative" title="โหมดตั้งทาวเวอร์เครน QTD120 — คลิก Mast แต่ละท่อนบน 3D">
+                <i data-lucide="construction" class="size-[19px] text-[#D97706]"></i>
+                <span>ตั้งเครน</span>
+                <span id="crane-btn-badge" class="hidden absolute top-1 right-1 px-1.5 py-0.2 rounded-full bg-[#D97706] text-white pynn-mono-id text-[9px] font-black leading-tight">0/10</span>
+              </button>
+              <div class="h-10 w-px bg-[#1D1D1F]/15 mx-0.5 shrink-0"></div>
+              <div class="flex flex-col justify-center gap-1.5">
+                <label for="inp-ftg-report-date" class="text-[11px] font-display font-medium text-[#6E6E73] leading-none">วันที่รายงาน</label>
+                <input id="inp-ftg-report-date" type="date" class="h-8 min-w-[138px] text-[12.5px] bg-[#F5F5F7] hover:bg-white border border-[#1D1D1F]/35 rounded-lg px-2.5 font-semibold text-[#1D1D1F] pynn-mono-id focus:outline-none focus:border-[#1D1D1F] cursor-pointer" title="วันที่รายงาน" />
               </div>
-              <button id="btn-open-ftg-daily" type="button" class="w-full text-left p-2 rounded-xl bg-white hover:bg-[#FFF7ED] border border-[#1D2B45]/20 hover:border-[#F26B2A] flex items-center justify-between gap-2 cursor-pointer transition-all">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-8 h-8 rounded-xl bg-[#FEF3C7] border-[1.5px] border-[#1D2B45] flex items-center justify-center text-sm shrink-0">📄</span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-black text-[#1D2B45] truncate">Daily Report (PDF แสนสิริ 4 หน้า)</div>
-                    <div class="text-[10px] text-[#4F5D75] truncate">รวมแปลน Top + 3D ฐานที่ทำ + ตารางรายฐานในหน้าเดียว</div>
-                  </div>
-                </div>
-                <span class="text-[9px] pynn-mono-id font-black px-1.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#92400E]/30 shrink-0">PDF</span>
+            </div>
+            <div class="ribbon-group-label">อัปเดตงาน</div>
+          </div>
+
+          <!-- Group 2: มุมมอง 3D -->
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <div class="grid grid-cols-2 gap-1.5 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20">
+                <button type="button" id="quick-cam-top" class="sp-mode-pill-btn is-active min-w-[104px]" title="แปลน Top ขนานแท้ ระบุชื่อ F1..F20A">
+                  <i data-lucide="map" class="size-3.5 text-[#0071E3] shrink-0"></i>
+                  <span>แปลน Top</span>
+                </button>
+                <button type="button" id="quick-cam-active3d" class="sp-mode-pill-btn is-inactive min-w-[104px]" title="โชว์ 3D เฉพาะฐานที่ทำแล้ว">
+                  <i data-lucide="sparkles" class="size-3.5 text-[#059669] shrink-0"></i>
+                  <span>3D ที่ทำ</span>
+                </button>
+                <button type="button" id="quick-cam-iso" class="sp-mode-pill-btn is-inactive min-w-[104px]" title="มุมมอง 3 มิติทั้งโครงการ">
+                  <i data-lucide="box" class="size-3.5 text-[#4F46E5] shrink-0"></i>
+                  <span>3D ทั้งหมด</span>
+                </button>
+                <button type="button" id="quick-cam-pit" class="sp-mode-pill-btn is-inactive min-w-[104px]" title="ซูมดูฐานรากในบ่อ Sheet Pile">
+                  <i data-lucide="layers" class="size-3.5 text-[#D97706] shrink-0"></i>
+                  <span>บ่อ SP</span>
+                </button>
+              </div>
+            </div>
+            <div class="ribbon-group-label">มุมมองกล้อง</div>
+          </div>
+
+          <!-- Group 3: การแสดงผล -->
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <div class="flex flex-col gap-1 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20 min-w-[134px]">
+                <button type="button" id="mode-status" class="sp-mode-pill-btn is-active w-full" title="ขาวใส + สีฟ้าทำวันนี้ / สีเขียวเสร็จสะสม">
+                  <span class="size-2.5 rounded-full bg-[#0071E3] shrink-0"></span>
+                  <span>สีสถานะงาน</span>
+                </button>
+                <button type="button" id="mode-sketchup" class="sp-mode-pill-btn is-inactive w-full" title="สีวัสดุจริงจาก SketchUp">
+                  <span class="size-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                  <span>สีวัสดุจริง 3D</span>
+                </button>
+              </div>
+              <button type="button" id="btn-toggle-build-vis" class="ribbon-btn-lg min-w-[84px]" title="สลับระหว่างโปรเกรสจริง กับ พรีวิวแบบเต็ม BIM">
+                <i data-lucide="eye" class="size-[19px] text-[#0284C7]"></i>
+                <span id="lbl-build-vis">โปรเกรสจริง</span>
               </button>
-              <button id="btn-open-ftg-overview" type="button" class="w-full text-left p-2 rounded-xl bg-white hover:bg-[#ECFDF5] border border-[#1D2B45]/20 hover:border-[#10B981] flex items-center justify-between gap-2 cursor-pointer transition-all">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-8 h-8 rounded-xl bg-[#ECFDF5] border-[1.5px] border-[#1D2B45] flex items-center justify-center text-sm shrink-0">🌟</span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-black text-[#1D2B45] truncate">แคปภาพส่ง LINE (แปลน Top &amp; 3D ฐานที่ทำ)</div>
-                    <div class="text-[10px] text-[#4F5D75] truncate">สลับแคปได้ทั้งแปลน Top และการ์ด 3D สวยๆ รายฐาน</div>
-                  </div>
-                </div>
-                <span class="text-[9px] pynn-mono-id font-black px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#10B981]/40 shrink-0">PNG</span>
-              </button>
-              <button id="btn-copy-line-quick" type="button" class="w-full text-left p-2 rounded-xl bg-[#E8F8F5] hover:bg-[#D1FAE5] border-[1.5px] border-[#1D2B45] flex items-center justify-between gap-2 cursor-pointer transition-all">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-8 h-8 rounded-xl bg-[#10B981] text-white border-[1.5px] border-[#1D2B45] flex items-center justify-center shrink-0">
-                    <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-black text-[#065F46] truncate">คัดลอกข้อความสรุปส่ง LINE</div>
-                    <div class="text-[10px] text-[#0E5E57] truncate">ระบุชื่อฐาน เช่น F6 : C4 (100%) + ปริมาณสะสมจริง</div>
-                  </div>
-                </div>
-                <span class="text-[9px] pynn-mono-id font-black px-1.5 py-0.5 rounded-full bg-white text-[#065F46] border border-[#10B981] shrink-0">COPY</span>
+              <button id="btn-toggle-left-dock" type="button" aria-expanded="false" class="ribbon-btn-lg min-w-[74px]" title="เปิดแท็บเลเยอร์โครงสร้าง">
+                <i data-lucide="sliders-horizontal" class="size-[19px] text-[#4F46E5]"></i>
+                <span>เลเยอร์</span>
+                <i id="ico-left-dock-chev" data-lucide="chevron-down" class="hidden"></i>
               </button>
             </div>
+            <div class="ribbon-group-label">การแสดงผล</div>
+          </div>
+
+          <!-- Group 4: รายงาน (Anchored right on wide screens for visual balance) -->
+          <div class="ribbon-group ribbon-group-end">
+            <div class="ribbon-group-controls relative">
+              <button id="btn-ftg-report-menu" type="button" aria-haspopup="true" aria-expanded="false" class="ribbon-btn-lg min-w-[92px] border border-[#1D1D1F]/40 bg-[#F5F5F7] hover:bg-white hover:border-[#1D1D1F]" title="ออกรายงาน Daily PDF และส่ง LINE">
+                <i data-lucide="file-text" class="size-[19px] text-[#059669]"></i>
+                <span class="inline-flex items-center gap-0.5">รายงาน <i data-lucide="chevron-down" class="size-3.5 opacity-70"></i></span>
+              </button>
+            </div>
+            <div class="ribbon-group-label">รายงาน</div>
+          </div>
+        </div>
+
+        <!-- RIBBON TRAY 2: เลเยอร์ & มุมมอง (Direct inline Layer Toggles inside the Ribbon!) -->
+        <div id="ribbon-panel-layers" data-ribbon-panel="layers" class="hidden ribbon-body sp-toolbar-scroll">
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-2 text-[12px] font-display font-medium text-[#1D1D1F]">
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-lean" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>1. แผ่นลีน</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-rebar" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>2. เหล็กฐาน</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-ped-rebar" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>3. เหล็กตอม่อ</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-formwork" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>4. ไม้แบบ</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-concrete" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>5. คอนกรีต</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-pit-ctx" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>6. ชีตไพล์/ค้ำยัน</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-crane" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>7. เครน QTD120</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-piles" type="checkbox" class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>เสาเข็มใต้ดิน</span></label>
+              </div>
+            </div>
+            <div class="ribbon-group-label">เลเยอร์โครงสร้าง</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <div class="flex flex-col gap-2 text-[12px] font-display font-medium text-[#1D1D1F]">
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-grid" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>Gridline &amp; เขตที่ดิน</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"><input id="tog-labels" type="checkbox" checked class="accent-[#1D1D1F] size-4 cursor-pointer" /><span>ป้ายชื่อฐาน (F1–F20A)</span></label>
+              </div>
+            </div>
+            <div class="ribbon-group-label">อ้างอิง</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <div class="flex flex-col gap-1.5 min-w-[184px]">
+                <div class="flex items-center justify-between text-[12px] font-medium text-[#6E6E73]">
+                  <span>โปร่งแสงคอนกรีต (X-Ray)</span>
+                  <span id="lbl-conc-opacity" class="pynn-mono-id font-bold text-[#1D1D1F]">62%</span>
+                </div>
+                <input id="rng-conc-opacity" type="range" min="0.20" max="1.0" step="0.04" value="0.62" class="w-full accent-[#1D1D1F] cursor-pointer" />
+              </div>
+              <div class="flex flex-col gap-1.5 pl-3">
+                <label class="inline-flex items-center gap-2 text-[12px] font-medium text-[#1D1D1F] cursor-pointer whitespace-nowrap">
+                  <input id="chk-auto-strip-fw" type="checkbox" class="accent-[#1D1D1F] size-4 cursor-pointer" />
+                  <span>ซ่อน SP ที่ถอนวันก่อน</span>
+                </label>
+                <button id="btn-layers-reset" type="button" class="ribbon-btn-sm self-start text-[#6E6E73]">↺ รีเซ็ตเลเยอร์</button>
+              </div>
+            </div>
+            <div class="ribbon-group-label">ความโปร่งใส</div>
+          </div>
+        </div>
+
+        <!-- RIBBON TRAY 3: รายงาน & ส่งออก (Direct 1-Click Report Buttons!) -->
+        <div id="ribbon-panel-export" data-ribbon-panel="export" class="hidden ribbon-body sp-toolbar-scroll">
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <button type="button" onclick="document.getElementById('btn-open-ftg-daily')?.click()" class="ribbon-btn-lg is-primary min-w-[126px]">
+                <i data-lucide="file-text" class="size-[19px] text-white"></i>
+                <span>Daily PDF (5 หน้า)</span>
+              </button>
+              <button type="button" onclick="document.getElementById('btn-open-ftg-overview')?.click()" class="ribbon-btn-lg min-w-[126px]">
+                <i data-lucide="image" class="size-[19px] text-[#059669]"></i>
+                <span>แคปส่ง LINE (PNG)</span>
+              </button>
+              <button type="button" onclick="document.getElementById('btn-copy-line-quick')?.click()" class="ribbon-btn-lg min-w-[126px]">
+                <i data-lucide="clipboard-copy" class="size-[19px] text-[#4F46E5]"></i>
+                <span>คัดลอกข้อความ LINE</span>
+              </button>
+            </div>
+            <div class="ribbon-group-label">ส่งออกรายงาน</div>
           </div>
         </div>
       </header>
+
+      <!-- Floating Report Dropdown (rendered outside .ribbon-body so horizontal scroll never clips it) -->
+      <div id="ftg-report-dropdown" role="menu" aria-labelledby="btn-ftg-report-menu" class="sp-embed-hide hidden fixed w-[min(356px,calc(100vw-16px))] spatial-popover-light text-[#1D1D1F] p-2.5 z-[70] space-y-1">
+        <div class="text-[11px] font-display font-semibold uppercase tracking-[0.06em] text-[#6E6E73] px-2 pb-1.5 border-b border-[#1D1D1F]/20">
+          ออกรายงาน &amp; ส่ง LINE
+        </div>
+        <button id="btn-open-ftg-daily" type="button" class="w-full text-left px-2.5 py-2.5 rounded-xl hover:bg-[#F5F5F7] flex items-center justify-between gap-2.5 cursor-pointer transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="size-9 rounded-lg bg-[#EFF6FF] text-[#0071E3] border border-[#BFDBFE] flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="size-4"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[13px] font-semibold text-[#1D1D1F] truncate">Daily Report (PDF 5 หน้า)</div>
+              <div class="text-[11px] text-[#6E6E73] truncate">แปลน Top + 3D + ตาราง 21 ฐาน + Conzol</div>
+            </div>
+          </div>
+          <span class="text-[10px] pynn-mono-id font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#0071E3] shrink-0">PDF</span>
+        </button>
+        <button id="btn-open-ftg-overview" type="button" class="w-full text-left px-2.5 py-2.5 rounded-xl hover:bg-[#F5F5F7] flex items-center justify-between gap-2.5 cursor-pointer transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="size-9 rounded-lg bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] flex items-center justify-center shrink-0">
+              <i data-lucide="image" class="size-4"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[13px] font-semibold text-[#1D1D1F] truncate">แคปภาพส่ง LINE (แปลน + 3D)</div>
+              <div class="text-[11px] text-[#6E6E73] truncate">ส่งออกภาพ PNG คุณภาพสูงหน้า 1 และหน้า 2</div>
+            </div>
+          </div>
+          <span class="text-[10px] pynn-mono-id font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 shrink-0">PNG</span>
+        </button>
+        <button id="btn-copy-line-quick" type="button" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-emerald-50/70 flex items-center justify-between gap-2.5 cursor-pointer transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="size-9 rounded-lg bg-emerald-100/80 text-emerald-800 border border-emerald-200/70 flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-copy" class="size-4"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[13px] font-bold text-emerald-900 truncate">คัดลอกข้อความสรุปส่ง LINE</div>
+              <div class="text-[11px] text-emerald-700/80 truncate">สรุปรายชื่อฐานและปริมาณสะสมจริง</div>
+            </div>
+          </div>
+          <span class="text-[10px] pynn-mono-id font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 shrink-0">COPY</span>
+        </button>
+      </div>
 
       <!-- ====================================================================
            MAIN VIEWPORT
@@ -689,174 +929,60 @@
             </div>
           </div>
 
-          <!-- ================================================================
-               LEFT 3D TOOLS CLUSTER (WITH "🌟 3D เฉพาะฐานที่ทำ" SPOTLIGHT MODE!)
-               ================================================================ -->
-          <aside id="left-tool-dock" aria-label="แผงควบคุมมุมมองและเลเยอร์ 3D" class="absolute top-[56px] left-2 right-2 sm:top-[68px] sm:left-3 sm:right-auto z-20 flex flex-col items-start gap-2 pointer-events-none max-h-[calc(100dvh-110px)]">
-            <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap max-w-full overflow-x-auto sp-toolbar-scroll pointer-events-auto">
-              <!-- 1. Quick Camera Switcher -->
-              <div role="group" aria-label="สลับมุมมอง" class="h-[34px] sm:h-[38px] p-1 rounded-full border-2 border-[#1D2B45] bg-white/95 backdrop-blur-md shadow-[2.5px_2.5px_0px_#1D2B45] inline-flex items-center gap-0.5 shrink-0">
-                <button type="button" id="quick-cam-top" class="sp-mode-pill-btn is-active" title="แปลน Top ขนานแท้ ระบุชื่อ F1..F20A & ชีตไพล์">
-                  <span>📐 แปลน Top</span>
-                </button>
-                <button type="button" id="quick-cam-active3d" class="sp-mode-pill-btn is-inactive" title="โชว์ 3D สวยๆ เฉพาะฐานที่กำลังทำงาน/ทำเสร็จแล้ว (ซ่อนฐานที่ยังไม่เริ่ม)">
-                  <span>🌟 3D เฉพาะฐานที่ทำ</span>
-                </button>
-                <button type="button" id="quick-cam-iso" class="sp-mode-pill-btn is-inactive" title="มุมมอง 3 มิติทั้งโครงการ">
-                  <span>🧊 3D ทั้งหมด</span>
-                </button>
-                <button type="button" id="quick-cam-pit" class="sp-mode-pill-btn is-inactive" title="ซูมดูฐานรากในบ่อ Sheet Pile (F20A · F18A · F1:C0)">
-                  <span>🕳️ ในบ่อ SP</span>
-                </button>
-              </div>
-
-              <!-- 2. Visual Color Mode Switcher -->
-              <div role="group" aria-label="โหมดสีการแสดงผล" class="h-[34px] sm:h-[38px] p-1 rounded-full border-2 border-[#1D2B45] bg-white/95 backdrop-blur-md shadow-[2.5px_2.5px_0px_#1D2B45] inline-flex items-center gap-0.5 shrink-0">
-                <button type="button" id="mode-status" class="sp-mode-pill-btn is-active" title="ขาวใส + สีฟ้าทำวันนี้ / สีเขียวเสร็จสะสม / สีฟ้ารื้อถอน">
-                  <span class="w-2 h-2 rounded-full bg-[#0066FF] shrink-0"></span>
-                  <span>ขาวใส · สถานะ</span>
-                </button>
-                <button type="button" id="mode-sketchup" class="sp-mode-pill-btn is-inactive" title="สีวัสดุจริงจาก SketchUp (เห็นสีเหล็ก DB12–DB25 & ตอม่อ)">
-                  <span class="w-2 h-2 rounded-full bg-[#F26B2A] shrink-0"></span>
-                  <span>สีวัสดุ 3D</span>
-                </button>
-              </div>
-
-              <!-- 3. Layers Toggle -->
-              <button id="btn-toggle-left-dock" type="button" aria-expanded="false" class="h-[34px] sm:h-[38px] px-3 rounded-full border-2 border-[#1D2B45] bg-white/95 hover:bg-[#FAF5EE] backdrop-blur-md shadow-[2.5px_2.5px_0px_#1D2B45] text-[11px] sm:text-[12px] font-extrabold font-display text-[#1D2B45] inline-flex items-center gap-1.5 cursor-pointer transition-all shrink-0 whitespace-nowrap">
-                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F26B2A] shrink-0"></i>
-                <span>เลเยอร์</span>
-                <i id="ico-left-dock-chev" data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#475569] transition-transform duration-150 shrink-0"></i>
-              </button>
-
-              <!-- 4. Preview All BIM Toggle -->
-              <button type="button" id="btn-toggle-build-vis" class="h-[34px] sm:h-[38px] px-3 rounded-full border-2 border-[#1D2B45] bg-white/95 hover:bg-[#FAF5EE] backdrop-blur-md shadow-[2.5px_2.5px_0px_#1D2B45] text-[11px] font-extrabold font-display text-[#1D2B45] inline-flex items-center gap-1.5 cursor-pointer transition-all shrink-0 whitespace-nowrap">
-                <i data-lucide="eye" class="w-3.5 h-3.5 text-[#0284C7] shrink-0"></i>
-                <span id="lbl-build-vis">โชว์ตามโปรเกรสจริง</span>
-              </button>
-            </div>
-
-            <!-- Compact Live Color Legend Pill -->
-            <div class="hidden sm:inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/94 border-[1.5px] border-[#1D2B45] shadow-[2px_2px_0px_#1D2B45] text-[10.5px] font-bold text-[#1D2B45] pointer-events-auto">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-white border border-[#1D2B45] inline-block"></span>ขาวใส = รอทำ</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#0066FF] border border-[#1D2B45] inline-block"></span>สีฟ้า = ทำวันนี้</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#10B981] border border-[#1D2B45] inline-block"></span>สีเขียว = เสร็จสะสม</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#06B6D4] border border-[#1D2B45] inline-block"></span>ฟ้ารื้อ = รื้อแบบ/ถอน SP วันนี้</span>
-            </div>
-
-            <!-- Collapsible Tool Body -->
-            <div id="left-tool-body" class="hidden pointer-events-auto w-[min(296px,calc(100vw-16px))] bg-white/98 backdrop-blur-md border-2 border-[#1D2B45] rounded-2xl shadow-[4px_4px_0px_#1D2B45] p-3 flex flex-col gap-3 overflow-y-auto max-h-[calc(100dvh-165px)]">
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[10.5px] pynn-mono-id font-black text-[#1D2B45] uppercase">เปิด/ปิดเลเยอร์โครงสร้าง</span>
-                  <button id="btn-layers-reset" type="button" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-[#FAF5EE] hover:bg-white border border-[#1D2B45]/40 cursor-pointer">รีเซ็ต</button>
-                </div>
-                <div class="flex flex-col gap-1.5 text-[11.5px] font-bold text-[#1D2B45]">
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">1. แผ่นลีน (Lean)</span>
-                    <input id="tog-lean" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">2. เหล็กตะกร้าฐานราก (DB12–25)</span>
-                    <input id="tog-rebar" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">3. เหล็กตอม่อ / เหล็กเสียบเสา</span>
-                    <input id="tog-ped-rebar" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">4. ไม้แบบรอบฐาน</span>
-                    <input id="tog-formwork" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">5. เส้นขอบ &amp; คอนกรีตฐานราก</span>
-                    <input id="tog-concrete" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">6. ชีตไพล์ 144 แผ่น &amp; ค้ำยัน</span>
-                    <input id="tog-pit-ctx" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">7. ทาวเวอร์เครน QTD120</span>
-                    <input id="tog-crane" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">เสาเข็มใต้ดิน (เฉพาะมุม 3D)</span>
-                    <input id="tog-piles" type="checkbox" class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">Gridline &amp; แนวเขตที่ดิน</span>
-                    <input id="tog-grid" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                  <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[#E2D9CC] bg-[#FAF5EE]/60 cursor-pointer">
-                    <span class="truncate">ป้ายชื่อฐานราก (เช่น F6 : C4)</span>
-                    <input id="tog-labels" type="checkbox" checked class="sr-only peer" /><span class="sp-layer-switch"></span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="border-t border-[#E2D9CC] pt-2.5 space-y-1.5">
-                <div class="flex items-center justify-between text-[11px] font-bold">
-                  <span>ความโปร่งแสงคอนกรีต (X-Ray ดูเหล็ก):</span>
-                  <span id="lbl-conc-opacity" class="pynn-mono-id px-1.5 py-0.5 rounded bg-[#E0F2FE] text-[#0369A1] text-[10px]">62%</span>
-                </div>
-                <input id="rng-conc-opacity" type="range" min="0.20" max="1.0" step="0.04" value="0.62" class="w-full accent-[#0284C7] cursor-pointer" />
-                <label class="flex items-center gap-2 text-[11px] font-semibold text-[#3E4B69] cursor-pointer pt-0.5">
-                  <input id="chk-auto-strip-fw" type="checkbox" class="rounded border-[#1D2B45]" />
-                  <span>ซ่อนชีตไพล์แผ่นที่ถอนออกวันก่อนหน้า</span>
-                </label>
-              </div>
-            </div>
-          </aside>
+          <!-- (Bottom floating dock removed — all tools live cleanly inside the Word/Excel Ribbon above!) -->
+          <div id="left-tool-dock" class="hidden"><div id="left-tool-body" class="hidden"></div></div>
 
           <!-- ================================================================
-               FLOATING CLICKED FOOTING INSPECTOR (PIT STEP 1-4 MENU + 1-CLICK STAGES)
+               FLOATING CLICKED FOOTING INSPECTOR (Apple / Swiss Minimal + Black Rules)
                ================================================================ -->
-          <div id="selection-hud" class="hidden absolute top-[128px] left-2 sm:left-3 z-20 w-[min(388px,calc(100vw-16px))] max-h-[calc(100dvh-144px)] overflow-y-auto pynn-hud p-3.5 space-y-2.5">
-            <div class="flex items-start justify-between gap-2 border-b border-[#E2D9CC] pb-2">
+          <div id="selection-hud" class="hidden absolute top-3 left-3 z-20 w-[min(378px,calc(100vw-24px))] max-h-[calc(100%-24px)] overflow-y-auto pynn-hud p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b border-[#1D1D1F] pb-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span id="sel-zone-badge" class="px-2 py-0.5 rounded-full bg-[#FFE8D6] text-[#C2410C] border border-[#1D2B45] text-[9.5px] font-bold">นอกบ่อ</span>
-                  <span id="sel-grid-badge" class="pynn-mono-id text-[10.5px] font-bold text-[#3E4B69]">Grid 1-B/C</span>
-                  <span id="sel-pct-badge" class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#10B981] pynn-mono-id text-[10px] font-black">0%</span>
+                  <span id="sel-zone-badge" class="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-[#1D1D1F]/35 text-[10px] font-semibold">นอกบ่อ</span>
+                  <span id="sel-grid-badge" class="pynn-mono-id text-[10.5px] font-medium text-[#6E6E73]">Grid 1-B/C</span>
+                  <span id="sel-pct-badge" class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#0071E3] border border-[#BFDBFE] pynn-mono-id text-[10px] font-bold">0%</span>
                 </div>
-                <h2 id="sel-title" class="font-display text-base font-black text-[#1D2B45] mt-0.5 truncate">F6 : C4</h2>
-                <p id="sel-specs" class="pynn-mono-id text-[10px] text-[#475569] leading-snug"></p>
+                <h2 id="sel-title" class="font-display text-[17px] font-bold tracking-[-0.02em] text-[#1D1D1F] mt-1 truncate">F6 : C4</h2>
+                <p id="sel-specs" class="pynn-mono-id text-[10.5px] text-[#6E6E73] leading-snug"></p>
               </div>
-              <button id="btn-sel-close" type="button" class="w-7 h-7 rounded-full border-[1.5px] border-[#1D2B45] bg-[#FAF5EE] hover:bg-white flex items-center justify-center text-xs font-bold cursor-pointer shrink-0">✕</button>
+              <button id="btn-sel-close" type="button" class="w-7 h-7 rounded-full border border-[#1D1D1F]/30 bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white hover:border-[#1D1D1F] text-[#1D1D1F] flex items-center justify-center text-xs font-bold cursor-pointer shrink-0 transition-colors">✕</button>
             </div>
 
-            <!-- COMPACT 1-6 PIT STEPPER (Shown automatically for Pit Footings — clean flat layout, zero nested boxes!) -->
+            <!-- COMPACT 1-6 PIT STEPPER (Shown automatically for Pit Footings) -->
             <div id="sel-pit-steps-panel" class="hidden space-y-2.5"></div>
 
-            <!-- INDIVIDUAL FOOTING STAGES (Flat, clean Swiss/Dalux Inspector — zero nested cards) -->
-            <div id="sel-indiv-wrap" class="pt-1 space-y-3">
+            <!-- INDIVIDUAL FOOTING STAGES -->
+            <div id="sel-indiv-wrap" class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span id="sel-indiv-heading" class="font-display text-[11.5px] font-extrabold text-slate-700 tracking-tight">อัปเดตขั้นตอนฐานนี้</span>
-                <button id="btn-sel-all4" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-display text-[10px] font-bold cursor-pointer transition-colors shrink-0">✓ เทครบ 100%</button>
+                <span id="sel-indiv-heading" class="font-display text-[12px] font-bold text-[#1D1D1F] tracking-[-0.01em]">อัปเดตขั้นตอนฐานนี้</span>
+                <button id="btn-sel-all4" type="button" class="px-2.5 py-1 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-display text-[10.5px] font-semibold cursor-pointer transition-colors shrink-0">✓ เทครบ 100%</button>
               </div>
               <div id="sel-pit-ftg-switcher" class="hidden flex flex-wrap gap-1"></div>
               <div id="sel-stages-grid" class="grid grid-cols-3 gap-1.5"></div>
-              <div id="sel-rebar-pct-box" class="pt-3 border-t border-slate-200/80 space-y-1.5"></div>
-              <div id="sel-pile-cut-box" class="hidden pt-3 border-t border-slate-200/80 space-y-1.5"></div>
-              <div id="sel-f18a-lift-box" class="hidden pt-2.5 border-t border-slate-200/80"></div>
+              <div id="sel-rebar-pct-box" class="pt-3 border-t border-[#1D1D1F]/20 space-y-2.5"></div>
+              <div id="sel-pile-cut-box" class="hidden pt-3 border-t border-[#1D1D1F]/20 space-y-1.5"></div>
+              <div id="sel-f18a-lift-box" class="hidden pt-2.5 border-t border-[#1D1D1F]/20"></div>
             </div>
 
-            <div id="sel-boq-card" class="pt-2.5 border-t border-slate-200/80 text-[10px] pynn-mono-id text-slate-500 space-y-0.5">
+            <div id="sel-boq-card" class="pt-2.5 border-t border-[#1D1D1F]/20 text-[10.5px] pynn-mono-id text-[#6E6E73] space-y-0.5">
               <div id="sel-boq-line"></div>
-              <div id="sel-weight-line" class="text-slate-700 font-semibold"></div>
+              <div id="sel-weight-line" class="text-[#1D1D1F] font-semibold"></div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 text-[10.5px]">
-              <button id="btn-sel-zoom-3d" type="button" class="px-2.5 py-1 rounded-full bg-[#FFF7ED] border border-[#1D2B45] text-[#C2410C] font-extrabold cursor-pointer">🌟 ซูมดู 3D ฐานนี้</button>
-              <button id="btn-sel-open-in-drawer" type="button" class="text-[#1D2B45] font-extrabold hover:underline shrink-0 cursor-pointer">เปิดตาราง 21 ฐาน →</button>
+            <div class="pt-2 border-t border-[#1D1D1F]/15 flex items-center justify-between gap-2 text-[11px]">
+              <button id="btn-sel-zoom-3d" type="button" class="h-8 px-3 rounded-full bg-white hover:bg-[#F5F5F7] border border-[#1D1D1F]/40 hover:border-[#1D1D1F] text-[#1D1D1F] font-display font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+                <i data-lucide="focus" class="size-3.5 text-[#0071E3]"></i>
+                <span>ซูมดู 3D ฐานนี้</span>
+              </button>
+              <button id="btn-sel-open-in-drawer" type="button" class="text-[#1D1D1F] font-display font-semibold hover:underline shrink-0 cursor-pointer">เปิดตาราง 21 ฐาน →</button>
             </div>
           </div>
 
           <!-- ================================================================
                TOWER CRANE ERECTION INSPECTOR (REAL SKETCHUP QTD120 MODEL)
                ================================================================ -->
-          <div id="crane-hud" class="hidden absolute top-[128px] left-2 sm:left-3 z-25 w-[min(344px,calc(100vw-16px))] max-h-[calc(100dvh-144px)] overflow-y-auto p-3.5 space-y-2.5">
+          <div id="crane-hud" class="hidden absolute top-3 left-3 z-25 w-[min(336px,calc(100vw-24px))] max-h-[calc(100%-24px)] overflow-y-auto p-3.5 space-y-2.5">
             <div class="flex items-start justify-between gap-2 border-b border-slate-200/80 pb-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
@@ -908,7 +1034,7 @@
           <!-- ================================================================
                FLOATING CLICKED SHEET PILE / BRACING REMOVAL INSPECTOR
                ================================================================ -->
-          <div id="sp-selection-hud" class="hidden absolute top-[128px] left-2 sm:left-3 z-20 w-[min(340px,calc(100vw-16px))] pynn-hud p-3.5 space-y-2.5 border-[#0891B2]">
+          <div id="sp-selection-hud" class="hidden absolute top-3 left-3 z-20 w-[min(330px,calc(100vw-24px))] pynn-hud p-3.5 space-y-2.5">
             <div class="flex items-start justify-between gap-2 border-b border-[#E2D9CC] pb-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -1014,6 +1140,29 @@
           <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1D2B45] text-white border-2 border-[#F26B2A] shadow-[3px_3px_0px_#F26B2A] text-xs font-bold font-display whitespace-nowrap"></div>
         </div>
       </main>
+
+      <!-- ====================================================================
+           MICROSOFT EXCEL-STYLE SLIM BOTTOM STATUS BAR
+           ==================================================================== -->
+      <footer id="ftg-status-bar" class="ribbon-status-bar shrink-0">
+        <div class="flex items-center gap-3 overflow-x-auto sp-toolbar-scroll">
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-white ring-1 ring-[#1D1D1F]/40"></span>รอทำ</span>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>ทำวันนี้</span>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>เสร็จสะสม</span>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-cyan-500"></span>รื้อวันนี้</span>
+        </div>
+        <div class="flex items-center gap-2.5 pynn-mono-id text-[10.5px] text-[#6E6E73] whitespace-nowrap shrink-0">
+          <span>รวม <strong id="kpi-overall-pct" class="text-[#1D1D1F] font-bold">0.0%</strong></span>
+          <span class="text-[#1D1D1F]/25">|</span>
+          <span class="hidden sm:inline">เหล็ก <strong id="kpi-rebar-ton" class="text-[#1D1D1F] font-semibold">0.00</strong>/11.05t</span>
+          <span class="hidden xl:inline text-[#1D1D1F]/25">|</span>
+          <span class="hidden xl:inline">แบบ <strong id="kpi-form-m2" class="text-[#1D1D1F] font-semibold">0</strong>/<strong id="kpi-strip-m2" class="text-[#1D1D1F] font-semibold">0</strong>ม²</span>
+          <span class="hidden md:inline text-[#1D1D1F]/25">|</span>
+          <span class="hidden md:inline">เท <strong id="kpi-conc-m3" class="text-[#1D1D1F] font-semibold">0.0</strong>/155.6ม³ (<span id="kpi-conc-cnt">0</span>/21)</span>
+          <span class="hidden lg:inline text-[#1D1D1F]/25">|</span>
+          <span class="hidden lg:inline">SP <strong id="kpi-sp-rem-cnt" class="text-[#1D1D1F] font-semibold">0</strong>/144</span>
+        </div>
+      </footer>
     </div>
 
     <script type="module">
@@ -1028,6 +1177,7 @@
       const SUPABASE_URL = 'https://gyzrsrxzzturoqwhuiul.supabase.co';
       const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5enJzcnh6enR1cm9xd2h1aXVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0ODYxNDcsImV4cCI6MjA5MTA2MjE0N30.CJAFW3acVnOwb5hvSDO6H0TGPTK__MOTBdgUxUWpM70';
       const IS_EMBED_MODE = new URLSearchParams(window.location.search).has('embed');
+      if (IS_EMBED_MODE) document.body.classList.add('is-embed-mode');
 
       const HEX_TODAY_BUILD  = 0x0066FF;
       const HEX_TODAY_LEAN   = 0x0284C7;
@@ -1409,7 +1559,7 @@
           if (done > 0) {
             badge.classList.remove('hidden');
             badge.textContent = done >= total ? '100%' : `${done}/${total}`;
-            badge.className = `px-1.5 py-0.2 rounded-full pynn-mono-id text-[9.5px] font-black text-white ${done >= total ? 'bg-emerald-600' : 'bg-amber-500'}`;
+            badge.className = `absolute top-1 right-1 px-1.5 py-0.2 rounded-full pynn-mono-id text-[9px] font-black text-white leading-tight ${done >= total ? 'bg-emerald-600' : 'bg-amber-500'}`;
           } else {
             badge.classList.add('hidden');
           }
@@ -1704,6 +1854,31 @@
         return rec.rebar ? 100 : 0;
       }
 
+      function getFootingPedRebarPct(rec) {
+        if (!rec) return 0;
+        if (typeof rec.pedRebarPct === 'number' && !Number.isNaN(rec.pedRebarPct)) {
+          return Math.max(0, Math.min(100, Math.round(rec.pedRebarPct)));
+        }
+        return rec.pedRebar ? 100 : 0;
+      }
+
+      function getPedRebarLabel(f) {
+        if (!f) return 'เหล็กเสาตอม่อ / Shear Wall';
+        if (f.id === 'F20A') return 'เหล็กเสา / Shear Wall (CORE 1A)';
+        if (f.id === 'F18A') return 'เหล็กเสา / Shear Wall / ผนังบ่อ';
+        if (f.zone === 'pit') return 'เหล็กเสาตอม่อ / ผนังบ่อ';
+        return 'เหล็กเสาตอม่อ / เสียบเสา';
+      }
+
+      function getPedRebarPhaseLabel(pct, f) {
+        const isWall = f && (f.id === 'F18A' || f.id === 'F20A' || f.zone === 'pit');
+        if (pct <= 0) return isWall ? 'ยังไม่เริ่มผูกเหล็กเสา / Shear Wall / ผนังบ่อ' : 'ยังไม่เริ่มตั้งเหล็กเสาตอม่อ';
+        if (pct < 50) return isWall ? `ตั้งเหล็กหลัก / โดเวลผนัง · ${pct}%` : `ตั้งเหล็กหลักเสาตอม่อ · ${pct}%`;
+        if (pct === 50) return isWall ? 'ตั้งเหล็กหลักครบ 50% (พร้อมผูกปลอก/เหล็กนอน)' : 'ตั้งเหล็กหลักครบ 50% (พร้อมผูกปลอก)';
+        if (pct < 100) return isWall ? `ผูกเหล็กปลอก / Shear Wall / ผนังบ่อ · ${pct}%` : `ผูกเหล็กปลอกเสาตอม่อ · ${pct}%`;
+        return isWall ? 'ครบ 100% (เหล็กเสา / Shear Wall / ผนังบ่อ)' : 'ครบ 100% (เหล็กเสาตอม่อ & ปลอก)';
+      }
+
       function getRebarPhaseLabel(pct) {
         if (pct <= 0) return 'ยังไม่เริ่มผูกเหล็ก';
         if (pct < 25) return `เหล็กล่าง แกน X · ${Math.round((pct / 25) * 100)}%`;
@@ -1853,6 +2028,77 @@
         return ranges.botEnd + round3(((p - 50) / 50) * upperSpan);
       }
 
+      // Linear progressive geometry prep for vertical column / shear wall / pit wall rebar (0% -> 100%)
+      function prepareVerticalRebarGeometry(mesh) {
+        try {
+          const geom = mesh?.geometry;
+          const pos = geom?.attributes?.position;
+          const idx = geom?.index;
+          if (!pos || !idx || idx.count < 9) return;
+          const vCount = pos.count;
+          const iArr = idx.array;
+          const iCount = idx.count;
+
+          const parent = new Int32Array(vCount);
+          for (let i = 0; i < vCount; i++) parent[i] = i;
+          const find = (x) => {
+            while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+            return x;
+          };
+          const union = (a, b) => {
+            const ra = find(a), rb = find(b);
+            if (ra !== rb) parent[ra] = rb;
+          };
+          for (let t = 0; t < iCount; t += 3) {
+            union(iArr[t], iArr[t + 1]);
+            union(iArr[t + 1], iArr[t + 2]);
+          }
+
+          const comps = new Map();
+          for (let t = 0; t < iCount; t += 3) {
+            const a = iArr[t], b = iArr[t + 1], c = iArr[t + 2];
+            const root = find(a);
+            let cp = comps.get(root);
+            if (!cp) {
+              cp = { tris: [], sumX: 0, sumY: 0, sumZ: 0, cnt: 0 };
+              comps.set(root, cp);
+            }
+            cp.tris.push(a, b, c);
+            cp.sumX += pos.getX(a) + pos.getX(b) + pos.getX(c);
+            cp.sumY += pos.getY(a) + pos.getY(b) + pos.getY(c);
+            cp.sumZ += pos.getZ(a) + pos.getZ(b) + pos.getZ(c);
+            cp.cnt += 3;
+          }
+
+          const arr = Array.from(comps.values());
+          arr.sort((u, v) => {
+            const ux = u.sumX / u.cnt, vx = v.sumX / v.cnt;
+            if (Math.abs(ux - vx) > 0.12) return ux - vx;
+            const uz = u.sumZ / u.cnt, vz = v.sumZ / v.cnt;
+            if (Math.abs(uz - vz) > 0.12) return uz - vz;
+            return (u.sumY / u.cnt) - (v.sumY / v.cnt);
+          });
+
+          const newIdx = new Uint32Array(iCount);
+          let cursor = 0;
+          for (const cp of arr) {
+            for (let k = 0; k < cp.tris.length; k++) newIdx[cursor++] = cp.tris[k];
+          }
+          geom.setIndex(new THREE.BufferAttribute(newIdx, 1));
+          mesh.userData.vertRebarTotal = iCount;
+        } catch (err) {
+          console.warn('prepareVerticalRebarGeometry failed:', err);
+        }
+      }
+
+      function computeLinearRebarDrawCount(total, pct) {
+        const p = Math.max(0, Math.min(100, Number(pct) || 0));
+        if (p <= 0) return 0;
+        if (p >= 100) return total;
+        const raw = Math.max(3, Math.round((p / 100) * total));
+        return Math.min(total, Math.floor(raw / 3) * 3);
+      }
+
       function setFootingRebarPct(fid, rawPct, customDate) {
         const f = getFootingMeta(fid);
         if (!f) return;
@@ -1870,6 +2116,8 @@
         } else {
           delete rec.dates.rebar;
           rec.pedRebar = false;
+          rec.pedRebarPct = 0;
+          delete rec.dates.pedRebar;
           rec.formwork = false;
           rec.concrete = false;
           rec.lift1Only = false;
@@ -1877,9 +2125,40 @@
         }
       }
 
+      function setFootingPedRebarPct(fid, rawPct, customDate) {
+        const f = getFootingMeta(fid);
+        if (!f || !footingHasPedestal(f)) return;
+        const rec = ensureFtgRec(fid);
+        const dt = customDate || state.reportDate || todayIso();
+        const pct = Math.max(0, Math.min(100, Math.round(Number(rawPct) || 0)));
+        rec.pedRebarPct = pct;
+        rec.pedRebar = pct >= 100;
+        if (pct > 0) {
+          if (!rec.lean) {
+            rec.lean = true;
+            rec.dates.lean = dt;
+          }
+          rec.dates.pedRebar = dt;
+        } else {
+          delete rec.dates.pedRebar;
+          rec.formwork = false;
+          rec.concrete = false;
+          rec.lift1Only = false;
+          rec.stripForm = false;
+        }
+        // Sync Pit Core Shear Wall / Pit Wall rebar flags for F20A (CORE 1A) & F18A (CORE 2A + W2)
+        if (fid === 'F20A' || fid === 'F18A') {
+          const p4 = ensurePit4Flags();
+          const key = fid === 'F20A' ? 'c1a_rebar' : 'c2a_rebar';
+          p4[key] = pct >= 100;
+          if (pct > 0) p4.dates[key] = dt;
+          else delete p4.dates[key];
+        }
+      }
+
       function ensureFtgRec(id) {
         if (!state.footings[id]) {
-          state.footings[id] = { lean: false, pileCut: false, cutPiles: {}, rebar: false, rebarPct: 0, pedRebar: false, formwork: false, concrete: false, lift1Only: false, stripForm: false, dates: {} };
+          state.footings[id] = { lean: false, pileCut: false, cutPiles: {}, rebar: false, rebarPct: 0, pedRebar: false, pedRebarPct: 0, formwork: false, concrete: false, lift1Only: false, stripForm: false, dates: {} };
         }
         const r = state.footings[id];
         if (!r.dates) r.dates = {};
@@ -1894,6 +2173,12 @@
         if (r.concrete && footingHasPedestal(f) && r.pedRebar === undefined) {
           r.pedRebar = true;
           r.dates.pedRebar = r.dates.rebar || r.dates.concrete;
+        }
+        if (typeof r.pedRebarPct !== 'number' || Number.isNaN(r.pedRebarPct)) {
+          r.pedRebarPct = r.pedRebar ? 100 : 0;
+        } else {
+          r.pedRebarPct = Math.max(0, Math.min(100, Math.round(r.pedRebarPct)));
+          if (r.pedRebarPct >= 100) r.pedRebar = true;
         }
         // Backward-compat: if pileCut or rebar was already checked before per-pile tracking existed, sync cutPiles
         const pIds = getFootingPileIds(f);
@@ -1935,11 +2220,12 @@
         const hasPed = footingHasPedestal(f);
         const ps = getFootingCutPileStats(f, rec);
         const rPct = getFootingRebarPct(rec);
+        const pedPct = hasPed ? getFootingPedRebarPct(rec) : 0;
         let pct = 0;
         if (rec.lean)     pct += 10;
         pct += 10 * ps.ratio;
         pct += (hasPed ? 20 : 25) * (rPct / 100);
-        if (hasPed && rec.pedRebar) pct += 10;
+        if (hasPed) pct += 10 * (pedPct / 100);
         if (rec.formwork) pct += 15;
         if (rec.concrete) pct += hasPed ? 35 : 40;
         else if (f.id === 'F18A' && rec.lift1Only) pct += 27; // 40.39 / 51.41 * 35% = 27.5%
@@ -1949,7 +2235,7 @@
       function isFootingActive(rec) {
         if (!rec) return false;
         const hasCutPiles = rec.cutPiles && Object.keys(rec.cutPiles).length > 0;
-        return Boolean(rec.lean || rec.pileCut || hasCutPiles || getFootingRebarPct(rec) > 0 || rec.rebar || rec.pedRebar || rec.formwork || rec.concrete || rec.lift1Only || rec.stripForm);
+        return Boolean(rec.lean || rec.pileCut || hasCutPiles || getFootingRebarPct(rec) > 0 || rec.rebar || getFootingPedRebarPct(rec) > 0 || rec.pedRebar || rec.formwork || rec.concrete || rec.lift1Only || rec.stripForm);
       }
 
       function toggleFootingStage(fid, stageKey, forceVal, customDate) {
@@ -1988,6 +2274,7 @@
               if (!rec[k]) { rec[k] = true; rec.dates[k] = dt; }
             });
             rec.rebarPct = 100;
+            rec.pedRebarPct = 100;
             rec.dates.lift1Only = dt;
           } else {
             rec.concrete = false;
@@ -2014,6 +2301,12 @@
                 rec.rebarPct = 100;
                 rec.dates.rebar = dt;
               }
+            } else if (k === 'pedRebar') {
+              if (getFootingPedRebarPct(rec) < 100) {
+                rec.pedRebar = true;
+                rec.pedRebarPct = 100;
+                rec.dates.pedRebar = dt;
+              }
             } else if (!rec[k]) {
               rec[k] = true;
               rec.dates[k] = dt;
@@ -2030,6 +2323,10 @@
               rec.rebar = false;
               rec.rebarPct = 0;
               delete rec.dates.rebar;
+            } else if (k === 'pedRebar') {
+              rec.pedRebar = false;
+              rec.pedRebarPct = 0;
+              delete rec.dates.pedRebar;
             } else {
               rec[k] = false;
             }
@@ -2348,13 +2645,20 @@
               }
             }
           }
-          if (hasPed && rec.pedRebar) {
-            totals.rebarPedCnt++; totals.rebarPedKg += rPedKg;
-            totals.rebarKg += rPedKg; z.ped++;
+          const pedPct = hasPed ? getFootingPedRebarPct(rec) : 0;
+          if (hasPed && pedPct > 0) {
+            const rPedDoneKg = +(rPedKg * (pedPct / 100)).toFixed(1);
+            if (pedPct >= 100) {
+              totals.rebarPedCnt++;
+              z.ped++;
+            }
+            totals.rebarPedKg += rPedDoneKg;
+            totals.rebarKg += rPedDoneKg;
             if (dts.pedRebar === rDate) {
-              totals.rebarPedTodayCnt++; totals.rebarPedTodayKg += rPedKg;
-              totals.rebarTodayKg += rPedKg;
-              doneTodayStages.push('เหล็กตอม่อ');
+              if (pedPct >= 100) totals.rebarPedTodayCnt++;
+              totals.rebarPedTodayKg += rPedDoneKg;
+              totals.rebarTodayKg += rPedDoneKg;
+              doneTodayStages.push(pedPct >= 100 ? `${getPedRebarLabel(f)} 100%` : `${getPedRebarLabel(f)} ${pedPct}%`);
             }
           }
           if (rec.formwork) {
@@ -2807,6 +3111,8 @@
 
               if (cls.kind === 'ftg_rebar') {
                 prepareProgressiveRebarGeometry(obj);
+              } else if (cls.kind === 'ftg_ped_rebar' || nm === 'PIT_S7A_CORE1A_REBAR' || nm === 'PIT_S7B_WALLS_REBAR') {
+                prepareVerticalRebarGeometry(obj);
               }
               nodeMeshes.set(nm, obj);
             });
@@ -2889,9 +3195,10 @@
           const useRich3D = Boolean(opts.studioShowcase) || mode === 'sketchup' || currentCamMode === 'active3d';
 
           const rPct      = getFootingRebarPct(rec);
+          const pedPct    = hasPed ? getFootingPedRebarPct(rec) : 0;
           const visLean   = layerVis.lean && (showFullDesign || Boolean(rec.lean));
           const visReb    = layerVis.rebar && (showFullDesign || rPct > 0);
-          const visPedReb = layerVis.pedRebar && hasPed && (showFullDesign || Boolean(rec.pedRebar));
+          const visPedReb = layerVis.pedRebar && hasPed && (showFullDesign || pedPct > 0);
           const visForm   = layerVis.formwork && !rec.stripForm && (showFullDesign || Boolean(rec.formwork));
           const hasConc   = Boolean(rec.concrete);
 
@@ -2941,9 +3248,19 @@
           if (mPedReb) {
             mPedReb.visible = visPedReb;
             if (visPedReb) {
+              const vTotal = mPedReb.userData.vertRebarTotal;
+              if (vTotal) {
+                const targetDraw = (showFullDesign || pedPct >= 100)
+                  ? vTotal
+                  : computeLinearRebarDrawCount(vTotal, pedPct);
+                mPedReb.geometry.setDrawRange(0, targetDraw);
+              }
               if (!useRich3D && mode === 'status') {
                 mPedReb.material = mPedReb.userData.statusMat;
-                mPedReb.material.color.setHex(rec.pedRebar ? stageHex(true, dts.pedRebar, 0x2563EB, 0x047857) : 0x94A3B8);
+                const pedHex = pedPct > 0
+                  ? (dts.pedRebar === rDate ? 0x0071E3 : (pedPct >= 100 ? 0x047857 : 0xD97706))
+                  : 0x94A3B8;
+                mPedReb.material.color.setHex(pedHex);
                 mPedReb.material.opacity = 0.98;
                 mPedReb.material.depthWrite = true;
               } else {
@@ -3138,13 +3455,15 @@
             m.material.opacity = isRebarMesh ? 0.96 : (todayHit ? 0.86 : Math.min(0.78, concreteOpacity + 0.12));
             m.material.depthWrite = m.material.opacity > 0.55;
             if (em) { em.color.setHex(todayHit ? 0x0047B3 : 0x065F46); em.opacity = 0.98; }
-          } else if (isPreview) {
+          } else if (isPreview && !isRebarMesh) {
+            // Subtle architectural wireframe highlight only (NO fake blue rebar fill when unbuilt!)
             m.material = m.userData.statusMat;
-            m.material.color.setHex(0x38BDF8);
-            m.material.opacity = isRebarMesh ? 0.55 : 0.28;
+            m.material.color.setHex(0xF8FAFC);
+            m.material.opacity = 0.14;
             m.material.depthWrite = false;
-            if (em) { em.color.setHex(0x0284C7); em.opacity = 0.92; }
+            if (em) { em.color.setHex(0x0071E3); em.opacity = 0.85; }
           } else {
+            if (isRebarMesh && !isBuilt && !showFullDesign) { m.visible = false; return; }
             // Crisp white-clear architectural outline ("ขาวใส") so Water Tank Floor/Walls & Lift/Stair Walls ALWAYS show on Top Plan & 3D!
             m.material = m.userData.statusMat;
             m.material.color.setHex(0xFFFFFF);
@@ -3165,9 +3484,25 @@
         paintPitMesh('PIT_S5_STARTER_CONC', Boolean(p4Vis.starter_ws), p4Vis.dates?.starter_ws, previewStep === 'STEP4');
         paintPitMesh('PIT_S6_SAND', Boolean(p4Vis.sand_unstrut), p4Vis.dates?.sand_unstrut, false);
         paintPitMesh('PIT_S6_LEAN170', Boolean(p4Vis.sand_unstrut), p4Vis.dates?.sand_unstrut, previewStep === 'STEP4');
-        paintPitMesh('PIT_S7A_CORE1A_REBAR', Boolean(p4Vis.c1a_rebar || p4Vis.c1a_conc), p4Vis.dates?.c1a_rebar, previewStep === 'STEP5', true);
+        const f20PedPct = (p4Vis.c1a_rebar || p4Vis.c1a_conc) ? 100 : getFootingPedRebarPct(state.footings?.F20A);
+        const f18PedPct = (p4Vis.c2a_rebar || p4Vis.c2a_conc) ? 100 : getFootingPedRebarPct(state.footings?.F18A);
+        paintPitMesh('PIT_S7A_CORE1A_REBAR', f20PedPct > 0, p4Vis.dates?.c1a_rebar || state.footings?.F20A?.dates?.pedRebar, false, true);
+        const mC1aReb = nodeMeshes.get('PIT_S7A_CORE1A_REBAR');
+        if (mC1aReb && mC1aReb.visible && mC1aReb.userData.vertRebarTotal) {
+          const drawCnt = (showFullDesign || f20PedPct >= 100)
+            ? mC1aReb.userData.vertRebarTotal
+            : computeLinearRebarDrawCount(mC1aReb.userData.vertRebarTotal, f20PedPct);
+          mC1aReb.geometry.setDrawRange(0, drawCnt);
+        }
         paintPitMesh('PIT_S7A_CORE1A_CONC', Boolean(p4Vis.c1a_conc), p4Vis.dates?.c1a_conc, previewStep === 'STEP5', false, true);
-        paintPitMesh('PIT_S7B_WALLS_REBAR', Boolean(p4Vis.c2a_rebar || p4Vis.c2a_conc), p4Vis.dates?.c2a_rebar, previewStep === 'STEP6', true);
+        paintPitMesh('PIT_S7B_WALLS_REBAR', f18PedPct > 0, p4Vis.dates?.c2a_rebar || state.footings?.F18A?.dates?.pedRebar, false, true);
+        const mC2aReb = nodeMeshes.get('PIT_S7B_WALLS_REBAR');
+        if (mC2aReb && mC2aReb.visible && mC2aReb.userData.vertRebarTotal) {
+          const drawCnt = (showFullDesign || f18PedPct >= 100)
+            ? mC2aReb.userData.vertRebarTotal
+            : computeLinearRebarDrawCount(mC2aReb.userData.vertRebarTotal, f18PedPct);
+          mC2aReb.geometry.setDrawRange(0, drawCnt);
+        }
         paintPitMesh('PIT_S7B_WALLS_CONC', Boolean(p4Vis.c2a_conc), p4Vis.dates?.c2a_conc, previewStep === 'STEP6', false, true);
 
         // Underground Outside Piles: hidden in Top Plan & Active-Only 3D
@@ -3850,11 +4185,13 @@
         const hud = document.getElementById('selection-hud');
         if (!f || !hud) return;
 
-        // 2-Stage Sheet Pile Pit Flow:
-        // 1) Force Large Step Picker Popup first whenever user clicks any pit footing (unless a specific STEP was already chosen!)
-        if (f.zone === 'pit' && !pitStepHint) {
-          openPitStepModal(fid);
-          return;
+        // Auto-jump straight to the latest active / next uncompleted STEP (skip forcing the 6-step popup!)
+        let resolvedPitStep = pitStepHint || null;
+        if (f.zone === 'pit' && !resolvedPitStep) {
+          const stepsNow = computePit4Steps();
+          const inProgress = stepsNow.find((st) => st.pct > 0 && !st.isDone);
+          const nextTodo   = stepsNow.find((st) => !st.isDone);
+          resolvedPitStep = (inProgress || nextTodo || stepsNow[stepsNow.length - 1])?.id || 'STEP1';
         }
 
         selectedFootingId = fid;
@@ -3863,9 +4200,9 @@
 
         let shouldZoomStep = null;
         if (f.zone === 'pit') {
-          activePitStepTab = pitStepHint;
+          activePitStepTab = resolvedPitStep;
           pitHudMode = 'update';
-          shouldZoomStep = pitStepHint;
+          shouldZoomStep = resolvedPitStep;
         }
 
         const rec = ensureFtgRec(fid);
@@ -3925,7 +4262,7 @@
           indivSwitcher?.classList.add('hidden');
           indivWrap?.classList.remove('hidden');
           boqCard?.classList.remove('hidden');
-          if (indivHead) indivHead.textContent = `🎯 ปรับเฉพาะฐาน ${f.mark} (เทเสร็จ = 100%)`;
+          if (indivHead) indivHead.textContent = `ปรับเฉพาะฐาน ${f.mark} (เทเสร็จ = 100%)`;
           return;
         }
 
@@ -4010,36 +4347,47 @@
           return;
         }
 
-        // STAGE 2: UPDATE MODE (Zoomed 3D into the selected STEP!)
+        // STAGE 2: CLEAN 2-TAB PIT INSPECTOR (Tab 1: ตาม STEP บ่อ 1–6 | Tab 2: รายฐานในบ่อ 5 ฐาน)
         const curIdx = Math.max(0, steps.findIndex((s) => s.id === activePitStepTab));
         const cur = steps[curIdx] || steps[0];
         const nextStep = steps[curIdx + 1] || null;
 
-        if (gridBadge) gridBadge.textContent = `ซูม 3D · ${cur.code}`;
-        if (pctBadge) pctBadge.textContent = `${cur.code} ${cur.pct}%`;
-        if (titleEl) titleEl.textContent = `${cur.code} · ${cur.title}`;
-        if (specsEl) specsEl.textContent = `ฐานที่เลือก: ${f.mark} (${ftgPct}%) · อัปเดตงานในขั้นตอนที่ซูมอยู่ด้านล่าง`;
+        if (showPitManualOverride) {
+          if (gridBadge) gridBadge.textContent = `Grid ${f.grid} · ${f.piles_count} เข็ม`;
+          if (pctBadge) pctBadge.textContent = `ฐานนี้ ${ftgPct}%`;
+          if (titleEl) titleEl.textContent = f.mark;
+          if (specsEl) specsEl.textContent = `TOP ${f.levels.top.toFixed(2)} · BOT ${f.levels.bot.toFixed(2)} · ${f.dim_note}`;
+        } else {
+          if (gridBadge) gridBadge.textContent = `ซูม 3D · ${cur.code} · เสร็จ ${doneStepsCount}/6 ขั้น`;
+          if (pctBadge) pctBadge.textContent = `${cur.code} ${cur.pct}%`;
+          if (titleEl) titleEl.textContent = `${cur.code} · ${cur.title}`;
+          if (specsEl) specsEl.textContent = cur.short || `ฐานที่เลือก: ${f.mark} (${ftgPct}%)`;
+        }
 
         indivWrap?.classList.toggle('hidden', !showPitManualOverride);
         boqCard?.classList.toggle('hidden', !showPitManualOverride);
-        if (indivHead) indivHead.textContent = `🎯 ปรับเฉพาะฐาน ${f.mark} (${ftgPct}%)`;
+        if (indivHead) indivHead.textContent = `อัปเดตขั้นตอนฐาน ${f.mark}`;
 
-        // Allow switching between all 5 Pit footings directly inside the Individual Footing panel!
+        // Clean 5-column equal grid for Pit footings (All 5 fit on 1 neat row, soft Apple Blue active state — zero black blobs!)
         if (indivSwitcher) {
           if (showPitManualOverride) {
             indivSwitcher.classList.remove('hidden');
+            indivSwitcher.className = 'grid grid-cols-5 gap-1';
             indivSwitcher.innerHTML = PIT_FTG_IDS.map((pid) => {
               const pm = getFootingMeta(pid);
               const ppct = pm ? computeSingleFootingPct(pm, ensureFtgRec(pid)) : 0;
               const isCur = pid === fid;
-              const shortNm = pid === 'F20A' ? 'F20A' : (pid === 'F18A' ? 'F18A' : pid.replace('F1C0_', 'F1:C0 '));
+              const shortNm = pid === 'F20A' ? 'F20A' : (pid === 'F18A' ? 'F18A' : pid.replace('F1C0_', 'C0·'));
               return `
-                <button type="button" data-switch-pit-ftg="${pid}"
-                  class="px-2 py-0.5 rounded-full border text-[10px] font-display font-black cursor-pointer transition-colors ${
+                <button type="button" data-switch-pit-ftg="${pid}" title="${esc(pm?.mark || pid)}"
+                  class="py-1.5 px-1 rounded-lg border text-center cursor-pointer transition-all flex flex-col items-center justify-center leading-tight ${
                     isCur
-                      ? 'bg-[#1D2B45] text-white border-[#1D2B45]'
-                      : 'bg-white text-[#1D2B45] border-[#F26B2A]/60 hover:bg-[#FFE8D6]'
-                  }">${esc(shortNm)} <span class="pynn-mono-id opacity-85">${ppct}%</span></button>
+                      ? 'bg-[#EFF6FF] text-[#0071E3] border-[#0071E3] font-bold shadow-[0_1px_2px_rgba(0,113,227,0.12)]'
+                      : 'bg-white text-[#1D1D1F] border-[#E5E5EA] hover:border-[#1D1D1F]/40 hover:bg-[#FAFAFC] font-medium'
+                  }">
+                  <span class="font-display text-[10.5px] truncate max-w-full">${esc(shortNm)}</span>
+                  <span class="pynn-mono-id text-[9.5px] mt-0.5 ${isCur ? 'text-[#0071E3]' : 'text-[#6E6E73]'}">${ppct}%</span>
+                </button>
               `;
             }).join('');
             indivSwitcher.querySelectorAll('[data-switch-pit-ftg]').forEach((swBtn) => {
@@ -4061,88 +4409,115 @@
           }
         }
 
-        panel.innerHTML = `
-          <!-- Back to Step Picker + Compact 1-6 Quick Switcher -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <button type="button" id="btn-pit-back-pick"
-                class="px-2.5 py-1 rounded-lg border-[1.5px] border-[#1D2B45] bg-[#FAF5EE] hover:bg-white font-display text-[11px] font-extrabold text-[#1D2B45] cursor-pointer">
-                ← เลือก STEP อื่น
-              </button>
-              <span class="pynn-mono-id text-[10.5px] font-bold text-[#059669]">เสร็จ ${doneStepsCount}/6 ขั้น</span>
-            </div>
+        // Crisp 50/50 Split Mode Bar (Selected half fills with Apple Blue #0071E3, unselected half clean white)
+        const modeSwitchHtml = `
+          <div class="grid grid-cols-2 rounded-xl border border-[#1D1D1F]/35 overflow-hidden bg-white divide-x divide-[#1D1D1F]/20" role="tablist" aria-label="โหมดอัปเดตงานในบ่อ">
+            <button type="button" id="btn-pit-mode-step" role="tab" aria-selected="${!showPitManualOverride}"
+              class="py-2 px-2.5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center leading-tight ${
+                !showPitManualOverride
+                  ? 'bg-[#0071E3] text-white font-bold'
+                  : 'bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] font-semibold'
+              }">
+              <span class="font-display text-[12px]">ตาม STEP บ่อ</span>
+              <span class="text-[10px] mt-0.5 ${!showPitManualOverride ? 'text-white/85' : 'text-[#6E6E73]'}">6 ขั้นตอน</span>
+            </button>
+            <button type="button" id="btn-pit-mode-indiv" role="tab" aria-selected="${showPitManualOverride}"
+              class="py-2 px-2.5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center leading-tight ${
+                showPitManualOverride
+                  ? 'bg-[#0071E3] text-white font-bold'
+                  : 'bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] font-semibold'
+              }">
+              <span class="font-display text-[12px]">รายฐาน &amp; % เหล็ก</span>
+              <span class="text-[10px] mt-0.5 ${showPitManualOverride ? 'text-white/85' : 'text-[#6E6E73]'}">5 ฐานในบ่อ</span>
+            </button>
+          </div>
+        `;
 
+        if (showPitManualOverride) {
+          panel.innerHTML = modeSwitchHtml;
+        } else {
+          panel.innerHTML = `
+            ${modeSwitchHtml}
+
+            <!-- Compact 1-6 Step Bar (Selected tab stands out unmistakably from completed green tabs) -->
             <div class="grid grid-cols-6 gap-1.5" role="tablist" aria-label="สลับขั้นตอนในบ่อ Sheet Pile">
               ${steps.map((st, idx) => {
                 const isAct = st.id === cur.id;
-                let cls = 'bg-white text-[#334155] border-[#CBD5E1] hover:border-[#1D2B45]';
-                if (st.isDone) {
-                  cls = isAct
-                    ? 'bg-[#10B981] text-white border-[#1D2B45] shadow-[2px_2px_0px_#1D2B45]'
-                    : 'bg-[#D1FAE5] text-[#065F46] border-[#10B981]';
+                let cls = 'bg-white text-[#6E6E73] border-[#E5E5EA] hover:border-[#1D1D1F]/40 hover:text-[#1D1D1F]';
+                if (isAct && st.isDone) {
+                  cls = 'bg-[#059669] text-white border-[#047857] ring-2 ring-[#059669]/35 shadow-sm';
                 } else if (isAct) {
-                  cls = 'bg-[#1D2B45] text-white border-[#1D2B45] shadow-[2px_2px_0px_#F26B2A]';
+                  cls = 'bg-[#0071E3] text-white border-[#005BB5] ring-2 ring-[#0071E3]/35 shadow-sm';
+                } else if (st.isDone) {
+                  cls = 'bg-[#ECFDF5]/80 text-[#059669] border-[#A7F3D0] hover:border-[#059669]';
                 } else if (st.pct > 0) {
-                  cls = 'bg-[#EFF6FF] text-[#0052CC] border-[#0066FF]';
+                  cls = 'bg-[#EFF6FF]/60 text-[#0071E3] border-[#BFDBFE] hover:border-[#0071E3]';
                 }
                 return `
                   <button type="button" role="tab" aria-selected="${isAct}" data-pit-tab="${st.id}" title="${esc(st.code + ': ' + st.title)}"
-                    class="h-8 rounded-lg border-[1.5px] font-mono text-xs font-black cursor-pointer transition-transform active:scale-95 flex items-center justify-center ${cls}">
+                    class="h-8 rounded-lg border font-mono text-xs font-bold cursor-pointer transition-all active:scale-95 flex items-center justify-center ${cls}">
                     ${st.isDone ? `✓${idx + 1}` : `${idx + 1}`}
                   </button>
                 `;
               }).join('')}
             </div>
-          </div>
 
-          <!-- Checklist for the Zoomed STEP -->
-          <div class="pt-2 border-t border-[#E2D9CC] space-y-2">
+            <!-- Checklist for the Selected STEP -->
             <div class="space-y-1.5">
               ${cur.items.map((it) => `
                 <button type="button" data-pit-item="${it.key}"
-                  class="w-full text-left px-2.5 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 cursor-pointer transition-colors ${
+                  class="w-full text-left px-3 py-2.5 rounded-xl border text-[11.5px] font-medium flex items-center gap-2.5 cursor-pointer transition-colors ${
                     it.done
-                      ? 'bg-[#ECFDF5] border-[#10B981] text-[#065F46]'
-                      : 'bg-white hover:bg-[#FAF5EE] border-[#CBD5E1] text-[#1D2B45]'
+                      ? 'bg-[#ECFDF5] border-[#059669] text-[#065F46] font-semibold'
+                      : 'bg-white hover:bg-[#F5F5F7] border-[#1D1D1F]/25 hover:border-[#1D1D1F] text-[#1D1D1F]'
                   }">
-                  <span class="size-4 rounded border flex items-center justify-center text-[10px] font-black shrink-0 ${it.done ? 'bg-[#10B981] border-[#10B981] text-white' : 'border-[#94A3B8] bg-white'}">${it.done ? '✓' : ''}</span>
+                  <span class="size-4 rounded border flex items-center justify-center text-[10px] font-bold shrink-0 ${it.done ? 'bg-[#059669] border-[#059669] text-white' : 'border-[#1D1D1F]/40 bg-white'}">${it.done ? '✓' : ''}</span>
                   <span class="leading-snug">${esc(it.label)}</span>
                 </button>
               `).join('')}
             </div>
 
-            <!-- Single Clear Primary Action -->
-            <div class="flex items-center gap-1.5 pt-0.5">
+            <!-- Clean Primary Action Row -->
+            <div class="flex items-center gap-2 pt-0.5">
               <button type="button" id="btn-pit-complete-step"
-                class="flex-1 py-2 px-3 rounded-xl border-2 border-[#1D2B45] font-display text-xs font-extrabold cursor-pointer transition-colors ${
+                class="flex-1 h-9 px-3.5 rounded-full font-display text-xs font-semibold cursor-pointer transition-colors ${
                   cur.isDone
-                    ? 'bg-[#10B981] text-white'
-                    : 'bg-[#1D2B45] hover:bg-[#059669] text-white shadow-[2px_2px_0px_#F26B2A]'
+                    ? 'bg-[#059669] hover:bg-[#047857] text-white'
+                    : 'bg-[#0071E3] hover:bg-[#0062C4] text-white shadow-[0_2px_8px_rgba(0,113,227,0.22)]'
                 }">
                 ${cur.isDone ? `✓ ${cur.code} ครบ 100% แล้ว` : `✓ จบ ${cur.code} (100%)`}
               </button>
               ${nextStep ? `
                 <button type="button" id="btn-pit-next-step"
-                  class="px-2.5 py-2 rounded-xl border-[1.5px] border-[#1D2B45] bg-[#FAF5EE] hover:bg-white font-display text-[11px] font-extrabold text-[#1D2B45] cursor-pointer shrink-0">
+                  class="h-9 px-3 rounded-full border border-[#1D1D1F]/40 bg-white hover:bg-[#F5F5F7] hover:border-[#1D1D1F] font-display text-[11.5px] font-semibold text-[#1D1D1F] cursor-pointer shrink-0 transition-colors">
                   ขั้น ${curIdx + 2} →
                 </button>
               ` : ''}
             </div>
 
-            <button type="button" id="btn-toggle-pit-manual"
-              class="w-full py-2 px-3 rounded-xl border-2 border-[#1D2B45] flex items-center justify-between gap-2 cursor-pointer transition-all active:scale-[0.99] ${
-                showPitManualOverride
-                  ? 'bg-[#F26B2A] text-white shadow-[2px_2px_0px_#1D2B45]'
-                  : 'bg-[#FFF4EB] hover:bg-[#FFE8D6] text-[#C2410C] shadow-[2px_2px_0px_#F26B2A]'
-              }">
-              <span class="font-display text-xs font-black">🎯 ปรับเฉพาะฐาน ${esc(f.mark)} แยกเดี่ยว</span>
-              <span class="px-2 py-0.5 rounded-full pynn-mono-id text-[10px] font-black shrink-0 ${
-                showPitManualOverride ? 'bg-white text-[#C2410C]' : 'bg-[#F26B2A] text-white'
-              }">${ftgPct}% ${showPitManualOverride ? '▲' : '▼'}</span>
-            </button>
-          </div>
-        `;
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <button type="button" id="btn-pit-back-pick" class="font-display font-medium text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer">
+                ← ดูภาพรวมทั้ง 6 STEP
+              </button>
+              <button type="button" id="btn-pit-jump-rebar" class="font-display font-semibold text-[#0071E3] hover:underline cursor-pointer">
+                ลาก % เหล็กฐาน/ผนัง →
+              </button>
+            </div>
+          `;
+        }
 
+        panel.querySelector('#btn-pit-mode-step')?.addEventListener('click', () => {
+          showPitManualOverride = false;
+          renderPitStepsMenuInHud(fid);
+        });
+        panel.querySelector('#btn-pit-mode-indiv')?.addEventListener('click', () => {
+          showPitManualOverride = true;
+          renderSelectionStages(fid);
+        });
+        panel.querySelector('#btn-pit-jump-rebar')?.addEventListener('click', () => {
+          showPitManualOverride = true;
+          renderSelectionStages(fid);
+        });
         panel.querySelector('#btn-pit-back-pick')?.addEventListener('click', () => {
           showPitManualOverride = false;
           setCameraPreset('pit');
@@ -4177,13 +4552,6 @@
           zoomToPitStep(activePitStepTab);
           renderPitStepsMenuInHud(fid);
         });
-        panel.querySelector('#btn-toggle-pit-manual')?.addEventListener('click', () => {
-          showPitManualOverride = !showPitManualOverride;
-          renderPitStepsMenuInHud(fid);
-          if (showPitManualOverride) {
-            document.getElementById('sel-indiv-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        });
       }
 
       function renderSelectionStages(fid) {
@@ -4203,8 +4571,21 @@
         renderPitStepsMenuInHud(fid);
 
         grid.innerHTML = STAGE_META.map((st) => {
-          if (st.key === 'pedRebar' && !hasPed) {
-            return `<button type="button" disabled class="stage-chip-btn" title="ฐานนี้ไม่มีเหล็กตอม่อ"><span>—</span><span>ไม่มีตอม่อ</span></button>`;
+          if (st.key === 'pedRebar') {
+            if (!hasPed) {
+              return `<button type="button" disabled class="stage-chip-btn" title="ฐานนี้ไม่มีเหล็กตอม่อ"><span>—</span><span>ไม่มีตอม่อ</span></button>`;
+            }
+            const pedPct = getFootingPedRebarPct(rec);
+            const isPartial = pedPct > 0 && pedPct < 100;
+            const isToday = pedPct > 0 && rec.dates?.pedRebar === rDate;
+            const cls = isToday ? 'is-today' : (pedPct >= 100 ? 'is-done' : (isPartial ? 'is-partial' : ''));
+            const lbl = pedPct >= 100 ? '4.ตอม่อ 100%' : (isPartial ? `4.ตอม่อ ${pedPct}%` : st.short);
+            return `
+              <button type="button" data-sel-stage="pedRebar" class="stage-chip-btn ${cls}" title="กดเพื่อสลับ 0%/100% หรือลากแถบ % เหล็กเสา/Shear Wall ด้านล่าง">
+                <span>${pedPct >= 100 ? '✓' : (isPartial ? '◐' : '○')}</span>
+                <span>${lbl}</span>
+              </button>
+            `;
           }
           if (st.key === 'pileCut' && ps.total > 0) {
             const isPartial = ps.cut > 0 && !ps.allDone;
@@ -4252,104 +4633,185 @@
           });
         });
 
-        // Clean Flat Rebar % Milestone Slider (Zero nested boxes — editorial Swiss/Dalux layout)
+        // Apple / Swiss Precision % Rebar Sliders (1. เหล็กเสริมฐานราก + 2. เหล็กเสาตอม่อ / Shear Wall / ผนังบ่อ)
         const rebarBox = document.getElementById('sel-rebar-pct-box');
         if (rebarBox) {
           const rPct = getFootingRebarPct(rec);
           const rTotKg = Number(f.boq?.rebar_ftg_kg) || 0;
           const rDoneKg = +(rTotKg * (rPct / 100)).toFixed(1);
           const isRebToday = rPct > 0 && rec.dates?.rebar === rDate;
-          const phaseLbl = getRebarPhaseLabel(rPct);
-          const getFillColor = (p, todayFlag) => p >= 100 ? '#10B981' : (p === 50 ? '#F59E0B' : (todayFlag ? '#0066FF' : (p > 0 ? '#F59E0B' : '#CBD5E1')));
-          const fillHex = getFillColor(rPct, isRebToday);
-          const starCls = rPct === 50 ? 'is-exact' : (rPct > 50 ? 'is-reached' : 'is-idle');
-          const pctTextCls = rPct >= 100 ? 'text-emerald-700' : (rPct === 50 ? 'text-amber-600' : (isRebToday ? 'text-blue-600' : 'text-slate-700'));
 
-          rebarBox.innerHTML = `
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="font-display text-[11.5px] font-extrabold text-slate-800">เหล็กเสริมฐานราก</span>
-              <div class="flex items-baseline gap-1.5 pynn-mono-id">
-                <span id="sel-rebar-badge" class="text-[13px] font-black transition-colors ${pctTextCls}">${rPct}%</span>
-                <span id="sel-rebar-kg" class="text-[10px] text-slate-400 font-semibold">${rDoneKg.toLocaleString()} / ${rTotKg.toLocaleString()} กก.</span>
+          const pedPct = hasPed ? getFootingPedRebarPct(rec) : 0;
+          const pedTotKg = Number(f.boq?.rebar_ped_kg) || 0;
+          const pedDoneKg = +(pedTotKg * (pedPct / 100)).toFixed(1);
+          const isPedToday = pedPct > 0 && rec.dates?.pedRebar === rDate;
+          const pedLabel = getPedRebarLabel(f);
+
+          const getPrecisionFill = (p, todayFlag) => p >= 100 ? '#059669' : (todayFlag ? '#0071E3' : (p > 0 ? '#D97706' : '#1D1D1F'));
+          const getPrecisionText = (p, todayFlag) => p >= 100 ? 'text-[#059669]' : (todayFlag ? 'text-[#0071E3]' : (p > 0 ? 'text-[#D97706]' : 'text-[#1D1D1F]'));
+
+          const buildPrecisionSliderCard = ({ idPrefix, title, dotColor, pct, doneKg, totKg, todayFlag, phaseText, presets }) => {
+            const fillHex = getPrecisionFill(pct, todayFlag);
+            const pctCls = getPrecisionText(pct, todayFlag);
+            return `
+              <div class="bg-[#FAFAFC] border border-[#1D1D1F]/25 rounded-xl p-3 space-y-2">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${dotColor};"></span>
+                    <span class="font-display text-[11.5px] font-bold text-[#1D1D1F] truncate">${title}</span>
+                  </div>
+                  <div class="flex items-baseline gap-1.5 pynn-mono-id shrink-0">
+                    <span id="${idPrefix}-badge" class="text-[13.5px] font-extrabold transition-colors ${pctCls}">${pct}%</span>
+                    ${totKg > 0 ? `<span id="${idPrefix}-kg" class="text-[10px] text-[#6E6E73] font-medium">${doneKg.toLocaleString()} / ${totKg.toLocaleString()} กก.</span>` : ''}
+                  </div>
+                </div>
+
+                <!-- Precision Track with Subtle Architectural Ticks -->
+                <div class="relative pt-0.5 pb-1">
+                  <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full bg-[#E5E5EA] border border-black/[0.06] overflow-hidden pointer-events-none">
+                    <div id="${idPrefix}-fill" class="h-full rounded-full transition-[width,background-color] duration-75" style="width:${pct}%;background:${fillHex};"></div>
+                  </div>
+                  <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 flex justify-between px-[8px] pointer-events-none">
+                    <span class="w-px h-2 bg-[#1D1D1F]/20"></span>
+                    <span class="w-px h-2 bg-[#1D1D1F]/20"></span>
+                    <span class="w-px h-2.5 bg-[#1D1D1F]/40"></span>
+                    <span class="w-px h-2 bg-[#1D1D1F]/20"></span>
+                    <span class="w-px h-2 bg-[#1D1D1F]/20"></span>
+                  </div>
+                  <input id="${idPrefix}-slider" type="range" min="0" max="100" step="1" value="${pct}" class="rebar-pct-range" aria-label="${title}" />
+                </div>
+
+                <!-- Clean Swiss Quick-Snap Presets (Light-tinted active state, zero black blobs!) -->
+                <div class="flex items-center justify-between gap-1">
+                  ${presets.map((pv) => {
+                    const isHit = pct === pv;
+                    const hitCls = pv >= 100
+                      ? 'bg-[#ECFDF5] text-[#059669] border border-[#059669] font-bold'
+                      : (pv > 0
+                        ? 'bg-[#EFF6FF] text-[#0071E3] border border-[#0071E3] font-bold'
+                        : 'bg-[#F5F5F7] text-[#1D1D1F] border border-[#1D1D1F]/45 font-bold');
+                    return `<button type="button" data-${idPrefix}-preset="${pv}" class="h-5 px-2 rounded-full pynn-mono-id text-[10px] cursor-pointer transition-all ${
+                      isHit
+                        ? hitCls
+                        : 'bg-white text-[#6E6E73] border border-[#E5E5EA] hover:border-[#1D1D1F]/45 hover:text-[#1D1D1F] font-medium'
+                    }">${pv}%</button>`;
+                  }).join('')}
+                </div>
+
+                <div id="${idPrefix}-phase" class="text-[10.5px] font-medium truncate ${pct >= 100 ? 'text-[#059669]' : 'text-[#6E6E73]'}">
+                  ${phaseText}
+                </div>
               </div>
-            </div>
-
-            <!-- Full-width Clean Track + ★ 50% Bottom-Mat Milestone Pin -->
-            <div class="relative py-0.5">
-              <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-2 rounded-full bg-slate-200/90 overflow-hidden pointer-events-none">
-                <div id="sel-rebar-fill" class="h-full rounded-full transition-[width,background-color] duration-75" style="width:${rPct}%;background:${fillHex};"></div>
-              </div>
-              <div id="sel-rebar-star" class="rebar-star-pin ${starCls}" title="★ 50% = เหล็กล่างครบ 100% (2 แกน X+Y)">★</div>
-              <input id="sel-rebar-slider" type="range" min="0" max="100" step="1" value="${rPct}" class="rebar-pct-range" aria-label="เปอร์เซ็นต์เหล็กเสริมฐานราก" />
-            </div>
-
-            <!-- Clean Typographic Scale (Clickable Snap Labels — No Boxy Button Grid) -->
-            <div class="flex items-center justify-between text-[10px] font-display">
-              <button type="button" data-rebar-preset="0" class="pynn-mono-id font-bold text-slate-400 hover:text-slate-800 cursor-pointer transition-colors">0%</button>
-              <button type="button" data-rebar-preset="50" class="font-extrabold cursor-pointer transition-colors ${rPct === 50 ? 'text-amber-600' : 'text-amber-700/80 hover:text-amber-600'}">★ เหล็กล่าง 2 แกน (50%)</button>
-              <button type="button" data-rebar-preset="100" class="pynn-mono-id font-bold ${rPct >= 100 ? 'text-emerald-600' : 'text-slate-400 hover:text-emerald-700'} cursor-pointer transition-colors">100%</button>
-            </div>
-
-            <div id="sel-rebar-phase" class="text-[10.5px] font-semibold truncate ${rPct >= 100 ? 'text-emerald-700' : (rPct === 50 ? 'text-amber-700' : 'text-slate-500')}">
-              ${rPct === 50 ? '★ ' : ''}${phaseLbl}
-            </div>
-          `;
-
-          const updateLiveSliderUI = (v) => {
-            const doneKgLive = +(rTotKg * (v / 100)).toFixed(1);
-            const fillEl = rebarBox.querySelector('#sel-rebar-fill');
-            const bdgEl = rebarBox.querySelector('#sel-rebar-badge');
-            const kgEl = rebarBox.querySelector('#sel-rebar-kg');
-            const phEl = rebarBox.querySelector('#sel-rebar-phase');
-            const starEl = rebarBox.querySelector('#sel-rebar-star');
-            if (fillEl) {
-              fillEl.style.width = `${v}%`;
-              fillEl.style.background = getFillColor(v, true);
-            }
-            if (bdgEl) {
-              bdgEl.textContent = `${v}%`;
-              bdgEl.className = `text-[13px] font-black transition-colors ${v >= 100 ? 'text-emerald-700' : (v === 50 ? 'text-amber-600' : (v > 0 ? 'text-blue-600' : 'text-slate-700'))}`;
-            }
-            if (kgEl) kgEl.textContent = `${doneKgLive.toLocaleString()} / ${rTotKg.toLocaleString()} กก.`;
-            if (phEl) {
-              phEl.textContent = (v === 50 ? '★ ' : '') + getRebarPhaseLabel(v);
-              phEl.className = `text-[10.5px] font-semibold truncate ${v >= 100 ? 'text-emerald-700' : (v === 50 ? 'text-amber-700' : 'text-slate-500')}`;
-            }
-            if (starEl) {
-              starEl.className = `rebar-star-pin ${v === 50 ? 'is-exact' : (v > 50 ? 'is-reached' : 'is-idle')}`;
-            }
-            const pctNow = computeSingleFootingPct(f, ensureFtgRec(fid));
-            const pctBadgeNow = document.getElementById('sel-pct-badge');
-            if (pctBadgeNow) pctBadgeNow.textContent = `ฐานนี้ ${pctNow}%`;
+            `;
           };
 
-          const sliderEl = rebarBox.querySelector('#sel-rebar-slider');
-          sliderEl?.addEventListener('input', (e) => {
-            const v = snapRebarPct(e.target.value);
-            if (Number(e.target.value) !== v) e.target.value = String(v);
-            setFootingRebarPct(fid, v);
-            updateLiveSliderUI(v);
-            applyVisualState();
-          });
-          sliderEl?.addEventListener('change', (e) => {
-            const v = snapRebarPct(e.target.value);
-            if (Number(e.target.value) !== v) e.target.value = String(v);
-            setFootingRebarPct(fid, v);
-            saveState();
-            renderSelectionStages(fid);
-            applyVisualState();
-            refreshAllUI();
-          });
-          rebarBox.querySelectorAll('[data-rebar-preset]').forEach((b) => {
-            b.addEventListener('click', () => {
-              const v = parseInt(b.dataset.rebarPreset, 10) || 0;
-              setFootingRebarPct(fid, v);
+          rebarBox.innerHTML =
+            buildPrecisionSliderCard({
+              idPrefix: 'sel-rebar',
+              title: 'เหล็กเสริมฐานราก',
+              dotColor: '#0071E3',
+              pct: rPct,
+              doneKg: rDoneKg,
+              totKg: rTotKg,
+              todayFlag: isRebToday,
+              phaseText: getRebarPhaseLabel(rPct),
+              presets: [0, 25, 50, 75, 100],
+            }) +
+            (hasPed
+              ? buildPrecisionSliderCard({
+                  idPrefix: 'sel-ped',
+                  title: pedLabel,
+                  dotColor: '#4F46E5',
+                  pct: pedPct,
+                  doneKg: pedDoneKg,
+                  totKg: pedTotKg,
+                  todayFlag: isPedToday,
+                  phaseText: getPedRebarPhaseLabel(pedPct, f),
+                  presets: [0, 25, 50, 75, 100],
+                })
+              : '');
+
+          const bindPrecisionSlider = ({ idPrefix, totKg, setFn, getPhaseFn }) => {
+            const updateLive = (v) => {
+              const doneKgLive = +(totKg * (v / 100)).toFixed(1);
+              const fillEl = rebarBox.querySelector(`#${idPrefix}-fill`);
+              const bdgEl = rebarBox.querySelector(`#${idPrefix}-badge`);
+              const kgEl = rebarBox.querySelector(`#${idPrefix}-kg`);
+              const phEl = rebarBox.querySelector(`#${idPrefix}-phase`);
+              if (fillEl) {
+                fillEl.style.width = `${v}%`;
+                fillEl.style.background = getPrecisionFill(v, true);
+              }
+              if (bdgEl) {
+                bdgEl.textContent = `${v}%`;
+                bdgEl.className = `text-[13.5px] font-extrabold transition-colors ${getPrecisionText(v, true)}`;
+              }
+              if (kgEl) kgEl.textContent = `${doneKgLive.toLocaleString()} / ${totKg.toLocaleString()} กก.`;
+              if (phEl) {
+                phEl.textContent = getPhaseFn(v);
+                phEl.className = `text-[10.5px] font-medium truncate ${v >= 100 ? 'text-[#059669]' : 'text-[#6E6E73]'}`;
+              }
+              rebarBox.querySelectorAll(`[data-${idPrefix}-preset]`).forEach((pb) => {
+                const pv = parseInt(pb.getAttribute(`data-${idPrefix}-preset`), 10);
+                const hitCls = pv >= 100
+                  ? 'bg-[#ECFDF5] text-[#059669] border border-[#059669] font-bold'
+                  : (pv > 0
+                    ? 'bg-[#EFF6FF] text-[#0071E3] border border-[#0071E3] font-bold'
+                    : 'bg-[#F5F5F7] text-[#1D1D1F] border border-[#1D1D1F]/45 font-bold');
+                pb.className = `h-5 px-2 rounded-full pynn-mono-id text-[10px] cursor-pointer transition-all ${
+                  pv === v
+                    ? hitCls
+                    : 'bg-white text-[#6E6E73] border border-[#E5E5EA] hover:border-[#1D1D1F]/45 hover:text-[#1D1D1F] font-medium'
+                }`;
+              });
+              const pctNow = computeSingleFootingPct(f, ensureFtgRec(fid));
+              const pctBadgeNow = document.getElementById('sel-pct-badge');
+              if (pctBadgeNow) pctBadgeNow.textContent = `ฐานนี้ ${pctNow}%`;
+            };
+
+            const sliderEl = rebarBox.querySelector(`#${idPrefix}-slider`);
+            sliderEl?.addEventListener('input', (e) => {
+              const v = snapRebarPct(e.target.value);
+              if (Number(e.target.value) !== v) e.target.value = String(v);
+              setFn(fid, v);
+              updateLive(v);
+              applyVisualState();
+            });
+            sliderEl?.addEventListener('change', (e) => {
+              const v = snapRebarPct(e.target.value);
+              if (Number(e.target.value) !== v) e.target.value = String(v);
+              setFn(fid, v);
               saveState();
               renderSelectionStages(fid);
               applyVisualState();
               refreshAllUI();
             });
+            rebarBox.querySelectorAll(`[data-${idPrefix}-preset]`).forEach((b) => {
+              b.addEventListener('click', () => {
+                const v = parseInt(b.getAttribute(`data-${idPrefix}-preset`), 10) || 0;
+                setFn(fid, v);
+                saveState();
+                renderSelectionStages(fid);
+                applyVisualState();
+                refreshAllUI();
+              });
+            });
+          };
+
+          bindPrecisionSlider({
+            idPrefix: 'sel-rebar',
+            totKg: rTotKg,
+            setFn: setFootingRebarPct,
+            getPhaseFn: (v) => getRebarPhaseLabel(v),
           });
+          if (hasPed) {
+            bindPrecisionSlider({
+              idPrefix: 'sel-ped',
+              totKg: pedTotKg,
+              setFn: setFootingPedRebarPct,
+              getPhaseFn: (v) => getPedRebarPhaseLabel(v, f),
+            });
+          }
         }
 
         // Interactive Proportional 2D Pile Layout Mini-Map (exact physical X/Z positions + live 3D hover highlight!)
@@ -4610,9 +5072,9 @@
               </div>
             </div>
           ` : `
-            <div class="bg-white border-[1.5px] border-[#1D2B45] rounded-2xl p-2.5 flex items-center justify-between gap-2 text-[11px]">
-              <span class="font-bold text-[#1D2B45]">แสดง ${ftgs.length} ฐาน · รวมทั้งโครงการ <strong class="text-[#C2410C] pynn-mono-id">${stats.totals.overallPct}%</strong> (ตามปริมาณจริง)</span>
-              <button type="button" id="btn-batch-lean" class="px-2 py-0.5 rounded-full bg-[#E0F2FE] border border-[#1D2B45] text-[#0369A1] font-bold cursor-pointer hover:bg-[#BAE6FD] shrink-0">+ลีนหมวดนี้</button>
+            <div class="pb-2 mb-1 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-semibold text-slate-600">แสดง ${ftgs.length} ฐาน · รวม <strong class="text-slate-900 pynn-mono-id">${stats.totals.overallPct}%</strong></span>
+              <button type="button" id="btn-batch-lean" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer transition-colors shrink-0">+ ลีนหมวดนี้</button>
             </div>
           `;
 
@@ -4623,21 +5085,21 @@
             const isSel = selectedFootingId === f.id;
 
             return `
-              <div data-ftg-card="${f.id}" class="bg-white border-2 ${isSel ? 'border-[#0066FF] shadow-[3px_3px_0px_#0066FF]' : 'border-[#1D2B45] shadow-[2.5px_2.5px_0px_#1D2B45]'} rounded-2xl p-3 space-y-2 transition-all">
+              <div data-ftg-card="${f.id}" class="py-3 px-1.5 border-b border-slate-200/80 space-y-2 transition-colors ${isSel ? 'bg-blue-50/55 -mx-1.5 px-3 rounded-xl border-blue-200' : ''}">
                 <div class="flex items-start justify-between gap-2">
                   <button type="button" data-focus-ftg="${f.id}" class="text-left min-w-0 cursor-pointer group">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="font-display text-sm font-black text-[#1D2B45] group-hover:text-[#F26B2A]">${esc(f.mark)}</span>
-                      <span class="px-2 py-0.2 rounded-full bg-[#FAF5EE] border border-[#1D2B45]/30 pynn-mono-id text-[10px] font-bold text-[#3E4B69]">Grid ${esc(f.grid)}</span>
-                      ${f.zone === 'pit' ? '<span class="px-1.5 py-0.2 rounded-full bg-[#E0F2FE] text-[#0369A1] text-[9.5px] font-extrabold">ในบ่อ SP</span>' : ''}
+                      <span class="font-display text-[13.5px] font-black text-slate-900 group-hover:text-blue-600 transition-colors">${esc(f.mark)}</span>
+                      <span class="pynn-mono-id text-[10px] font-semibold text-slate-400">Grid ${esc(f.grid)}</span>
+                      ${f.zone === 'pit' ? '<span class="px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 text-[9px] font-bold">บ่อ SP</span>' : ''}
                     </div>
-                    <div class="pynn-mono-id text-[10px] text-[#475569] mt-0.5">
-                      คอนกรีต <strong>${f.boq.concrete_m3}</strong> ม³ · เหล็กฐาน <strong>${f.boq.rebar_ftg_kg}</strong> กก.${hasPed ? ` · ตอม่อ <strong>${f.boq.rebar_ped_kg}</strong> กก.` : ''} · แบบ <strong>${f.boq.formwork_m2}</strong> ตร.ม.
+                    <div class="pynn-mono-id text-[10px] text-slate-500 mt-0.5">
+                      เท ${f.boq.concrete_m3} ม³ · เหล็ก ${f.boq.rebar_ftg_kg} กก.${hasPed ? ` + ตอม่อ ${f.boq.rebar_ped_kg}` : ''} · แบบ ${f.boq.formwork_m2} ม²
                     </div>
                   </button>
                   <div class="text-right shrink-0">
-                    <span class="px-2 py-0.5 rounded-full ${pct === 100 ? 'bg-[#D1FAE5] text-[#065F46] border-[#10B981]' : (pct > 0 ? 'bg-[#EFF6FF] text-[#0052CC] border-[#0066FF]' : 'bg-[#FAF5EE] text-[#1D2B45] border-[#E2D9CC]')} border pynn-mono-id text-[10.5px] font-black inline-block">ฐานนี้ ${pct}%</span>
-                    <div class="pynn-mono-id text-[9px] text-[#64748B] mt-0.5">สัดส่วน ${f.project_weight_pct}%</div>
+                    <span class="pynn-mono-id text-[12px] font-black ${pct === 100 ? 'text-emerald-600' : (pct > 0 ? 'text-blue-600' : 'text-slate-400')}">${pct}%</span>
+                    <div class="pynn-mono-id text-[9px] text-slate-400">wt ${f.project_weight_pct}%</div>
                   </div>
                 </div>
 
@@ -5079,7 +5541,10 @@
           rapidSelectedIds.clear();
           document.getElementById('today-update-banner')?.classList.add('hidden');
         }
-        if (keep !== 'report') document.getElementById('ftg-report-dropdown')?.classList.add('hidden');
+        if (keep !== 'report') {
+          if (typeof setReportDropdownOpen === 'function') setReportDropdownOpen(false);
+          else document.getElementById('ftg-report-dropdown')?.classList.add('hidden');
+        }
         if (keep !== 'layers') {
           document.getElementById('left-tool-body')?.classList.add('hidden');
           document.getElementById('btn-toggle-left-dock')?.setAttribute('aria-expanded', 'false');
@@ -5252,12 +5717,62 @@
       const btnLeftDock = document.getElementById('btn-toggle-left-dock');
       const leftToolBody = document.getElementById('left-tool-body');
       const icoLeftChev = document.getElementById('ico-left-dock-chev');
+      // =========================================================================
+      // MICROSOFT WORD / EXCEL RIBBON CONTROLLER (Switch Tabs + Collapse/Expand)
+      // =========================================================================
+      let activeRibbonTab = 'home';
+      let isRibbonCollapsed = false;
+
+      function syncRibbonUI() {
+        document.querySelectorAll('[data-ribbon-tab]').forEach((btn) => {
+          const isAct = btn.dataset.ribbonTab === activeRibbonTab && !isRibbonCollapsed;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-selected', String(isAct));
+        });
+        document.querySelectorAll('[data-ribbon-panel]').forEach((panel) => {
+          const isMatch = panel.dataset.ribbonPanel === activeRibbonTab;
+          panel.classList.toggle('hidden', !isMatch);
+          panel.classList.toggle('is-collapsed', isRibbonCollapsed);
+        });
+        const btnCol = document.getElementById('btn-ribbon-collapse');
+        const icoCol = document.getElementById('ico-ribbon-collapse');
+        const lblCol = document.getElementById('lbl-ribbon-collapse');
+        if (btnCol) btnCol.setAttribute('aria-expanded', String(!isRibbonCollapsed));
+        if (icoCol) icoCol.style.transform = isRibbonCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (lblCol) lblCol.textContent = isRibbonCollapsed ? 'ขยายเครื่องมือ' : 'ย่อเครื่องมือ';
+        if (typeof setReportDropdownOpen === 'function') setReportDropdownOpen(false);
+        // Resize 3D WebGL viewport smoothly to fill freed/updated height
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+      }
+
+      document.querySelectorAll('[data-ribbon-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.ribbonTab;
+          if (isRibbonCollapsed) {
+            isRibbonCollapsed = false;
+            activeRibbonTab = tab;
+          } else if (activeRibbonTab === tab) {
+            isRibbonCollapsed = true;
+          } else {
+            activeRibbonTab = tab;
+          }
+          syncRibbonUI();
+        });
+        btn.addEventListener('dblclick', () => {
+          isRibbonCollapsed = !isRibbonCollapsed;
+          syncRibbonUI();
+        });
+      });
+
+      document.getElementById('btn-ribbon-collapse')?.addEventListener('click', () => {
+        isRibbonCollapsed = !isRibbonCollapsed;
+        syncRibbonUI();
+      });
+
       btnLeftDock?.addEventListener('click', () => {
-        const willOpen = leftToolBody.classList.contains('hidden');
-        if (willOpen) closeOtherTopPanels('layers');
-        const open = leftToolBody.classList.toggle('hidden') === false;
-        btnLeftDock.setAttribute('aria-expanded', String(open));
-        if (icoLeftChev) icoLeftChev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        isRibbonCollapsed = false;
+        activeRibbonTab = 'layers';
+        syncRibbonUI();
       });
 
       const bindLayerToggle = (id, key) => {
@@ -5343,29 +5858,62 @@
 
       const btnRepMenu = document.getElementById('btn-ftg-report-menu');
       const repDropdown = document.getElementById('ftg-report-dropdown');
+      const ribbonHomePanel = document.getElementById('ribbon-panel-home');
+
+      function positionReportDropdown() {
+        if (!btnRepMenu || !repDropdown || repDropdown.classList.contains('hidden')) return;
+        const rect = btnRepMenu.getBoundingClientRect();
+        const menuWidth = repDropdown.offsetWidth || Math.min(356, window.innerWidth - 16);
+        const menuHeight = repDropdown.offsetHeight || 220;
+        const alignRight = (rect.left + rect.width / 2) > (window.innerWidth / 2);
+        const preferredLeft = alignRight ? (rect.right - menuWidth) : rect.left;
+        const left = Math.max(8, Math.min(preferredLeft, window.innerWidth - menuWidth - 8));
+        const top = Math.max(8, Math.min(rect.bottom + 6, window.innerHeight - menuHeight - 8));
+        repDropdown.style.left = `${Math.round(left)}px`;
+        repDropdown.style.top = `${Math.round(top)}px`;
+      }
+
+      function setReportDropdownOpen(open) {
+        if (!repDropdown) return;
+        const isOpen = !!open;
+        repDropdown.classList.toggle('hidden', !isOpen);
+        btnRepMenu?.classList.toggle('is-active', isOpen);
+        btnRepMenu?.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) positionReportDropdown();
+      }
+
       btnRepMenu?.addEventListener('click', (e) => {
         e.stopPropagation();
         const willOpen = repDropdown?.classList.contains('hidden');
         if (willOpen) closeOtherTopPanels('report');
-        repDropdown?.classList.toggle('hidden');
+        setReportDropdownOpen(willOpen);
       });
       document.addEventListener('click', (e) => {
-        if (repDropdown && !repDropdown.contains(e.target) && e.target !== btnRepMenu) repDropdown.classList.add('hidden');
+        if (repDropdown && !repDropdown.classList.contains('hidden') && !repDropdown.contains(e.target) && !btnRepMenu?.contains(e.target)) {
+          setReportDropdownOpen(false);
+        }
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && repDropdown && !repDropdown.classList.contains('hidden')) {
+          setReportDropdownOpen(false);
+        }
+      });
+      window.addEventListener('resize', positionReportDropdown);
+      ribbonHomePanel?.addEventListener('scroll', positionReportDropdown, { passive: true });
 
       document.getElementById('btn-open-ftg-daily')?.addEventListener('click', () => {
-        repDropdown?.classList.add('hidden');
+        setReportDropdownOpen(false);
         window.openFootingReportStudio?.('daily');
       });
       document.getElementById('btn-drawer-open-report')?.addEventListener('click', () => {
         window.openFootingReportStudio?.('daily');
       });
       document.getElementById('btn-open-ftg-overview')?.addEventListener('click', () => {
-        repDropdown?.classList.add('hidden');
+        setReportDropdownOpen(false);
         window.openFootingReportStudio?.('summary');
       });
       document.getElementById('btn-copy-line-quick')?.addEventListener('click', async () => {
-        repDropdown?.classList.add('hidden');
+        setReportDropdownOpen(false);
         if (window.buildFootingLineMessage) {
           try {
             await navigator.clipboard.writeText(window.buildFootingLineMessage());
@@ -5557,6 +6105,8 @@
           } else {
             applyVisualState('status', { forceTopPlanOnly: true });
           }
+          resizeViewport();
+          requestAnimationFrame(resizeViewport);
         };
 
         const waitReady = () => {

@@ -1885,85 +1885,161 @@
           .replace(/<article class="sp-a4-page[^>]*>/, '<div class="px-4 py-4 sm:px-5 sm:py-5 text-[#1D2B45]">')
           .replace(/<\/article>\s*$/, '</div>');
 
+        const icoDoc = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+        const icoCopy = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+        const icoImg = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`;
+        const icoDl = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+        const icoCopySm = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+        const icoImgSm = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`;
+        const icoDlSm = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+        const icoChev = `<svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+        const icoClose = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+        const icoMsg = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>`;
+        const icoGrid = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>`;
+
         root.innerHTML = `
-          <div class="no-print shrink-0 bg-white border-b-2 border-[#1D2B45] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-[#ECFDF5] border-2 border-[#1D2B45] flex items-center justify-center text-sm">📊</div>
-              <div>
-                <div class="font-display text-xs sm:text-sm font-black text-[#1D2B45]">รายงานแคปส่ง LINE: หน้า 1 แปลน + Progress วันนี้ · หน้า 2 ตารางสรุป 21 ฐาน</div>
-                <div class="text-[11px] text-[#3E4B69] font-semibold">โครงการ ${esc(cfg.projectName)} · ประจำวันที่ ${esc(dateFull)} · รวมทั้งโครงการ ${s.totals.overallPct}%</div>
+          <!-- Full-Height Luxury Apple / Swiss Ribbon Shell (Identical proportions to footing.html) -->
+          <div class="no-print ribbon-shell shrink-0">
+            <!-- Top Strip: Title + Document Mode Switcher + Close -->
+            <div class="ribbon-tab-strip">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-7 h-7 rounded-lg bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
+                  ${icoDoc}
+                </div>
+                <span class="font-display text-[13.5px] font-bold tracking-[-0.02em] text-[#1D1D1F] truncate">รายงานแคปส่ง LINE</span>
+                <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-[#1D1D1F]/25 text-[11px] font-medium text-[#6E6E73] whitespace-nowrap">
+                  ${esc(cfg.projectName)} · ${esc(dateFull)}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-[#1D1D1F] text-[11px] font-mono font-bold text-[#1D1D1F] whitespace-nowrap">
+                  รวม ${s.totals.overallPct}%
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="hidden sm:inline-flex items-center bg-black/[0.04] p-0.5 rounded-full border border-[#1D1D1F]/25">
+                  <span class="px-3 py-1 rounded-full bg-[#1D1D1F] text-white font-display text-xs font-semibold">แคปส่ง LINE (2 หน้า)</span>
+                  <button id="ftg-switch-daily" type="button" class="px-3 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] font-display text-xs font-medium cursor-pointer transition-colors">
+                    Daily Report (5 หน้า)
+                  </button>
+                </div>
+                <button id="ftg-rep-close" type="button" aria-label="ปิดหน้ารายงาน" title="ปิดหน้ารายงาน" class="w-8 h-8 rounded-full hover:bg-black/[0.06] text-[#1D1D1F] flex items-center justify-center cursor-pointer transition-colors">
+                  ${icoClose}
+                </button>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5">
-              <div class="inline-flex rounded-full border-2 border-[#1D2B45] overflow-hidden bg-[#FAF5EE] text-[11px] font-bold">
-                <button id="ftg-rep-status" type="button" class="px-2.5 py-1 cursor-pointer ${reportViewMode === 'status' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">ขาวใส · สถานะ</button>
-                <button id="ftg-rep-skp" type="button" class="px-2.5 py-1 cursor-pointer border-l border-[#1D2B45] ${reportViewMode === 'sketchup' ? 'bg-[#1D2B45] text-white' : 'text-[#1D2B45]'}">สี SketchUp</button>
-              </div>
-              <!-- Copy Image Dropdown (Choose Page 1 or Page 2) -->
-              <div class="relative">
-                <button id="ftg-copy-menu-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-[2px_2px_0px_#1D2B45] cursor-pointer inline-flex items-center gap-1">
-                  <span>📋 ก๊อปปี้ภาพ</span><span class="text-[10px]">▾</span>
-                </button>
-                <div id="ftg-copy-dropdown" class="hidden absolute right-0 mt-1.5 w-60 bg-white border-2 border-[#1D2B45] rounded-2xl shadow-[4px_4px_0px_#1D2B45] p-1.5 z-50 space-y-1">
-                  <button type="button" data-copy-page="p1" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF6FF] font-display text-xs font-black text-[#1D2B45] cursor-pointer">
-                    📄 ก๊อปปี้หน้า 1 (แปลน + Progress วันนี้)
-                  </button>
-                  <button type="button" data-copy-page="p2" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF6FF] font-display text-xs font-black text-[#1D2B45] cursor-pointer">
-                    📊 ก๊อปปี้หน้า 2 (ตารางสรุป 21 ฐาน)
-                  </button>
+            <!-- Full-Height Ribbon Body with Balanced Groups -->
+            <div class="ribbon-body sp-toolbar-scroll">
+              <!-- Group 1: รูปแบบสีภาพ -->
+              <div class="ribbon-group">
+                <div class="ribbon-group-controls">
+                  <div class="flex flex-col gap-1 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20 min-w-[152px]">
+                    <button id="ftg-rep-status" type="button" class="sp-mode-pill-btn ${reportViewMode === 'status' ? 'is-active' : 'is-inactive'} w-full">
+                      <span class="size-2.5 rounded-full bg-[#0071E3] shrink-0"></span>
+                      <span>ขาวใส · สถานะงาน</span>
+                    </button>
+                    <button id="ftg-rep-skp" type="button" class="sp-mode-pill-btn ${reportViewMode === 'sketchup' ? 'is-active' : 'is-inactive'} w-full">
+                      <span class="size-2.5 rounded-full bg-[#D97706] shrink-0"></span>
+                      <span>สีวัสดุจริง 3D</span>
+                    </button>
+                  </div>
                 </div>
+                <div class="ribbon-group-label">รูปแบบสีภาพ</div>
               </div>
 
-              <!-- Unified PNG Export Dropdown (Choose Page 1, Page 2, or Both) -->
-              <div class="relative">
-                <button id="ftg-png-menu-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#F26B2A] text-white hover:bg-[#E05615] shadow-[2px_2px_0px_#1D2B45] cursor-pointer inline-flex items-center gap-1">
-                  <span>📸 ส่งออกภาพ PNG</span><span class="text-[10px]">▾</span>
-                </button>
-                <div id="ftg-png-dropdown" class="hidden absolute right-0 mt-1.5 w-60 bg-white border-2 border-[#1D2B45] rounded-2xl shadow-[4px_4px_0px_#1D2B45] p-1.5 z-50 space-y-1">
-                  <button type="button" data-png-page="p1" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#FFF4EB] font-display text-xs font-black text-[#1D2B45] cursor-pointer">
-                    📄 โหลด PNG หน้า 1 (แปลน + Progress วันนี้)
+              <!-- Group 2: แชร์ & ส่งออกภาพ -->
+              <div class="ribbon-group">
+                <div class="ribbon-group-controls">
+                  <button id="ftg-copy-menu-btn" type="button" class="ribbon-btn-lg min-w-[96px]" title="คัดลอกภาพลงคลิปบอร์ดเพื่อวางส่ง LINE">
+                    <span class="text-[#4F46E5]">${icoCopy}</span>
+                    <span class="inline-flex items-center gap-0.5">ก๊อปปี้ภาพ ${icoChev}</span>
                   </button>
-                  <button type="button" data-png-page="p2" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#FFF4EB] font-display text-xs font-black text-[#1D2B45] cursor-pointer">
-                    📊 โหลด PNG หน้า 2 (ตารางสรุป 21 ฐาน)
-                  </button>
-                  <button type="button" data-png-page="both" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#ECFDF5] border-t border-[#E2D9CC] font-display text-xs font-black text-[#059669] cursor-pointer">
-                    🖼️ โหลด PNG ครบทั้ง 2 หน้า
+                  <button id="ftg-png-menu-btn" type="button" class="ribbon-btn-lg min-w-[96px]" title="บันทึกเป็นไฟล์ภาพ PNG คุณภาพสูง">
+                    <span class="text-[#059669]">${icoImg}</span>
+                    <span class="inline-flex items-center gap-0.5">ส่งออก PNG ${icoChev}</span>
                   </button>
                 </div>
+                <div class="ribbon-group-label">ส่งออกภาพ LINE</div>
               </div>
 
-              <button id="ftg-sum-dl-pdf" type="button" class="px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#1D2B45] bg-[#10B981] text-white hover:bg-[#059669] shadow-[2px_2px_0px_#1D2B45] cursor-pointer">
-                ⬇️ โหลด PDF (2 หน้า)
-              </button>
-              <button id="ftg-switch-daily" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold border-2 border-[#1D2B45] bg-[#FEF3C7] text-[#92400E] cursor-pointer">
-                📄 เปิด Daily Report (5 หน้า)
-              </button>
-              <button id="ftg-rep-close" type="button" class="w-8 h-8 rounded-full border-2 border-[#1D2B45] bg-white hover:bg-rose-50 font-black text-sm cursor-pointer">✕</button>
+              <!-- Group 3: ส่งออกเอกสาร (Right-anchored) -->
+              <div class="ribbon-group ribbon-group-end">
+                <div class="ribbon-group-controls">
+                  <button id="ftg-sum-dl-pdf" type="button" class="ribbon-btn-lg is-primary min-w-[126px]" title="ดาวน์โหลดไฟล์ PDF ครบ 2 หน้า">
+                    ${icoDl}
+                    <span>ดาวน์โหลด PDF</span>
+                  </button>
+                </div>
+                <div class="ribbon-group-label">เอกสาร 2 หน้า</div>
+              </div>
             </div>
           </div>
 
-          <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#EFECE6]">
+          <!-- Floating Dropdowns (Outside .ribbon-body so never clipped!) -->
+          <div id="ftg-copy-dropdown" class="no-print hidden fixed w-64 bg-white border border-[#1D1D1F] rounded-2xl shadow-[0_14px_34px_-10px_rgba(0,0,0,0.18)] p-1.5 z-[95] space-y-0.5">
+            <div class="text-[10.5px] font-display font-semibold text-[#6E6E73] px-2.5 py-1 border-b border-[#1D1D1F]/15">คัดลอกลงคลิปบอร์ด (Ctrl+V ใน LINE)</div>
+            <button type="button" data-copy-page="p1" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-[#F5F5F7] flex items-center gap-2.5 font-display text-xs font-medium text-[#1D1D1F] cursor-pointer transition-colors">
+              <span class="w-7 h-7 rounded-lg bg-[#EFF6FF] text-[#0071E3] border border-[#BFDBFE] flex items-center justify-center shrink-0">${icoImgSm}</span>
+              <div class="min-w-0">
+                <div class="font-semibold text-[#1D1D1F] truncate">หน้า 1 · แปลน + Progress วันนี้</div>
+                <div class="text-[10.5px] text-[#6E6E73] truncate">ผัง Top View + 3D + สรุปฐานทำวันนี้</div>
+              </div>
+            </button>
+            <button type="button" data-copy-page="p2" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-[#F5F5F7] flex items-center gap-2.5 font-display text-xs font-medium text-[#1D1D1F] cursor-pointer transition-colors">
+              <span class="w-7 h-7 rounded-lg bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] flex items-center justify-center shrink-0">${icoGrid}</span>
+              <div class="min-w-0">
+                <div class="font-semibold text-[#1D1D1F] truncate">หน้า 2 · ตารางสรุป 21 ฐาน</div>
+                <div class="text-[10.5px] text-[#6E6E73] truncate">สถานะครบทุกฐาน F1–F20A</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="ftg-png-dropdown" class="no-print hidden fixed w-64 bg-white border border-[#1D1D1F] rounded-2xl shadow-[0_14px_34px_-10px_rgba(0,0,0,0.18)] p-1.5 z-[95] space-y-0.5">
+            <div class="text-[10.5px] font-display font-semibold text-[#6E6E73] px-2.5 py-1 border-b border-[#1D1D1F]/15">บันทึกเป็นไฟล์ภาพคุณภาพสูง</div>
+            <button type="button" data-png-page="p1" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-[#F5F5F7] flex items-center gap-2.5 font-display text-xs font-medium text-[#1D1D1F] cursor-pointer transition-colors">
+              <span class="w-7 h-7 rounded-lg bg-[#EFF6FF] text-[#0071E3] border border-[#BFDBFE] flex items-center justify-center shrink-0">${icoImgSm}</span>
+              <span class="truncate">โหลด PNG หน้า 1 (แปลน + 3D)</span>
+            </button>
+            <button type="button" data-png-page="p2" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-[#F5F5F7] flex items-center gap-2.5 font-display text-xs font-medium text-[#1D1D1F] cursor-pointer transition-colors">
+              <span class="w-7 h-7 rounded-lg bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] flex items-center justify-center shrink-0">${icoGrid}</span>
+              <span class="truncate">โหลด PNG หน้า 2 (ตาราง 21 ฐาน)</span>
+            </button>
+            <div class="border-t border-[#1D1D1F]/15 my-1"></div>
+            <button type="button" data-png-page="both" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-[#ECFDF5] flex items-center gap-2.5 font-display text-xs font-semibold text-[#059669] cursor-pointer transition-colors">
+              <span class="w-7 h-7 rounded-lg bg-[#059669] text-white flex items-center justify-center shrink-0">${icoDlSm}</span>
+              <span class="truncate">โหลด PNG ครบทั้ง 2 หน้า</span>
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F5F5F7]">
             <div class="max-w-[1440px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
               <div class="xl:col-span-8 space-y-5">
-                <div id="ftg-summary-capture-card" class="bg-white border-2 border-[#1D2B45] shadow-lg">
+                <div id="ftg-summary-capture-card" class="bg-white border border-[#1D1D1F] shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
                   ${summaryCardBodyHtml}
                 </div>
-                <div id="ftg-summary-table21-card" class="bg-white border-2 border-[#1D2B45] shadow-lg">
+                <div id="ftg-summary-table21-card" class="bg-white border border-[#1D1D1F] shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
                   ${table21CardBodyHtml}
                 </div>
               </div>
-              <aside class="no-print xl:col-span-4 bg-white border-2 border-[#1D2B45] rounded-2xl shadow-[4px_4px_0px_#1D2B45] p-4 space-y-3 sticky top-2">
-                <div class="flex items-center justify-between border-b-2 border-[#1D2B45] pb-2">
-                  <div>
-                    <div class="font-display text-sm font-black text-[#1D2B45]">💬 ข้อความรายงานส่ง LINE</div>
-                    <div class="text-[11px] text-[#3E4B69]">สรุปตามปริมาณจริง + รายชื่อฐานราก (F1–F20A)</div>
+              <aside class="no-print xl:col-span-4 bg-white border border-[#1D1D1F] rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden sticky top-2">
+                <div class="px-4 py-3 bg-[#FAFAFC] border-b border-[#1D1D1F] flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0">
+                      ${icoMsg}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-display text-[13px] font-semibold text-[#1D1D1F] truncate">ข้อความรายงานส่ง LINE</div>
+                      <div class="text-[11px] text-[#6E6E73] truncate">สรุปตามปริมาณจริง + รายชื่อฐานราก</div>
+                    </div>
                   </div>
-                  <button id="ftg-copy-line-txt" type="button" class="px-3 py-1.5 rounded-full border-2 border-[#1D2B45] bg-[#10B981] text-white text-xs font-extrabold shadow-[2px_2px_0px_#1D2B45] cursor-pointer">
-                    📋 คัดลอกข้อความ
+                  <button id="ftg-copy-line-txt" type="button" class="h-8 px-3.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-display text-xs font-semibold shadow-sm cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition-colors">
+                    ${icoCopySm}
+                    <span>คัดลอก</span>
                   </button>
                 </div>
-                <textarea id="ftg-line-ta" rows="34" class="w-full min-h-[580px] border-[1.5px] border-[#1D2B45] rounded-xl p-3.5 font-sans text-[13px] leading-relaxed text-[#1D2B45] bg-[#FAF5EE]/60 outline-none resize-y">${esc(lineText)}</textarea>
+                <div class="p-3.5">
+                  <textarea id="ftg-line-ta" rows="32" class="w-full min-h-[560px] border border-[#1D1D1F]/25 focus:border-[#1D1D1F] rounded-xl p-3.5 font-sans text-[13px] leading-relaxed text-[#1D1D1F] bg-[#FAFAFC] outline-none resize-y transition-colors">${esc(lineText)}</textarea>
+                </div>
               </aside>
             </div>
           </div>
@@ -2004,15 +2080,31 @@
 
         const copyDrop = root.querySelector('#ftg-copy-dropdown');
         const pngDrop  = root.querySelector('#ftg-png-dropdown');
-        root.querySelector('#ftg-copy-menu-btn').onclick = (e) => {
+        const positionFixedDrop = (btnEl, dropEl) => {
+          if (!btnEl || !dropEl) return;
+          const r = btnEl.getBoundingClientRect();
+          const dropW = 256;
+          const left = Math.max(8, Math.min(r.left, window.innerWidth - dropW - 8));
+          dropEl.style.top = `${Math.round(r.bottom + 8)}px`;
+          dropEl.style.left = `${Math.round(left)}px`;
+        };
+        const copyMenuBtn = root.querySelector('#ftg-copy-menu-btn');
+        const pngMenuBtn  = root.querySelector('#ftg-png-menu-btn');
+        copyMenuBtn.onclick = (e) => {
           e.stopPropagation();
           pngDrop?.classList.add('hidden');
-          copyDrop?.classList.toggle('hidden');
+          if (copyDrop) {
+            positionFixedDrop(copyMenuBtn, copyDrop);
+            copyDrop.classList.toggle('hidden');
+          }
         };
-        root.querySelector('#ftg-png-menu-btn').onclick = (e) => {
+        pngMenuBtn.onclick = (e) => {
           e.stopPropagation();
           copyDrop?.classList.add('hidden');
-          pngDrop?.classList.toggle('hidden');
+          if (pngDrop) {
+            positionFixedDrop(pngMenuBtn, pngDrop);
+            pngDrop.classList.toggle('hidden');
+          }
         };
         root.addEventListener('click', () => {
           copyDrop?.classList.add('hidden');
@@ -2069,12 +2161,21 @@
         return;
       }
 
-      // DAILY 5-PAGE MODE (Page 2 = Plan + Progress Today 3D + Worked Footings | Page 3 = Complete 21-Footing Summary Table)
+      // DAILY 5-PAGE MODE — Full-Height Apple / Swiss Ribbon (Matches footing.html!)
       const tabBtn = (id, label) => `
-        <button data-ftg-view="${id}" type="button" class="px-2.5 py-1 rounded text-[11px] font-extrabold border border-slate-900 cursor-pointer ${
-          activeView === id ? 'bg-[#0F172A] text-white' : 'bg-white text-slate-900 hover:bg-slate-100'
-        }">${label}</button>
+        <button data-ftg-view="${id}" type="button" class="ribbon-tab-btn ${activeView === id ? 'is-active' : ''}">${label}</button>
       `;
+
+      const icoDoc2 = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+      const icoRefresh = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`;
+      const icoUsers = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+      const icoPhotoAdd = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`;
+      const icoCam3d = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`;
+      const icoTrash = `<svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`;
+      const icoCopy2 = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+      const icoDl2 = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+      const icoPrint = `<svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>`;
+      const icoClose2 = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
 
       const pagesHtml =
         activeView === 'p1' ? renderPage1(s)
@@ -2085,76 +2186,165 @@
         : `${renderPage1(s)}<div class="h-5 no-print"></div>${renderPage2(s)}<div class="h-5 no-print"></div>${renderPage2B_All21(s)}<div class="h-5 no-print"></div>${renderPage3()}<div class="h-5 no-print"></div>${renderPage4()}`;
 
       root.innerHTML = `
-        <div class="no-print shrink-0 bg-white border-b-2 border-slate-900 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded bg-amber-100 border border-slate-900 flex items-center justify-center text-sm">📄</div>
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="px-1.5 py-0.5 bg-slate-900 text-white text-[9px] font-mono font-bold rounded">SANSIRI</span>
-                <span class="text-[10.5px] font-bold text-slate-600">${esc(cfg.projectName)}</span>
+        <!-- Full-Height Luxury Apple / Swiss Ribbon Shell (Identical proportions to footing.html!) -->
+        <div class="no-print ribbon-shell shrink-0">
+          <!-- Top Strip: Title + Ribbon Page Tabs + Mode Switcher + Close -->
+          <div class="ribbon-tab-strip">
+            <div class="flex items-center gap-2 min-w-0 h-full overflow-x-auto sp-toolbar-scroll">
+              <div class="flex items-center gap-2 pr-3 border-r border-[#1D1D1F]/25 shrink-0">
+                <div class="w-7 h-7 rounded-lg bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
+                  ${icoDoc2}
+                </div>
+                <span class="hidden md:inline font-display text-[13px] font-bold tracking-[-0.02em] text-[#1D1D1F] whitespace-nowrap">Daily Report (5 หน้า)</span>
               </div>
-              <div class="font-display text-xs sm:text-sm font-black text-slate-900">Daily Report &amp; รายงานผังแปลน + ตารางสรุป 21 ฐาน (PDF 5 หน้า)</div>
+
+              <div class="flex items-end gap-1 h-full pt-2 shrink-0">
+                ${tabBtn('all', 'ทั้งหมด (5 หน้า)')}
+                ${tabBtn('p1', '1. ประจำวัน')}
+                ${tabBtn('p2', '2. แปลน+3D')}
+                ${tabBtn('p2b', '3. ตาราง 21 ฐาน')}
+                ${tabBtn('p3', '4. ภาพถ่าย')}
+                ${tabBtn('p4', '5. Consult')}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="hidden sm:inline-flex items-center bg-black/[0.04] p-0.5 rounded-full border border-[#1D1D1F]/25">
+                <button id="ftg-rep-summary-mode" type="button" class="px-3 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] font-display text-xs font-medium cursor-pointer whitespace-nowrap transition-colors">
+                  แคปส่ง LINE (2 หน้า)
+                </button>
+                <span class="px-3 py-1 rounded-full bg-[#1D1D1F] text-white font-display text-xs font-semibold whitespace-nowrap">Daily Report (5 หน้า)</span>
+              </div>
+              <button id="ftg-rep-close" type="button" aria-label="ปิดหน้ารายงาน" title="ปิดหน้ารายงาน" class="w-8 h-8 rounded-full hover:bg-black/[0.06] text-[#1D1D1F] flex items-center justify-center cursor-pointer shrink-0 transition-colors">
+                ${icoClose2}
+              </button>
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 overflow-x-auto flex-nowrap">
-            <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded border border-slate-300">
-              ${tabBtn('all', 'ดูทั้งหมด (5 หน้า)')}
-              ${tabBtn('p1', '1. ประจำวัน')}
-              ${tabBtn('p2', '2. แปลน+3D')}
-              ${tabBtn('p2b', '3. ตาราง 21 ฐาน')}
-              ${tabBtn('p3', '4. ภาพถ่าย')}
-              ${tabBtn('p4', '5. Consult')}
+          <!-- Full-Height Unified Ribbon Body (All Page 1/4/5 & Export Tools in Balanced Groups — Zero Cramped 3rd Row!) -->
+          <div id="ftg-rep-subtoolbar" class="ribbon-body sp-toolbar-scroll">
+            <!-- Group 1: การแสดงผล & 3D -->
+            <div class="ribbon-group">
+              <div class="ribbon-group-controls">
+                <div class="flex flex-col gap-1 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20 min-w-[136px]">
+                  <button id="ftg-rep-status" type="button" class="sp-mode-pill-btn ${reportViewMode === 'status' ? 'is-active' : 'is-inactive'} w-full">
+                    <span class="size-2.5 rounded-full bg-[#0071E3] shrink-0"></span>
+                    <span>ขาวใส · สถานะ</span>
+                  </button>
+                  <button id="ftg-rep-skp" type="button" class="sp-mode-pill-btn ${reportViewMode === 'sketchup' ? 'is-active' : 'is-inactive'} w-full">
+                    <span class="size-2.5 rounded-full bg-[#D97706] shrink-0"></span>
+                    <span>สี SketchUp</span>
+                  </button>
+                </div>
+                <button id="ftg-rep-recapture" type="button" class="ribbon-btn-lg min-w-[82px]" title="อัปเดตภาพ 3D ล่าสุดลงรายงาน">
+                  <span class="text-[#0071E3]">${icoRefresh}</span>
+                  <span>อัปเดต 3D</span>
+                </button>
+              </div>
+              <div class="ribbon-group-label">การแสดงผล 3D</div>
             </div>
-            <div class="inline-flex rounded border border-slate-900 overflow-hidden bg-slate-50 text-[11px] font-bold">
-              <button id="ftg-rep-status" type="button" class="px-2 py-1 cursor-pointer whitespace-nowrap ${reportViewMode === 'status' ? 'bg-slate-900 text-white' : 'text-slate-900'}">ขาวใส·สถานะ</button>
-              <button id="ftg-rep-skp" type="button" class="px-2 py-1 border-l border-slate-900 cursor-pointer whitespace-nowrap ${reportViewMode === 'sketchup' ? 'bg-slate-900 text-white' : 'text-slate-900'}">สี SketchUp</button>
+
+            <!-- Group 2: หน้า 1 · ข้อมูลหน้างาน -->
+            <div class="ribbon-group">
+              <div class="ribbon-group-controls">
+                <button id="ftg-p1-manage-res" type="button" class="ribbon-btn-lg min-w-[92px]" title="จัดการจำนวนคน / เครื่องจักร / วัสดุ on-site หน้า 1">
+                  <span class="text-[#D97706]">${icoUsers}</span>
+                  <span>คน / เครื่องจักร</span>
+                </button>
+              </div>
+              <div class="ribbon-group-label">หน้า 1 · หน้างาน</div>
             </div>
-            <button id="ftg-rep-recapture" type="button" class="px-2 py-1 rounded text-[11px] font-bold border border-slate-900 bg-white hover:bg-amber-50 cursor-pointer whitespace-nowrap" title="อัปเดตภาพ 3D ล่าสุด">🔄 อัปเดต 3D</button>
-            <button id="ftg-rep-copy-line" type="button" class="px-2.5 py-1 rounded text-[11px] font-bold border border-slate-900 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer whitespace-nowrap">📋 LINE</button>
-            <button id="ftg-rep-summary-mode" type="button" class="px-2.5 py-1 rounded text-[11px] font-bold border border-slate-900 bg-sky-50 text-sky-900 cursor-pointer whitespace-nowrap">📸 แคปส่ง LINE</button>
-            <button id="ftg-rep-dl-pdf" type="button" class="px-3 py-1 rounded text-[11px] font-extrabold border border-slate-900 bg-[#10B981] text-white shadow-[1.5px_1.5px_0px_#0f172a] cursor-pointer whitespace-nowrap">⬇️ ดาวน์โหลด PDF</button>
-            <button id="ftg-rep-print" type="button" class="px-2.5 py-1 rounded text-[11px] font-extrabold border border-slate-900 bg-[#FEF3C7] text-[#92400E] cursor-pointer whitespace-nowrap">🖨️ พิมพ์</button>
-            <button id="ftg-rep-close" type="button" class="w-8 h-8 rounded border border-slate-900 bg-white hover:bg-rose-50 font-black text-sm cursor-pointer shrink-0">✕</button>
-          </div>
-        </div>
 
-        <div id="ftg-rep-subtoolbar" class="no-print shrink-0 bg-slate-50 border-b border-slate-300 px-3 sm:px-4 py-1.5 flex items-center gap-2 text-[11px] overflow-x-auto flex-nowrap">
-          <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 shrink-0">
-            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 1</span>
-            <button id="ftg-p1-manage-res" type="button" class="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-700 text-amber-950 font-bold cursor-pointer hover:bg-amber-100 whitespace-nowrap">
-              👥 จัดการคน / เครื่องจักร / วัสดุ
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 shrink-0">
-            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 3</span>
-            <label class="px-2.5 py-0.5 rounded bg-blue-50 border border-blue-700 text-blue-900 font-bold cursor-pointer hover:bg-blue-100 whitespace-nowrap">
-              📷 เพิ่มรูปถ่ายหน้างาน (หลายรูป)<input id="ftg-photo-bulk" type="file" accept="image/*" multiple class="hidden" />
-            </label>
-            <button id="ftg-cap-3d-p1" type="button" class="px-2 py-0.5 rounded bg-[#E0F2FE] border border-slate-900 text-[#0369A1] font-bold cursor-pointer whitespace-nowrap">📸 ดึงภาพ 3D ใส่ช่องที่ 1</button>
-            ${photos.some((p) => p.dataUrl) ? `<button id="ftg-photo-clear-all" type="button" class="px-2 py-0.5 rounded bg-white border border-rose-500 text-rose-600 font-bold cursor-pointer hover:bg-rose-50 whitespace-nowrap">ล้างรูปทั้งหมด</button>` : ''}
-          </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 4</span>
-            <div class="inline-flex rounded border border-slate-900 overflow-hidden bg-white font-bold">
-              <button id="ftg-cz-mode-table" type="button" class="px-2 py-0.5 cursor-pointer ${cfg.conzolMode !== 'image' ? 'bg-[#1f4e78] text-white' : 'text-slate-800 hover:bg-slate-100'}">📋 ตาราง Conzol</button>
-              <button id="ftg-cz-mode-image" type="button" class="px-2 py-0.5 border-l border-slate-900 cursor-pointer ${cfg.conzolMode === 'image' ? 'bg-[#1f4e78] text-white' : 'text-slate-800 hover:bg-slate-100'}">🖼️ รูปภาพ</button>
+            <!-- Group 3: หน้า 4 · ภาพถ่าย -->
+            <div class="ribbon-group">
+              <div class="ribbon-group-controls">
+                <label class="ribbon-btn-lg min-w-[82px]" title="เพิ่มรูปถ่ายหน้างานลงหน้า 4">
+                  <span class="text-[#4F46E5]">${icoPhotoAdd}</span>
+                  <span>เพิ่มรูปถ่าย</span>
+                  <input id="ftg-photo-bulk" type="file" accept="image/*" multiple class="hidden" />
+                </label>
+                <button id="ftg-cap-3d-p1" type="button" class="ribbon-btn-lg min-w-[82px]" title="ดึงภาพ 3D ปัจจุบันใส่ช่องที่ 1 หน้า 4">
+                  <span class="text-[#0071E3]">${icoCam3d}</span>
+                  <span>ดึงภาพ 3D</span>
+                </button>
+                ${photos.some((p) => p.dataUrl) ? `
+                  <button id="ftg-photo-clear-all" type="button" class="ribbon-btn-lg min-w-[70px] hover:border-rose-400" title="ล้างรูปถ่ายทั้งหมดหน้า 4">
+                    <span class="text-[#DC2626]">${icoTrash}</span>
+                    <span class="text-[#DC2626]">ล้างรูป</span>
+                  </button>
+                ` : ''}
+              </div>
+              <div class="ribbon-group-label">หน้า 4 · ภาพถ่าย</div>
             </div>
-            <button id="ftg-cz-add-row" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-400 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">+ เพิ่มแถว</button>
-            <button id="ftg-cz-add-group" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-400 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">+ เพิ่มหมวด</button>
-            <button id="ftg-cz-paste-excel" type="button" class="px-2.5 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer whitespace-nowrap">📊 วางจาก Excel</button>
-            <button id="ftg-cz-sync-supabase" type="button" class="px-2.5 py-0.5 rounded font-bold border border-sky-700 bg-sky-50 text-sky-900 hover:bg-sky-100 cursor-pointer whitespace-nowrap">☁️ ซิงค์ Supabase</button>
-            ${cfg.conzolMode === 'image' ? `
-              <label class="px-2.5 py-0.5 rounded font-bold border border-[#0066FF] bg-[#EFF6FF] text-[#0052CC] hover:bg-[#DBEAFE] cursor-pointer whitespace-nowrap">
-                📤 ${cfg.conzolImageUrl ? 'เปลี่ยนรูป' : 'อัปโหลดรูป'}
-                <input id="ftg-conzol-file-top" type="file" accept="image/*" class="hidden" />
-              </label>
-              <button id="ftg-conzol-paste-img" type="button" class="px-2 py-0.5 rounded font-bold border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer whitespace-nowrap">📋 วางรูป</button>
-              <button id="ftg-conzol-rotate-top" type="button" class="px-2 py-0.5 rounded font-bold border border-slate-900 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">🔄 หมุน 90°</button>
-              ${cfg.conzolImageUrl ? `<button id="ftg-conzol-del-top" type="button" class="px-2 py-0.5 rounded font-bold border border-rose-600 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer whitespace-nowrap">🗑️ ลบรูป</button>` : ''}
-            ` : ''}
+
+            <!-- Group 4: หน้า 5 · Consult / Conzol -->
+            <div class="ribbon-group">
+              <div class="ribbon-group-controls">
+                <div class="flex flex-col gap-1 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20 min-w-[118px]">
+                  <button id="ftg-cz-mode-table" type="button" class="sp-mode-pill-btn ${cfg.conzolMode !== 'image' ? 'is-active' : 'is-inactive'} w-full">
+                    <span>ตาราง Conzol</span>
+                  </button>
+                  <button id="ftg-cz-mode-image" type="button" class="sp-mode-pill-btn ${cfg.conzolMode === 'image' ? 'is-active' : 'is-inactive'} w-full">
+                    <span>รูปภาพ</span>
+                  </button>
+                </div>
+
+                ${cfg.conzolMode === 'image' ? `
+                  <div class="grid grid-cols-2 gap-1 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20">
+                    <label class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">
+                      <span class="w-2 h-2 rounded-full bg-[#0071E3] shrink-0"></span>
+                      <span>${cfg.conzolImageUrl ? 'เปลี่ยนรูป' : 'อัปโหลดรูป'}</span>
+                      <input id="ftg-conzol-file-top" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    <button id="ftg-conzol-paste-img" type="button" class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">
+                      <span class="w-2 h-2 rounded-full bg-[#059669] shrink-0"></span>
+                      <span>วางรูป</span>
+                    </button>
+                    <button id="ftg-conzol-rotate-top" type="button" class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">
+                      <span>หมุน 90°</span>
+                    </button>
+                    ${cfg.conzolImageUrl ? `
+                      <button id="ftg-conzol-del-top" type="button" class="ribbon-btn-sm bg-white border border-rose-300 text-[#DC2626] hover:bg-rose-50 justify-center">
+                        <span>ลบรูป</span>
+                      </button>
+                    ` : '<span></span>'}
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-2 gap-1 bg-[#F5F5F7] p-1 rounded-xl border border-[#1D1D1F]/20">
+                    <button id="ftg-cz-add-row" type="button" class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">+ เพิ่มแถว</button>
+                    <button id="ftg-cz-add-group" type="button" class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">+ เพิ่มหมวด</button>
+                    <button id="ftg-cz-paste-excel" type="button" class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">
+                      <span class="w-2 h-2 rounded-full bg-[#059669] shrink-0"></span>
+                      <span>วาง Excel</span>
+                    </button>
+                    <button id="ftg-cz-sync-supabase" type="button" class="ribbon-btn-sm bg-white border border-[#1D1D1F]/25 hover:border-[#1D1D1F] justify-center">
+                      <span class="w-2 h-2 rounded-full bg-[#0071E3] shrink-0"></span>
+                      <span>ซิงค์ Cloud</span>
+                    </button>
+                  </div>
+                `}
+              </div>
+              <div class="ribbon-group-label">หน้า 5 · Consult</div>
+            </div>
+
+            <!-- Group 5: พิมพ์ & ส่งออก (Right-anchored) -->
+            <div class="ribbon-group ribbon-group-end">
+              <div class="ribbon-group-controls">
+                <button id="ftg-rep-copy-line" type="button" class="ribbon-btn-lg min-w-[82px]" title="คัดลอกข้อความรายงานส่ง LINE">
+                  <span class="text-[#059669]">${icoCopy2}</span>
+                  <span>ข้อความ LINE</span>
+                </button>
+                <button id="ftg-rep-print" type="button" class="ribbon-btn-lg min-w-[68px]" title="สั่งพิมพ์เอกสาร 5 หน้า">
+                  <span class="text-[#1D1D1F]">${icoPrint}</span>
+                  <span>พิมพ์</span>
+                </button>
+                <button id="ftg-rep-dl-pdf" type="button" class="ribbon-btn-lg is-primary min-w-[108px]" title="ดาวน์โหลดไฟล์ PDF ครบ 5 หน้า">
+                  ${icoDl2}
+                  <span>โหลด PDF</span>
+                </button>
+              </div>
+              <div class="ribbon-group-label">ส่งออกรายงาน</div>
+            </div>
           </div>
         </div>
 
