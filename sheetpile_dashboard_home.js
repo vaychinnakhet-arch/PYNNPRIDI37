@@ -368,10 +368,18 @@
           totals.leanCnt++; totals.leanM2 += lM2;
           if (dts.lean === rDate) { totals.leanTodayCnt++; totals.leanTodayM2 += lM2; touchedToday = true; }
         }
-        if (rec.rebar) {
-          totals.rebarFtgCnt++; totals.rebarCnt++;
-          totals.rebarFtgKg += rFtgKg; totals.rebarKg += rFtgKg;
-          if (dts.rebar === rDate) { totals.rebarFtgTodayCnt++; totals.rebarFtgTodayKg += rFtgKg; touchedToday = true; }
+        const rPct = (typeof rec.rebarPct === 'number' && !Number.isNaN(rec.rebarPct))
+          ? Math.max(0, Math.min(100, Math.round(rec.rebarPct)))
+          : (rec.rebar ? 100 : 0);
+        if (rPct > 0) {
+          const rDoneKg = +(rFtgKg * (rPct / 100)).toFixed(1);
+          if (rPct >= 100) { totals.rebarFtgCnt++; totals.rebarCnt++; }
+          totals.rebarFtgKg += rDoneKg; totals.rebarKg += rDoneKg;
+          if (dts.rebar === rDate) {
+            if (rPct >= 100) totals.rebarFtgTodayCnt++;
+            totals.rebarFtgTodayKg += rDoneKg;
+            touchedToday = true;
+          }
         }
         const pedDone = hasPed && Boolean(rec.pedRebar || (rec.rebar && rec.concrete));
         if (pedDone) {
@@ -1440,8 +1448,8 @@
           const localParsed = localRaw ? JSON.parse(localRaw) : null;
           const localTs = localParsed?.updatedAt ? Date.parse(localParsed.updatedAt) : 0;
           const remoteTs = remoteFtg.updatedAt ? Date.parse(remoteFtg.updatedAt) : 0;
-          const hasRemoteFtg = Object.values(remoteFtg.footings || {}).some((r) => r && (r.lean || r.rebar || r.formwork || r.concrete));
-          const localFtgEmpty = !localParsed || !Object.values(localParsed.footings || {}).some((r) => r && (r.lean || r.rebar || r.formwork || r.concrete));
+          const hasRemoteFtg = Object.values(remoteFtg.footings || {}).some((r) => r && (r.lean || r.rebar || (r.rebarPct || 0) > 0 || r.formwork || r.concrete));
+          const localFtgEmpty = !localParsed || !Object.values(localParsed.footings || {}).some((r) => r && (r.lean || r.rebar || (r.rebarPct || 0) > 0 || r.formwork || r.concrete));
           if (!localParsed || (localFtgEmpty && hasRemoteFtg) || remoteTs > localTs) {
             localStorage.setItem(FTG_STORAGE_KEY, JSON.stringify(remoteFtg));
             renderFootingDashboard();
