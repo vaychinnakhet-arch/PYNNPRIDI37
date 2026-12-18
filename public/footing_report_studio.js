@@ -664,7 +664,10 @@
     ];
     if (t.leanCnt > 0) cumBullets.push(`• เทลีนทั้งโครงการ: ${t.leanPct}% (เสร็จ ${t.leanCnt} จาก 21 ฐาน · ${t.leanM2}/${t.leanTotalM2} ตร.ม.)`);
     if ((t.pileCutCnt || 0) > 0) cumBullets.push(`• ตัดหัวเข็มทั้งโครงการ: ${t.pileCutPct || 0}% (ตัดแล้ว ${t.pileCutCnt}/${t.pileCutTotal || 93} ต้น)`);
-    if ((t.rebarFtgCnt || 0) > 0) cumBullets.push(`• ลงเหล็กฟุตติ้งทั้งโครงการ: ${t.rebarFtgPct}% (เสร็จ ${t.rebarFtgCnt}/21 ฐาน · ${t.rebarFtgTon}/${t.rebarFtgTotalTon} ตัน)`);
+    if ((t.rebarFtgKg || 0) > 0 || (t.rebarFtgCnt || 0) > 0) {
+      const doneNote = (t.rebarFtgCnt || 0) > 0 ? `เสร็จครบ ${t.rebarFtgCnt}/21 ฐาน · ` : '';
+      cumBullets.push(`• ลงเหล็กฟุตติ้งทั้งโครงการ: ${t.rebarFtgPct}% (${doneNote}${t.rebarFtgTon}/${t.rebarFtgTotalTon} ตัน)`);
+    }
     if ((t.rebarPedCnt || 0) > 0) cumBullets.push(`• เหล็กเสาตอม่อทั้งโครงการ: ${t.rebarPedPct}% (เสร็จ ${t.rebarPedCnt}/${t.rebarPedTargetCnt || 17} ฐาน · ${t.rebarPedKg}/${t.rebarPedTotalKg} กก.)`);
     if (t.formCnt > 0) cumBullets.push(`• ตั้งไม้แบบทั้งโครงการ: ${t.formPct}% (เสร็จ ${t.formCnt}/21 ฐาน · ${t.formM2}/${t.formTotalM2} ตร.ม.)`);
     if (t.concCnt > 0 || t.concM3 > 0) cumBullets.push(`• เทคอนกรีตทั้งโครงการ: ${t.concPct}% (เสร็จ ${t.concCnt}/21 ฐาน · ${t.concM3}/${t.concTotalM3} ม³)`);
@@ -684,7 +687,10 @@
       if (pf.leanDone) doneList.push('เทลีน');
       if (pf.pileCutDone) doneList.push('ตัดเข็มครบ');
       else if ((pf.pileCutCount || 0) > 0) doneList.push(`ตัดเข็ม ${pf.pileCutCount}/${pf.pileCutTotal}`);
-      if (pf.rebarDone) doneList.push('ลงเหล็กฐาน');
+      if (pf.rebarDone) doneList.push('ลงเหล็กฐาน 100%');
+      else if ((pf.rebarPct || 0) > 0) {
+        doneList.push(pf.rebarPct === 50 ? 'เหล็กฐาน 50% (ตะแกรงล่าง 100%)' : `เหล็กฐาน ${pf.rebarPct}%`);
+      }
       if (pf.hasPedestal && pf.pedDone) doneList.push('เหล็กตอม่อ');
       if (pf.formDone) doneList.push('ไม้แบบ');
       if (pf.concDone) doneList.push('เทคอนกรีต');
@@ -766,6 +772,8 @@
     let studioMode = initialMode === 'summary' ? 'summary' : 'daily';
     let showLinePanel = true;
     let activeView = 'all';
+    let lastDrawnMode = null;
+    let lastDrawnView = null;
     let showResourceModal = false;
     let activeResourceTab = 'mgmt';
     refreshMultiViews(reportViewMode);
@@ -1207,6 +1215,29 @@
         return `<span class="font-bold ${isToday ? 'text-[#0066FF]' : 'text-[#059669]'}">✓ ${val}</span>`;
       };
 
+      const fmtRebarCell = (pf) => {
+        const pct = typeof pf.rebarPct === 'number' ? pf.rebarPct : (pf.rebarDone ? 100 : 0);
+        if (pct <= 0) return '';
+        const doneKg = pf.rebarDoneKg ?? +(pf.rebar_ftg_kg * (pct / 100)).toFixed(1);
+        const isToday = Boolean(pf.rebarToday);
+        if (pct >= 100) {
+          return `<span class="font-bold ${isToday ? 'text-[#0066FF]' : 'text-[#059669]'}">✓ ${pf.rebar_ftg_kg}</span>`;
+        }
+        const barCol = isToday ? '#0066FF' : '#D97706';
+        const txtCol = isToday ? 'text-[#0066FF]' : 'text-[#B45309]';
+        const subTag = pct === 50 ? 'ตะแกรงล่าง 100%' : (pct < 50 ? `ตะแกรงล่าง` : `ล่าง+บน`);
+        return `
+          <div class="inline-flex flex-col items-end leading-tight min-w-[66px]">
+            <span class="font-bold ${txtCol}">${doneKg} <span class="text-[7.5px]">(${pct}%)</span></span>
+            <div class="relative w-full h-[4px] bg-slate-200 rounded-full overflow-hidden my-[1.5px]">
+              <div style="width:${pct}%;background:${barCol};height:100%;"></div>
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#1D2B45;opacity:0.55;"></div>
+            </div>
+            <span class="text-[7px] font-sans font-bold text-[#92400E]">${subTag}</span>
+          </div>
+        `;
+      };
+
       // Build Active Footings Table (ONLY footings that have work started — kept compact on Page 2!)
       const renderActiveTableHtml = () => `
         <table class="w-full border-collapse border border-[#1D2B45] text-[8.6px] leading-snug">
@@ -1243,7 +1274,7 @@
                   <td class="border border-[#1D2B45] px-1 py-0.5 font-mono text-[#3E4B69]">${esc(pf.grid)}</td>
                   <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${fmtQtyCell(pf.leanDone, pf.lean_m2, pf.workedToday)}</td>
                   <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${pileCell}</td>
-                  <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${fmtQtyCell(pf.rebarDone, pf.rebar_ftg_kg, pf.workedToday)}</td>
+                  <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${fmtRebarCell(pf)}</td>
                   <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${pf.hasPedestal ? fmtQtyCell(pf.pedDone, pf.rebar_ped_kg, pf.workedToday) : ''}</td>
                   <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${fmtQtyCell(pf.formDone, pf.formwork_m2, pf.workedToday)}</td>
                   <td class="border border-[#1D2B45] px-1 py-0.5 text-right font-mono">${concCell}</td>
@@ -1288,14 +1319,22 @@
               <div class="flex flex-wrap gap-0.5">
                 ${stageMini(c.leanDone, 'ลีน')}
                 ${stageMini(c.pileCutDone, c.pileCutTotal > 0 && c.pileCutCount > 0 && !c.pileCutDone ? `ตัดเข็ม ${c.pileCutCount}/${c.pileCutTotal}` : 'ตัดเข็ม')}
-                ${stageMini(c.rebarDone, 'เหล็กฐาน')}
+                ${(() => {
+                  const rPct = typeof c.rebarPct === 'number' ? c.rebarPct : (c.rebarDone ? 100 : 0);
+                  if (rPct >= 100) return stageMini(true, 'เหล็กฐาน');
+                  if (rPct > 0) {
+                    const bCls = c.rebarToday ? 'bg-[#EFF6FF] border-[#0066FF] text-[#0052CC]' : 'bg-[#FEF3C7] border-[#D97706] text-[#92400E]';
+                    return `<span class="px-1.5 py-[1px] rounded border ${bCls} font-bold">เหล็กฐาน ${rPct}%${rPct === 50 ? ' ล่าง' : ''}</span>`;
+                  }
+                  return stageMini(false, 'เหล็กฐาน');
+                })()}
                 ${c.hasPedestal ? stageMini(c.pedDone, 'ตอม่อ') : ''}
                 ${stageMini(c.formDone, 'ไม้แบบ')}
                 ${stageMini(c.concDone, c.lift1Only && !c.concDone ? 'ชั้น 1' : 'เทคอนกรีต')}
                 ${c.stripDone ? stageMini(true, 'รื้อแบบ', true) : ''}
               </div>
               <div class="font-mono text-[7.6px] text-[#3E4B69] flex items-center justify-between pt-0.5">
-                <span class="truncate">เหล็ก ${(c.rebar_ftg_kg + c.rebar_ped_kg).toFixed(0)} กก. · คอนกรีต ${c.poured_m3}/${c.concrete_m3} ม³</span>
+                <span class="truncate">เหล็ก ${((c.rebarDoneKg ?? (c.rebarDone ? c.rebar_ftg_kg : 0)) + (c.hasPedestal && c.pedDone ? c.rebar_ped_kg : 0)).toFixed(0)}/${(c.rebar_ftg_kg + c.rebar_ped_kg).toFixed(0)} กก. · คอนกรีต ${c.poured_m3}/${c.concrete_m3} ม³</span>
                 <span class="font-bold text-[#C2410C] shrink-0">นน. ${c.projectWeightPct}%</span>
               </div>
             </div>
@@ -1496,7 +1535,17 @@
                       <td class="border border-[#1D2B45] px-1.5 py-1 font-mono text-[#3E4B69]">${esc(pf.grid)}</td>
                       <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${fmtDoneOnly(pf.leanDone, pf.lean_m2, pf.workedToday)}</td>
                       <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${pileCell}</td>
-                      <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${fmtDoneOnly(pf.rebarDone, pf.rebar_ftg_kg, pf.workedToday)}</td>
+                      <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${(() => {
+                        const pct = typeof pf.rebarPct === 'number' ? pf.rebarPct : (pf.rebarDone ? 100 : 0);
+                        if (pct <= 0) return '';
+                        const doneKg = pf.rebarDoneKg ?? +(pf.rebar_ftg_kg * (pct / 100)).toFixed(1);
+                        const isToday = Boolean(pf.rebarToday);
+                        if (pct >= 100) return `<span class="font-bold ${isToday ? 'text-[#0066FF]' : 'text-[#059669]'}">${pf.rebar_ftg_kg}</span>`;
+                        const barCol = isToday ? '#0066FF' : '#D97706';
+                        const txtCol = isToday ? 'text-[#0066FF]' : 'text-[#B45309]';
+                        const subTag = pct === 50 ? 'ตะแกรงล่าง 100%' : (pct < 50 ? 'ตะแกรงล่าง' : 'ล่าง+บน');
+                        return `<div class="inline-flex flex-col items-end leading-tight min-w-[70px]"><span class="font-bold ${txtCol}">${doneKg} <span class="text-[8px]">(${pct}%)</span></span><div class="relative w-full h-[4px] bg-slate-200 rounded-full overflow-hidden my-[1.5px]"><div style="width:${pct}%;background:${barCol};height:100%;"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#1D2B45;opacity:0.55;"></div></div><span class="text-[7.5px] font-sans font-bold text-[#92400E]">${subTag}</span></div>`;
+                      })()}</td>
                       <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${pf.hasPedestal ? fmtDoneOnly(pf.pedDone, pf.rebar_ped_kg, pf.workedToday) : ''}</td>
                       <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${fmtDoneOnly(pf.formDone, pf.formwork_m2, pf.workedToday)}</td>
                       <td class="border border-[#1D2B45] px-1.5 py-1 text-right font-mono">${concCell}</td>
@@ -1819,6 +1868,11 @@
     }
 
     function draw() {
+      const keepScroll = lastDrawnMode === studioMode && lastDrawnView === activeView;
+      const prevScrollTop = keepScroll ? (root.querySelector('.sp-print-scroll')?.scrollTop || 0) : 0;
+      const prevToolbarScrollLeft = keepScroll ? (root.querySelector('#ftg-rep-subtoolbar')?.scrollLeft || 0) : 0;
+      lastDrawnMode = studioMode;
+      lastDrawnView = activeView;
       const s = getStats();
       const dateFull = formatThaiDateFull(s.reportDate || cfg.date);
 
@@ -2065,7 +2119,7 @@
           </div>
         </div>
 
-        <div class="no-print shrink-0 bg-slate-50 border-b border-slate-300 px-3 sm:px-4 py-1.5 flex items-center gap-2 text-[11px] overflow-x-auto flex-nowrap">
+        <div id="ftg-rep-subtoolbar" class="no-print shrink-0 bg-slate-50 border-b border-slate-300 px-3 sm:px-4 py-1.5 flex items-center gap-2 text-[11px] overflow-x-auto flex-nowrap">
           <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 shrink-0">
             <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-bold">หน้า 1</span>
             <button id="ftg-p1-manage-res" type="button" class="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-700 text-amber-950 font-bold cursor-pointer hover:bg-amber-100 whitespace-nowrap">
@@ -2473,6 +2527,19 @@
         };
       });
       updateCloudSyncBadge();
+
+      // Preserve vertical & sub-toolbar scroll position across re-renders in the same view
+      const scroller = root.querySelector('.sp-print-scroll');
+      if (scroller && prevScrollTop > 0) {
+        scroller.scrollTop = prevScrollTop;
+        requestAnimationFrame(() => {
+          if (scroller) scroller.scrollTop = prevScrollTop;
+        });
+      }
+      const subToolbar = root.querySelector('#ftg-rep-subtoolbar');
+      if (subToolbar && prevToolbarScrollLeft > 0) {
+        subToolbar.scrollLeft = prevToolbarScrollLeft;
+      }
     }
 
     root.classList.remove('hidden');

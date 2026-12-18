@@ -18,7 +18,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="html-to-image.min.js?v=20261216"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script defer src="footing_report_studio.js?v=20261217_v9"></script>
+    <script defer src="footing_report_studio.js?v=20261217_v10"></script>
     <script type="importmap">
       {
         "imports": {
@@ -208,13 +208,14 @@
         z-index: 30;
         display: flex;
         flex-direction: column;
-        background: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(12px);
-        border: 2px solid #1D2B45;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1.5px solid rgba(29, 43, 69, 0.22);
         border-radius: 20px;
-        box-shadow: 5px 5px 0px #1D2B45;
+        box-shadow: 0 18px 44px -12px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
         transform: translateX(0);
-        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
       }
       .ftg-drawer.is-collapsed {
         transform: translateX(calc(100% + 24px));
@@ -231,53 +232,195 @@
         .ftg-drawer.is-collapsed { transform: translateY(calc(100% + 24px)); }
       }
 
+      /* Clean BIM Studio HUD surface polish */
+      #selection-hud, #sp-selection-hud {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1.5px solid rgba(29, 43, 69, 0.18) !important;
+        box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
+        border-radius: 20px !important;
+        font-variant-numeric: tabular-nums;
+      }
+      #selection-hud::-webkit-scrollbar, .ftg-drawer *::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      #selection-hud::-webkit-scrollbar-thumb, .ftg-drawer *::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.45);
+        border-radius: 999px;
+      }
+
       .stage-chip-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 3px;
-        min-height: 29px;
-        padding: 3px 4px;
-        border-radius: 9px;
-        border: 1.5px solid #CBD5E1;
+        min-height: 31px;
+        padding: 4px 6px;
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
         background: #F8FAFC;
         color: #475569;
         font-family: 'Prompt', sans-serif;
-        font-size: 10.2px;
+        font-size: 10.4px;
         font-weight: 700;
         cursor: pointer;
-        transition: all 130ms ease;
+        transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
         user-select: none;
       }
       .stage-chip-btn:hover:not(:disabled) {
-        border-color: #1D2B45;
-        background: #FAF5EE;
-        color: #1D2B45;
+        border-color: #94A3B8;
+        background: #FFFFFF;
+        color: #0F172A;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      }
+      .stage-chip-btn:active:not(:disabled) {
+        transform: scale(0.97);
       }
       .stage-chip-btn:disabled {
-        opacity: 0.38;
+        opacity: 0.36;
         cursor: not-allowed;
       }
       .stage-chip-btn.is-done {
-        border-color: #1D2B45;
-        background: #D1FAE5;
+        border-color: #10B981;
+        background: #ECFDF5;
         color: #065F46;
         font-weight: 800;
-        box-shadow: 1.5px 1.5px 0px #1D2B45;
+      }
+      .stage-chip-btn.is-partial {
+        border-color: #F59E0B;
+        background: #FFFBEB;
+        color: #92400E;
+        font-weight: 800;
       }
       .stage-chip-btn.is-today {
-        border-color: #1D2B45;
+        border-color: #0052CC;
         background: #0066FF;
         color: #FFFFFF;
         font-weight: 800;
-        box-shadow: 1.5px 1.5px 0px #1D2B45;
+        box-shadow: 0 3px 10px -2px rgba(0, 102, 255, 0.42);
       }
       .stage-chip-btn.is-remove-today {
-        border-color: #1D2B45;
+        border-color: #0891B2;
         background: #06B6D4;
         color: #FFFFFF;
         font-weight: 800;
-        box-shadow: 1.5px 1.5px 0px #1D2B45;
+        box-shadow: 0 3px 10px -2px rgba(6, 182, 212, 0.42);
+      }
+
+      /* World-Class Rebar Milestone Slider */
+      input[type="range"].rebar-pct-range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 28px;
+        background: transparent;
+        cursor: pointer;
+        margin: 0;
+        position: relative;
+        z-index: 3;
+      }
+      input[type="range"].rebar-pct-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        border: 2.5px solid #0F172A;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25), 0 0 0 3px rgba(255, 255, 255, 0.85);
+        cursor: grab;
+        transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 130ms ease, border-color 130ms ease;
+      }
+      input[type="range"].rebar-pct-range:hover::-webkit-slider-thumb {
+        transform: scale(1.1);
+        box-shadow: 0 3px 10px rgba(0, 102, 255, 0.28), 0 0 0 4px rgba(0, 102, 255, 0.14);
+      }
+      input[type="range"].rebar-pct-range::-webkit-slider-thumb:active {
+        cursor: grabbing;
+        transform: scale(1.18);
+        border-color: #0066FF;
+        box-shadow: 0 4px 12px rgba(0, 102, 255, 0.35), 0 0 0 5px rgba(0, 102, 255, 0.18);
+      }
+      input[type="range"].rebar-pct-range::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        border: 2.5px solid #0F172A;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+        cursor: grab;
+        transition: transform 130ms ease;
+      }
+      .rebar-star-pin {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        line-height: 1;
+        pointer-events: none;
+        z-index: 2;
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+      }
+      .rebar-star-pin.is-idle {
+        background: #FFFBEB;
+        color: #D97706;
+        border: 1.5px solid #F59E0B;
+        box-shadow: 0 1px 4px rgba(217, 119, 6, 0.2);
+      }
+      .rebar-star-pin.is-reached {
+        background: #F59E0B;
+        color: #FFFFFF;
+        border: 1.5px solid #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28), 0 2px 6px rgba(217, 119, 6, 0.4);
+      }
+      .rebar-star-pin.is-exact {
+        background: #F59E0B;
+        color: #FFFFFF;
+        border: 2px solid #FFFFFF;
+        transform: translate(-50%, -50%) scale(1.18);
+        box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.32), 0 3px 10px rgba(217, 119, 6, 0.5);
+      }
+      .rebar-axis-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 3px 5px;
+        border-radius: 8px;
+        font-family: 'Prompt', sans-serif;
+        font-size: 9.2px;
+        font-weight: 700;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #94A3B8;
+        transition: all 150ms ease;
+        white-space: nowrap;
+      }
+      .rebar-axis-pill.is-active {
+        border-color: #93C5FD;
+        background: #EFF6FF;
+        color: #1D4ED8;
+      }
+      .rebar-axis-pill.is-done-bot {
+        border-color: #F59E0B;
+        background: #FFFBEB;
+        color: #B45309;
+        font-weight: 800;
+      }
+      .rebar-axis-pill.is-done-all {
+        border-color: #10B981;
+        background: #ECFDF5;
+        color: #065F46;
+        font-weight: 800;
       }
 
       .ftg-3d-label {
@@ -659,21 +802,22 @@
             <!-- COMPACT 1-6 PIT STEPPER (Shown automatically for Pit Footings — clean flat layout, zero nested boxes!) -->
             <div id="sel-pit-steps-panel" class="hidden space-y-2.5"></div>
 
-            <!-- INDIVIDUAL FOOTING STAGES (Prominent orange-accented card for direct footing control) -->
-            <div id="sel-indiv-wrap" class="bg-[#FFF8F1] border-2 border-[#F26B2A] rounded-2xl p-2.5 shadow-[2.5px_2.5px_0px_#F26B2A] space-y-2">
+            <!-- INDIVIDUAL FOOTING STAGES (Flat, clean Swiss/Dalux Inspector — zero nested cards) -->
+            <div id="sel-indiv-wrap" class="pt-1 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span id="sel-indiv-heading" class="font-display text-xs font-black text-[#C2410C] leading-snug">🎯 กดอัปเดตฐานนี้ (เทเสร็จ = 100%)</span>
-                <button id="btn-sel-all4" type="button" class="px-2.5 py-1 rounded-full bg-[#10B981] hover:bg-[#059669] text-white border border-[#1D2B45] font-display text-[10px] font-extrabold shadow-[1.5px_1.5px_0px_#1D2B45] cursor-pointer shrink-0">✓ เทครบ 100%</button>
+                <span id="sel-indiv-heading" class="font-display text-[11.5px] font-extrabold text-slate-700 tracking-tight">อัปเดตขั้นตอนฐานนี้</span>
+                <button id="btn-sel-all4" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-display text-[10px] font-bold cursor-pointer transition-colors shrink-0">✓ เทครบ 100%</button>
               </div>
               <div id="sel-pit-ftg-switcher" class="hidden flex flex-wrap gap-1"></div>
               <div id="sel-stages-grid" class="grid grid-cols-3 gap-1.5"></div>
-              <div id="sel-pile-cut-box" class="hidden pt-2 border-t border-dashed border-[#F26B2A]/45 space-y-1.5"></div>
-              <div id="sel-f18a-lift-box" class="hidden pt-1.5 border-t border-dashed border-[#F26B2A]/40"></div>
+              <div id="sel-rebar-pct-box" class="pt-3 border-t border-slate-200/80 space-y-1.5"></div>
+              <div id="sel-pile-cut-box" class="hidden pt-3 border-t border-slate-200/80 space-y-1.5"></div>
+              <div id="sel-f18a-lift-box" class="hidden pt-2.5 border-t border-slate-200/80"></div>
             </div>
 
-            <div id="sel-boq-card" class="bg-[#FAF5EE] rounded-xl p-2 border border-[#E2D9CC] text-[10px] pynn-mono-id text-[#1D2B45] space-y-0.5">
+            <div id="sel-boq-card" class="pt-2.5 border-t border-slate-200/80 text-[10px] pynn-mono-id text-slate-500 space-y-0.5">
               <div id="sel-boq-line"></div>
-              <div id="sel-weight-line" class="text-[#C2410C] font-bold"></div>
+              <div id="sel-weight-line" class="text-slate-700 font-semibold"></div>
             </div>
 
             <div class="flex items-center justify-between gap-2 text-[10.5px]">
@@ -1093,13 +1237,200 @@
         return { total, cut, today, allDone: cut >= total, ratio: cut / total };
       }
 
+      function getFootingRebarPct(rec) {
+        if (!rec) return 0;
+        if (typeof rec.rebarPct === 'number' && !Number.isNaN(rec.rebarPct)) {
+          return Math.max(0, Math.min(100, Math.round(rec.rebarPct)));
+        }
+        return rec.rebar ? 100 : 0;
+      }
+
+      function getRebarPhaseLabel(pct) {
+        if (pct <= 0) return 'ยังไม่เริ่มผูกเหล็ก';
+        if (pct < 25) return `เหล็กล่าง แกน X · ${Math.round((pct / 25) * 100)}%`;
+        if (pct === 25) return 'เหล็กล่าง แกน X ครบ 100%';
+        if (pct < 50) return `เหล็กล่าง แกน X + แกน Y · ${Math.round(((pct - 25) / 25) * 100)}%`;
+        if (pct === 50) return 'เหล็กล่างครบ 100% (2 แกน X+Y)';
+        if (pct < 75) return `เหล็กล่าง 2 แกน + รัดรอบ/ตะแกรงครอบบน · ${Math.round(((pct - 50) / 50) * 100)}%`;
+        if (pct < 100) return `เหล็กล่าง 2 แกน + ตะแกรงครอบบน · ${Math.round(((pct - 50) / 50) * 100)}%`;
+        return 'ครบ 100% (เหล็กล่าง 2 แกน + ตะแกรงครอบบน)';
+      }
+
+      // Gentle magnetic snap around key milestones (★ 50% Bottom 2 Axes, 25%, 75%)
+      function snapRebarPct(rawVal) {
+        const v = Math.max(0, Math.min(100, Math.round(Number(rawVal) || 0)));
+        if (Math.abs(v - 50) <= 3) return 50;
+        if (Math.abs(v - 25) <= 2) return 25;
+        if (Math.abs(v - 75) <= 2) return 75;
+        return v;
+      }
+
+      // Split each FTG_REBAR mesh ONCE on load using vertex-weighted mean Y (relAvg) + vertical bounds (relMin/relMax)
+      // so bottom U-bars with upward hooks stay in Bottom Mat (0->50%), while side/stirrup bars & top-cap (ตะแกรงครอบบน)
+      // stay strictly in the 51->100% range — NEVER leaking into ★ 50% Bottom Mat (2 Axes X+Y)!
+      function prepareProgressiveRebarGeometry(mesh) {
+        try {
+          const geom = mesh?.geometry;
+          const pos = geom?.attributes?.position;
+          const idx = geom?.index;
+          if (!pos || !idx || idx.count < 9) return;
+          const vCount = pos.count;
+          const iArr = idx.array;
+          const iCount = idx.count;
+
+          const parent = new Int32Array(vCount);
+          for (let i = 0; i < vCount; i++) parent[i] = i;
+          const find = (x) => {
+            while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+            return x;
+          };
+          const union = (a, b) => {
+            const ra = find(a), rb = find(b);
+            if (ra !== rb) parent[ra] = rb;
+          };
+
+          for (let t = 0; t < iCount; t += 3) {
+            const a = iArr[t], b = iArr[t + 1], c = iArr[t + 2];
+            union(a, b);
+            union(b, c);
+          }
+
+          let meshMinY = Infinity, meshMaxY = -Infinity;
+          const comps = new Map();
+          for (let i = 0; i < vCount; i++) {
+            const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+            if (y < meshMinY) meshMinY = y;
+            if (y > meshMaxY) meshMaxY = y;
+            const r = find(i);
+            let c = comps.get(r);
+            if (!c) {
+              c = { minX: x, maxX: x, minY: y, maxY: y, minZ: z, maxZ: z, sumY: y, n: 1, tris: [] };
+              comps.set(r, c);
+            } else {
+              c.sumY += y;
+              c.n++;
+              if (x < c.minX) c.minX = x; if (x > c.maxX) c.maxX = x;
+              if (y < c.minY) c.minY = y; if (y > c.maxY) c.maxY = y;
+              if (z < c.minZ) c.minZ = z; if (z > c.maxZ) c.maxZ = z;
+            }
+          }
+
+          for (let t = 0; t < iCount; t += 3) {
+            const r = find(iArr[t]);
+            const c = comps.get(r);
+            if (c) c.tris.push(iArr[t], iArr[t + 1], iArr[t + 2]);
+          }
+
+          const spanY = (meshMaxY - meshMinY) || 1;
+          const botX = [], botZ = [], sideBars = [], topX = [], topZ = [];
+          comps.forEach((c) => {
+            if (!c.tris.length) return;
+            const dx = c.maxX - c.minX;
+            const dz = c.maxZ - c.minZ;
+            const relMin = (c.minY - meshMinY) / spanY;
+            const relMax = (c.maxY - meshMinY) / spanY;
+            const relAvg = ((c.sumY / c.n) - meshMinY) / spanY;
+            const alongX = dx >= dz;
+            c.sortKey = alongX ? (c.minZ + c.maxZ) * 0.5 : (c.minX + c.maxX) * 0.5;
+            c.avgY = c.sumY / c.n;
+
+            // Bottom Mat (2 Axes X+Y): anchored near bottom AND mean vertex height in lower half
+            if (relMin <= 0.22 && relAvg <= 0.48) {
+              if (alongX) botX.push(c); else botZ.push(c);
+            } else if (relMax >= 0.78 && relAvg > 0.48) {
+              // Top-Cap Mat (ตะแกรงครอบบน 2 แกน X+Y รวมถึงขาลง)
+              if (alongX) topX.push(c); else topZ.push(c);
+            } else {
+              // Side / Stirrup / Mid-cage bars (เหล็กรัดรอบด้านข้าง)
+              sideBars.push(c);
+            }
+          });
+
+          const byKey = (a, b) => a.sortKey - b.sortKey;
+          botX.sort(byKey);
+          botZ.sort(byKey);
+          sideBars.sort((a, b) => a.avgY - b.avgY);
+          topX.sort(byKey);
+          topZ.sort(byKey);
+
+          const ordered = new (iArr.constructor)(iCount);
+          let ptr = 0;
+          const pushGroup = (grp) => {
+            for (let g = 0; g < grp.length; g++) {
+              const tr = grp[g].tris;
+              for (let k = 0; k < tr.length; k++) ordered[ptr++] = tr[k];
+            }
+            return ptr;
+          };
+
+          const botXEnd = pushGroup(botX);
+          const botEnd  = pushGroup(botZ);
+          const sideEnd = pushGroup(sideBars);
+          const topXEnd = pushGroup(topX);
+          const total   = pushGroup(topZ);
+
+          geom.setIndex(new THREE.BufferAttribute(ordered, 1));
+          geom.index.needsUpdate = true;
+          mesh.userData.rebarRanges = { botXEnd, botEnd, sideEnd, topXEnd, total };
+        } catch (err) {
+          console.warn('Progressive rebar split skipped:', err);
+        }
+      }
+
+      function computeRebarDrawCount(ranges, pct) {
+        if (!ranges || !ranges.total) return Infinity;
+        const p = Math.max(0, Math.min(100, Number(pct) || 0));
+        if (p <= 0) return 0;
+        if (p >= 100) return ranges.total;
+        const round3 = (n) => Math.max(0, Math.min(ranges.total, Math.floor(n / 3) * 3));
+        // 0% -> 25%: Bottom Mat Axis X
+        if (p <= 25) return round3((p / 25) * ranges.botXEnd);
+        // 25% -> 49%: Bottom Mat Axis X (full) + Axis Y progressive
+        if (p < 50)  return ranges.botXEnd + round3(((p - 25) / 25) * (ranges.botEnd - ranges.botXEnd));
+        // ★ 50%: EXACT 100% Bottom Mat (2 Axes X+Y) — zero side bars & zero top-cap!
+        if (p === 50) return ranges.botEnd;
+        // 51% -> 100%: Side/Stirrup bars + Top-Cap Mat (ตะแกรงครอบบน 2 แกน X+Y)
+        const upperSpan = ranges.total - ranges.botEnd;
+        return ranges.botEnd + round3(((p - 50) / 50) * upperSpan);
+      }
+
+      function setFootingRebarPct(fid, rawPct, customDate) {
+        const f = getFootingMeta(fid);
+        if (!f) return;
+        const rec = ensureFtgRec(fid);
+        const dt = customDate || state.reportDate || todayIso();
+        const pct = Math.max(0, Math.min(100, Math.round(Number(rawPct) || 0)));
+        rec.rebarPct = pct;
+        rec.rebar = pct >= 100;
+        if (pct > 0) {
+          if (!rec.lean) {
+            rec.lean = true;
+            rec.dates.lean = dt;
+          }
+          rec.dates.rebar = dt;
+        } else {
+          delete rec.dates.rebar;
+          rec.pedRebar = false;
+          rec.formwork = false;
+          rec.concrete = false;
+          rec.lift1Only = false;
+          rec.stripForm = false;
+        }
+      }
+
       function ensureFtgRec(id) {
         if (!state.footings[id]) {
-          state.footings[id] = { lean: false, pileCut: false, cutPiles: {}, rebar: false, pedRebar: false, formwork: false, concrete: false, lift1Only: false, stripForm: false, dates: {} };
+          state.footings[id] = { lean: false, pileCut: false, cutPiles: {}, rebar: false, rebarPct: 0, pedRebar: false, formwork: false, concrete: false, lift1Only: false, stripForm: false, dates: {} };
         }
         const r = state.footings[id];
         if (!r.dates) r.dates = {};
         if (!r.cutPiles || typeof r.cutPiles !== 'object') r.cutPiles = {};
+        if (typeof r.rebarPct !== 'number' || Number.isNaN(r.rebarPct)) {
+          r.rebarPct = r.rebar ? 100 : 0;
+        } else {
+          r.rebarPct = Math.max(0, Math.min(100, Math.round(r.rebarPct)));
+          if (r.rebarPct >= 100) r.rebar = true;
+        }
         const f = getFootingMeta(id);
         if (r.concrete && footingHasPedestal(f) && r.pedRebar === undefined) {
           r.pedRebar = true;
@@ -1139,15 +1470,16 @@
         }
       }
 
-      // Compute single footing % (0..100%) — includes proportional 10% for per-pile cutting right after lean (10%)!
+      // Compute single footing % (0..100%) — includes proportional 10% for per-pile cutting & proportional rebar %!
       function computeSingleFootingPct(f, rec) {
         if (!f || !rec) return 0;
         const hasPed = footingHasPedestal(f);
         const ps = getFootingCutPileStats(f, rec);
+        const rPct = getFootingRebarPct(rec);
         let pct = 0;
         if (rec.lean)     pct += 10;
         pct += 10 * ps.ratio;
-        if (rec.rebar)    pct += hasPed ? 20 : 25;
+        pct += (hasPed ? 20 : 25) * (rPct / 100);
         if (hasPed && rec.pedRebar) pct += 10;
         if (rec.formwork) pct += 15;
         if (rec.concrete) pct += hasPed ? 35 : 40;
@@ -1158,7 +1490,7 @@
       function isFootingActive(rec) {
         if (!rec) return false;
         const hasCutPiles = rec.cutPiles && Object.keys(rec.cutPiles).length > 0;
-        return Boolean(rec.lean || rec.pileCut || hasCutPiles || rec.rebar || rec.pedRebar || rec.formwork || rec.concrete || rec.lift1Only || rec.stripForm);
+        return Boolean(rec.lean || rec.pileCut || hasCutPiles || getFootingRebarPct(rec) > 0 || rec.rebar || rec.pedRebar || rec.formwork || rec.concrete || rec.lift1Only || rec.stripForm);
       }
 
       function toggleFootingStage(fid, stageKey, forceVal, customDate) {
@@ -1196,6 +1528,7 @@
             ['lean', 'rebar', 'pedRebar', 'formwork'].forEach((k) => {
               if (!rec[k]) { rec[k] = true; rec.dates[k] = dt; }
             });
+            rec.rebarPct = 100;
             rec.dates.lift1Only = dt;
           } else {
             rec.concrete = false;
@@ -1216,6 +1549,12 @@
             const k = order[i];
             if (k === 'pileCut') {
               setAllPiles(true);
+            } else if (k === 'rebar') {
+              if (getFootingRebarPct(rec) < 100) {
+                rec.rebar = true;
+                rec.rebarPct = 100;
+                rec.dates.rebar = dt;
+              }
             } else if (!rec[k]) {
               rec[k] = true;
               rec.dates[k] = dt;
@@ -1228,6 +1567,10 @@
             const k = order[i];
             if (k === 'pileCut') {
               setAllPiles(false);
+            } else if (k === 'rebar') {
+              rec.rebar = false;
+              rec.rebarPct = 0;
+              delete rec.dates.rebar;
             } else {
               rec[k] = false;
             }
@@ -1522,13 +1865,28 @@
           if (ps.today > 0) {
             doneTodayStages.push(ps.total > 0 ? (ps.allDone ? `ตัดเข็ม (${ps.total} ต้น)` : `ตัดเข็ม (${ps.cut}/${ps.total} ต้น)`) : 'ตัดเข็ม');
           }
-          if (rec.rebar) {
-            totals.rebarFtgCnt++; totals.rebarFtgKg += rFtgKg;
-            totals.rebarCnt++; totals.rebarKg += rFtgKg; z.rebar++;
+          const rPct = getFootingRebarPct(rec);
+          const rFtgDoneKg = +(rFtgKg * (rPct / 100)).toFixed(1);
+          if (rPct > 0) {
+            totals.rebarFtgKg += rFtgDoneKg;
+            totals.rebarKg += rFtgDoneKg;
+            if (rPct >= 100) {
+              totals.rebarFtgCnt++;
+              totals.rebarCnt++;
+              z.rebar++;
+            }
             if (dts.rebar === rDate) {
-              totals.rebarFtgTodayCnt++; totals.rebarFtgTodayKg += rFtgKg;
-              totals.rebarTodayCnt++; totals.rebarTodayKg += rFtgKg;
-              doneTodayStages.push('เหล็กฐานราก');
+              totals.rebarFtgTodayKg += rFtgDoneKg;
+              totals.rebarTodayKg += rFtgDoneKg;
+              if (rPct >= 100) {
+                totals.rebarFtgTodayCnt++;
+                totals.rebarTodayCnt++;
+                doneTodayStages.push('เหล็กฐานราก 100%');
+              } else {
+                doneTodayStages.push(rPct === 50
+                  ? `เหล็กฐาน 50% (ตะแกรงล่าง 100% · ${rFtgDoneKg.toLocaleString()} กก.)`
+                  : `เหล็กฐาน ${rPct}% (${getRebarPhaseLabel(rPct)} · ${rFtgDoneKg.toLocaleString()} กก.)`);
+              }
             }
           }
           if (hasPed && rec.pedRebar) {
@@ -1594,7 +1952,11 @@
             pileCutCount: ps.cut,
             pileCutTotal: ps.total,
             pileCutTodayCount: ps.today,
-            rebarDone: Boolean(rec.rebar),
+            rebarDone: rPct >= 100,
+            rebarPct: rPct,
+            rebarDoneKg: rFtgDoneKg,
+            rebarToday: Boolean(rPct > 0 && dts.rebar === rDate),
+            rebarPhaseLabel: getRebarPhaseLabel(rPct),
             pedDone: hasPed ? Boolean(rec.pedRebar) : true,
             formDone: Boolean(rec.formwork),
             concDone: Boolean(rec.concrete),
@@ -1984,6 +2346,9 @@
                 spPickables.push(obj);
               }
 
+              if (cls.kind === 'ftg_rebar') {
+                prepareProgressiveRebarGeometry(obj);
+              }
               nodeMeshes.set(nm, obj);
             });
 
@@ -2062,8 +2427,9 @@
           // In Studio 3D Showcase mode (opts.studioShowcase), use rich BIM material for rebar/lean/formwork + X-Ray concrete!
           const useRich3D = Boolean(opts.studioShowcase) || mode === 'sketchup' || currentCamMode === 'active3d';
 
+          const rPct      = getFootingRebarPct(rec);
           const visLean   = layerVis.lean && (showFullDesign || Boolean(rec.lean));
-          const visReb    = layerVis.rebar && (showFullDesign || Boolean(rec.rebar));
+          const visReb    = layerVis.rebar && (showFullDesign || rPct > 0);
           const visPedReb = layerVis.pedRebar && hasPed && (showFullDesign || Boolean(rec.pedRebar));
           const visForm   = layerVis.formwork && !rec.stripForm && (showFullDesign || Boolean(rec.formwork));
           const hasConc   = Boolean(rec.concrete);
@@ -2090,10 +2456,20 @@
           if (mReb) {
             mReb.visible = visReb;
             if (visReb) {
+              const ranges = mReb.userData.rebarRanges;
+              if (ranges) {
+                const targetDraw = (showFullDesign || rPct >= 100)
+                  ? ranges.total
+                  : computeRebarDrawCount(ranges, rPct);
+                mReb.geometry.setDrawRange(0, targetDraw);
+              }
               if (!useRich3D && mode === 'status') {
                 mReb.material = mReb.userData.statusMat;
-                mReb.material.color.setHex(rec.rebar ? stageHex(true, dts.rebar, HEX_TODAY_BUILD, HEX_DONE_REBAR) : 0x94A3B8);
-                mReb.material.opacity = 0.96;
+                const rebHex = rPct > 0
+                  ? (dts.rebar === rDate ? HEX_TODAY_BUILD : (rPct >= 100 ? HEX_DONE_REBAR : 0xF59E0B))
+                  : 0x94A3B8;
+                mReb.material.color.setHex(rebHex);
+                mReb.material.opacity = rPct > 0 && rPct < 100 ? 0.92 : 0.96;
                 mReb.material.depthWrite = true;
               } else {
                 mReb.material = mReb.userData.skpMat;
@@ -3326,6 +3702,19 @@
               </button>
             `;
           }
+          if (st.key === 'rebar') {
+            const rPct = getFootingRebarPct(rec);
+            const isPartial = rPct > 0 && rPct < 100;
+            const isToday = rPct > 0 && rec.dates?.rebar === rDate;
+            const cls = isToday ? 'is-today' : (rPct >= 100 ? 'is-done' : (isPartial ? 'is-partial' : ''));
+            const lbl = rPct >= 100 ? '3.เหล็ก 100%' : (isPartial ? `3.เหล็ก ${rPct}%` : st.short);
+            return `
+              <button type="button" data-sel-stage="rebar" class="stage-chip-btn ${cls}" title="กดเพื่อสลับ 0%/100% หรือลากแถบ % เหล็กด้านล่าง">
+                <span>${rPct >= 100 ? '✓' : (isPartial ? '◐' : '○')}</span>
+                <span>${lbl}</span>
+              </button>
+            `;
+          }
           const isDone = Boolean(rec[st.key]);
           const isToday = isDone && rec.dates?.[st.key] === rDate;
           const cls = isToday ? (st.isRemoval ? 'is-remove-today' : 'is-today') : (isDone ? 'is-done' : '');
@@ -3346,6 +3735,106 @@
             refreshAllUI();
           });
         });
+
+        // Clean Flat Rebar % Milestone Slider (Zero nested boxes — editorial Swiss/Dalux layout)
+        const rebarBox = document.getElementById('sel-rebar-pct-box');
+        if (rebarBox) {
+          const rPct = getFootingRebarPct(rec);
+          const rTotKg = Number(f.boq?.rebar_ftg_kg) || 0;
+          const rDoneKg = +(rTotKg * (rPct / 100)).toFixed(1);
+          const isRebToday = rPct > 0 && rec.dates?.rebar === rDate;
+          const phaseLbl = getRebarPhaseLabel(rPct);
+          const getFillColor = (p, todayFlag) => p >= 100 ? '#10B981' : (p === 50 ? '#F59E0B' : (todayFlag ? '#0066FF' : (p > 0 ? '#F59E0B' : '#CBD5E1')));
+          const fillHex = getFillColor(rPct, isRebToday);
+          const starCls = rPct === 50 ? 'is-exact' : (rPct > 50 ? 'is-reached' : 'is-idle');
+          const pctTextCls = rPct >= 100 ? 'text-emerald-700' : (rPct === 50 ? 'text-amber-600' : (isRebToday ? 'text-blue-600' : 'text-slate-700'));
+
+          rebarBox.innerHTML = `
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-display text-[11.5px] font-extrabold text-slate-800">เหล็กเสริมฐานราก</span>
+              <div class="flex items-baseline gap-1.5 pynn-mono-id">
+                <span id="sel-rebar-badge" class="text-[13px] font-black transition-colors ${pctTextCls}">${rPct}%</span>
+                <span id="sel-rebar-kg" class="text-[10px] text-slate-400 font-semibold">${rDoneKg.toLocaleString()} / ${rTotKg.toLocaleString()} กก.</span>
+              </div>
+            </div>
+
+            <!-- Full-width Clean Track + ★ 50% Bottom-Mat Milestone Pin -->
+            <div class="relative py-0.5">
+              <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-2 rounded-full bg-slate-200/90 overflow-hidden pointer-events-none">
+                <div id="sel-rebar-fill" class="h-full rounded-full transition-[width,background-color] duration-75" style="width:${rPct}%;background:${fillHex};"></div>
+              </div>
+              <div id="sel-rebar-star" class="rebar-star-pin ${starCls}" title="★ 50% = เหล็กล่างครบ 100% (2 แกน X+Y)">★</div>
+              <input id="sel-rebar-slider" type="range" min="0" max="100" step="1" value="${rPct}" class="rebar-pct-range" aria-label="เปอร์เซ็นต์เหล็กเสริมฐานราก" />
+            </div>
+
+            <!-- Clean Typographic Scale (Clickable Snap Labels — No Boxy Button Grid) -->
+            <div class="flex items-center justify-between text-[10px] font-display">
+              <button type="button" data-rebar-preset="0" class="pynn-mono-id font-bold text-slate-400 hover:text-slate-800 cursor-pointer transition-colors">0%</button>
+              <button type="button" data-rebar-preset="50" class="font-extrabold cursor-pointer transition-colors ${rPct === 50 ? 'text-amber-600' : 'text-amber-700/80 hover:text-amber-600'}">★ เหล็กล่าง 2 แกน (50%)</button>
+              <button type="button" data-rebar-preset="100" class="pynn-mono-id font-bold ${rPct >= 100 ? 'text-emerald-600' : 'text-slate-400 hover:text-emerald-700'} cursor-pointer transition-colors">100%</button>
+            </div>
+
+            <div id="sel-rebar-phase" class="text-[10.5px] font-semibold truncate ${rPct >= 100 ? 'text-emerald-700' : (rPct === 50 ? 'text-amber-700' : 'text-slate-500')}">
+              ${rPct === 50 ? '★ ' : ''}${phaseLbl}
+            </div>
+          `;
+
+          const updateLiveSliderUI = (v) => {
+            const doneKgLive = +(rTotKg * (v / 100)).toFixed(1);
+            const fillEl = rebarBox.querySelector('#sel-rebar-fill');
+            const bdgEl = rebarBox.querySelector('#sel-rebar-badge');
+            const kgEl = rebarBox.querySelector('#sel-rebar-kg');
+            const phEl = rebarBox.querySelector('#sel-rebar-phase');
+            const starEl = rebarBox.querySelector('#sel-rebar-star');
+            if (fillEl) {
+              fillEl.style.width = `${v}%`;
+              fillEl.style.background = getFillColor(v, true);
+            }
+            if (bdgEl) {
+              bdgEl.textContent = `${v}%`;
+              bdgEl.className = `text-[13px] font-black transition-colors ${v >= 100 ? 'text-emerald-700' : (v === 50 ? 'text-amber-600' : (v > 0 ? 'text-blue-600' : 'text-slate-700'))}`;
+            }
+            if (kgEl) kgEl.textContent = `${doneKgLive.toLocaleString()} / ${rTotKg.toLocaleString()} กก.`;
+            if (phEl) {
+              phEl.textContent = (v === 50 ? '★ ' : '') + getRebarPhaseLabel(v);
+              phEl.className = `text-[10.5px] font-semibold truncate ${v >= 100 ? 'text-emerald-700' : (v === 50 ? 'text-amber-700' : 'text-slate-500')}`;
+            }
+            if (starEl) {
+              starEl.className = `rebar-star-pin ${v === 50 ? 'is-exact' : (v > 50 ? 'is-reached' : 'is-idle')}`;
+            }
+            const pctNow = computeSingleFootingPct(f, ensureFtgRec(fid));
+            const pctBadgeNow = document.getElementById('sel-pct-badge');
+            if (pctBadgeNow) pctBadgeNow.textContent = `ฐานนี้ ${pctNow}%`;
+          };
+
+          const sliderEl = rebarBox.querySelector('#sel-rebar-slider');
+          sliderEl?.addEventListener('input', (e) => {
+            const v = snapRebarPct(e.target.value);
+            if (Number(e.target.value) !== v) e.target.value = String(v);
+            setFootingRebarPct(fid, v);
+            updateLiveSliderUI(v);
+            applyVisualState();
+          });
+          sliderEl?.addEventListener('change', (e) => {
+            const v = snapRebarPct(e.target.value);
+            if (Number(e.target.value) !== v) e.target.value = String(v);
+            setFootingRebarPct(fid, v);
+            saveState();
+            renderSelectionStages(fid);
+            applyVisualState();
+            refreshAllUI();
+          });
+          rebarBox.querySelectorAll('[data-rebar-preset]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const v = parseInt(b.dataset.rebarPreset, 10) || 0;
+              setFootingRebarPct(fid, v);
+              saveState();
+              renderSelectionStages(fid);
+              applyVisualState();
+              refreshAllUI();
+            });
+          });
+        }
 
         // Interactive Proportional 2D Pile Layout Mini-Map (exact physical X/Z positions + live 3D hover highlight!)
         if (pileBox) {
@@ -3652,6 +4141,18 @@
                         </button>
                       `;
                     }
+                    if (st.key === 'rebar') {
+                      const rPct = getFootingRebarPct(rec);
+                      const isPartial = rPct > 0 && rPct < 100;
+                      const isToday = rPct > 0 && rec.dates?.rebar === rDate;
+                      const cls = isToday ? 'is-today' : (rPct >= 100 ? 'is-done' : (isPartial ? 'is-partial' : ''));
+                      const lbl = isPartial ? `${rPct}%` : st.chip;
+                      return `
+                        <button type="button" data-card-ftg="${f.id}" data-card-stage="rebar" class="stage-chip-btn ${cls}" title="เหล็กฐานราก (${rPct}% · ${getRebarPhaseLabel(rPct)})">
+                          <span>${rPct >= 100 ? '✓' : ''}</span><span>${lbl}</span>
+                        </button>
+                      `;
+                    }
                     const isDone = Boolean(rec[st.key]);
                     const isToday = isDone && rec.dates?.[st.key] === rDate;
                     const cls = isToday ? (st.isRemoval ? 'is-remove-today' : 'is-today') : (isDone ? 'is-done' : '');
@@ -3662,6 +4163,33 @@
                     `;
                   }).join('')}
                 </div>
+
+                <!-- Compact Rebar % Milestone Slider Bar (★ 50% = เหล็กล่าง 2 แกน ครบ 100%) -->
+                ${(() => {
+                  const rPct = getFootingRebarPct(rec);
+                  const rTotKg = Number(f.boq?.rebar_ftg_kg) || 0;
+                  const rDoneKg = +(rTotKg * (rPct / 100)).toFixed(1);
+                  const isRebToday = rPct > 0 && rec.dates?.rebar === rDate;
+                  const fillHex = rPct >= 100 ? '#10B981' : (rPct === 50 ? '#F59E0B' : (isRebToday ? '#0066FF' : (rPct > 0 ? '#F59E0B' : '#CBD5E1')));
+                  const starCls = rPct === 50 ? 'is-exact' : (rPct > 50 ? 'is-reached' : 'is-idle');
+                  return `
+                    <div class="pt-2 border-t border-slate-200/80 space-y-1">
+                      <div class="flex items-center justify-between gap-1 text-[10px]">
+                        <span class="font-display font-bold text-slate-800">🔩 เหล็กฐาน <strong data-drawer-rebar-pct="${f.id}" class="pynn-mono-id ${rPct >= 100 ? 'text-emerald-600' : (rPct === 50 ? 'text-amber-600' : (isRebToday ? 'text-blue-600' : 'text-amber-600'))}">${rPct}%</strong> <span data-drawer-rebar-kg="${f.id}" class="pynn-mono-id text-slate-500">(${rDoneKg.toLocaleString()}/${rTotKg.toLocaleString()} กก.)</span></span>
+                        <button type="button" data-drawer-rebar-50="${f.id}" class="px-2 py-0.5 rounded-full border text-[9px] font-display font-extrabold cursor-pointer transition-colors ${rPct === 50 ? 'bg-amber-500 text-white border-amber-600 shadow-2xs' : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'}" title="กดตั้งค่า เหล็กล่างครบ 100% (2 แกน X+Y)">
+                          ★ เหล็กล่าง 2 แกน (50%)
+                        </button>
+                      </div>
+                      <div class="relative py-0.5">
+                        <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-2 rounded-full bg-slate-200 overflow-hidden pointer-events-none">
+                          <div data-drawer-rebar-fill="${f.id}" class="h-full rounded-full transition-[width,background-color] duration-75" style="width:${rPct}%;background:${fillHex};"></div>
+                        </div>
+                        <div data-drawer-rebar-star="${f.id}" class="rebar-star-pin ${starCls}" style="width:17px;height:17px;font-size:9.5px;" title="★ 50% = เหล็กล่างครบ 100% (2 แกน)">★</div>
+                        <input type="range" min="0" max="100" step="1" value="${rPct}" data-drawer-rebar-slider="${f.id}" data-tot-kg="${rTotKg}" class="rebar-pct-range" />
+                      </div>
+                    </div>
+                  `;
+                })()}
 
                 ${f.id === 'F18A' ? `
                   <div class="pt-1 flex items-center justify-between gap-2 border-t border-dashed border-[#E2D9CC] text-[10.5px]">
@@ -3698,6 +4226,50 @@
           });
           host.querySelectorAll('[data-focus-ftg]').forEach((b) => {
             b.addEventListener('click', () => focusOnFooting(b.dataset.focusFtg));
+          });
+          host.querySelectorAll('[data-drawer-rebar-slider]').forEach((sl) => {
+            sl.addEventListener('input', (e) => {
+              const fid = sl.dataset.drawerRebarSlider;
+              const v = snapRebarPct(e.target.value);
+              if (Number(e.target.value) !== v) e.target.value = String(v);
+              setFootingRebarPct(fid, v);
+              const totKg = Number(sl.dataset.totKg) || 0;
+              const doneKg = +(totKg * (v / 100)).toFixed(1);
+              const pctEl = host.querySelector(`[data-drawer-rebar-pct="${fid}"]`);
+              const kgEl = host.querySelector(`[data-drawer-rebar-kg="${fid}"]`);
+              const fillEl = host.querySelector(`[data-drawer-rebar-fill="${fid}"]`);
+              const starEl = host.querySelector(`[data-drawer-rebar-star="${fid}"]`);
+              if (pctEl) pctEl.textContent = `${v}%`;
+              if (kgEl) kgEl.textContent = `(${doneKg.toLocaleString()}/${totKg.toLocaleString()} กก.)`;
+              if (fillEl) {
+                fillEl.style.width = `${v}%`;
+                fillEl.style.background = v >= 100 ? '#10B981' : (v === 50 ? '#F59E0B' : (v > 0 ? '#0066FF' : '#CBD5E1'));
+              }
+              if (starEl) {
+                starEl.className = `rebar-star-pin ${v === 50 ? 'is-exact' : (v > 50 ? 'is-reached' : 'is-idle')}`;
+              }
+              applyVisualState();
+            });
+            sl.addEventListener('change', (e) => {
+              const fid = sl.dataset.drawerRebarSlider;
+              const v = snapRebarPct(e.target.value);
+              if (Number(e.target.value) !== v) e.target.value = String(v);
+              setFootingRebarPct(fid, v);
+              saveState();
+              if (selectedFootingId === fid) renderSelectionStages(fid);
+              applyVisualState();
+              refreshAllUI();
+            });
+          });
+          host.querySelectorAll('[data-drawer-rebar-50]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const fid = btn.dataset.drawerRebar50;
+              setFootingRebarPct(fid, 50);
+              saveState();
+              if (selectedFootingId === fid) renderSelectionStages(fid);
+              applyVisualState();
+              refreshAllUI();
+            });
           });
           host.querySelectorAll('[data-card-stage]').forEach((b) => {
             b.addEventListener('click', () => {
