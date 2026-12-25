@@ -752,9 +752,10 @@
           <!-- Group 3.5: วิศวกรรม (ACI 318-25 Dowel Calculator & 21-Footing Schedule) -->
           <div class="ribbon-group">
             <div class="ribbon-group-controls">
-              <button type="button" id="btn-open-dowel-calc" class="ribbon-btn-lg min-w-[96px] border border-[#1D1D1F]/25 bg-[#F5F5F7] hover:bg-white hover:border-[#1D1D1F]" title="เครื่องคำนวณเหล็ก Dowel หัวเสาเข็ม (ACI 318-25) & ตารางสรุปครบ 21 ฐาน">
+              <button type="button" id="btn-open-dowel-calc" class="ribbon-btn-lg relative min-w-[96px] border border-[#1D1D1F]/25 bg-[#F5F5F7] hover:bg-white hover:border-[#1D1D1F]" title="เครื่องคำนวณเหล็ก Dowel หัวเสาเข็ม (ACI 318-25) & ตารางสรุปครบ 21 ฐาน">
                 <i data-lucide="calculator" class="size-[19px] text-[#059669]"></i>
                 <span>คำนวณ Dowel</span>
+                <span id="dowel-new-badge" class="hidden absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-[#059669] text-white text-[8.5px] font-black tracking-wide leading-none shadow-xs">NEW</span>
               </button>
             </div>
             <div class="ribbon-group-label">วิศวกรรม</div>
@@ -6582,6 +6583,150 @@
             if (sp) { sp.textContent = '✓ คัดลอกแล้ว!'; setTimeout(() => { sp.textContent = 'คัดลอกสรุปส่ง LINE'; }, 1800); }
           });
         });
+      })();
+    </script>
+
+    <!-- ==================== ONCE-PER-DAY SPOTLIGHT COACHMARK (WHAT'S NEW TODAY) ==================== -->
+    <style>
+      @keyframes pynnSpotPulse {
+        0%, 100% { box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58), 0 0 0 3px #10B981, 0 0 0 8px rgba(16, 185, 129, 0.35); }
+        50%      { box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58), 0 0 0 3px #10B981, 0 0 0 14px rgba(16, 185, 129, 0.12); }
+      }
+      @keyframes pynnPopIn {
+        from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      #pynn-spotlight-ring {
+        position: fixed;
+        z-index: 140;
+        border-radius: 14px;
+        pointer-events: none;
+        animation: pynnSpotPulse 2s ease-in-out infinite;
+        transition: all 0.2s ease;
+      }
+      #pynn-spotlight-card {
+        position: fixed;
+        z-index: 145;
+        animation: pynnPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+
+    <div id="pynn-whatsnew-root" class="hidden">
+      <!-- Click-catcher behind spotlight cutout -->
+      <div id="pynn-spotlight-backdrop" class="fixed inset-0 z-[135] cursor-pointer" title="คลิกเพื่อปิดคำแนะนำ"></div>
+      <!-- Glowing cutout ring around the new button (dims everything outside!) -->
+      <div id="pynn-spotlight-ring"></div>
+      <!-- Floating Coachmark Card -->
+      <div id="pynn-spotlight-card" class="w-[330px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-[#1D1D1F]/15 p-4 text-left">
+        <div id="pynn-spotlight-arrow" class="absolute -top-2 size-4 bg-white border-l border-t border-[#1D1D1F]/15 rotate-45"></div>
+        <div class="flex items-start justify-between gap-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[11px] font-bold border border-[#059669]/25">
+            ✨ อัปเดตใหม่วันนี้
+          </span>
+          <button type="button" id="pynn-wn-close" class="size-6 rounded-md hover:bg-black/8 flex items-center justify-center text-[#6E6E73] cursor-pointer" title="ปิด">
+            <i data-lucide="x" class="size-3.5"></i>
+          </button>
+        </div>
+        <h3 class="text-[14.5px] font-bold text-[#1D1D1F] mt-2 leading-snug">เมนูใหม่: เครื่องคำนวณเหล็ก Dowel</h3>
+        <p class="text-[12px] text-[#475569] mt-1 leading-relaxed">
+          คำนวณระยะฝังยึด <b><i>l<sub>d</sub></i> (ACI 318-25)</b> ได้ทันที พร้อมตารางสรุปครบทั้ง <b>21 ฐาน</b> (ระยะโผล่ · งอ 90° · เจาะเสียบลงเข็ม)
+        </p>
+        <div class="flex items-center justify-between gap-2 mt-3.5 pt-3 border-t border-[#F1F5F9]">
+          <span class="text-[10.5px] text-[#94A3B8]">แสดง 1 ครั้ง/วัน</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="pynn-wn-dismiss" class="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-[#475569] hover:bg-[#F1F5F9] cursor-pointer">
+              เข้าใจแล้ว
+            </button>
+            <button type="button" id="pynn-wn-try" class="px-3.5 py-1.5 rounded-lg text-[12px] font-bold bg-[#059669] hover:bg-[#047857] text-white shadow-xs cursor-pointer">
+              ลองใช้งานเลย →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function initDailyWhatsNewSpotlight() {
+        const STORAGE_KEY = 'pynn12_ftg_whatsnew_dowel_seen_date';
+        const root = document.getElementById('pynn-whatsnew-root');
+        const ring = document.getElementById('pynn-spotlight-ring');
+        const card = document.getElementById('pynn-spotlight-card');
+        const arrow = document.getElementById('pynn-spotlight-arrow');
+        const target = document.getElementById('btn-open-dowel-calc');
+        const newBadge = document.getElementById('dowel-new-badge');
+
+        if (!root || !ring || !card || !target) return;
+
+        // Skip in embed mode or auto-report mode
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('embed') === '1' || params.get('report')) return;
+
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const seenDate = (() => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } })();
+        if (seenDate === todayStr) return;
+
+        // Show NEW pill on button until seen
+        if (newBadge) newBadge.classList.remove('hidden');
+
+        function markSeenToday() {
+          try { localStorage.setItem(STORAGE_KEY, todayStr); } catch {}
+          if (newBadge) newBadge.classList.add('hidden');
+        }
+
+        function positionSpotlight() {
+          const rect = target.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return false;
+          const pad = 6;
+          ring.style.left = `${rect.left - pad}px`;
+          ring.style.top = `${rect.top - pad}px`;
+          ring.style.width = `${rect.width + pad * 2}px`;
+          ring.style.height = `${rect.height + pad * 2}px`;
+
+          const cardW = Math.min(330, window.innerWidth * 0.92);
+          const centerX = rect.left + rect.width / 2;
+          let cardLeft = centerX - cardW / 2;
+          cardLeft = Math.max(12, Math.min(window.innerWidth - cardW - 12, cardLeft));
+          const cardTop = rect.bottom + 18;
+
+          card.style.left = `${cardLeft}px`;
+          card.style.top = `${cardTop}px`;
+
+          const arrowX = Math.max(20, Math.min(cardW - 36, centerX - cardLeft - 8));
+          arrow.style.left = `${arrowX}px`;
+          return true;
+        }
+
+        function closeSpotlight() {
+          root.classList.add('hidden');
+          markSeenToday();
+          window.removeEventListener('resize', positionSpotlight);
+        }
+
+        function openSpotlight() {
+          // Ensure ribbon is visible and Home tab is active
+          const homeTab = document.querySelector('[data-ribbon-tab="home"]');
+          if (homeTab && !homeTab.classList.contains('is-active')) homeTab.click();
+          if (!positionSpotlight()) return;
+          root.classList.remove('hidden');
+          if (window.lucide) window.lucide.createIcons();
+          window.addEventListener('resize', positionSpotlight);
+        }
+
+        document.getElementById('pynn-spotlight-backdrop')?.addEventListener('click', closeSpotlight);
+        document.getElementById('pynn-wn-close')?.addEventListener('click', closeSpotlight);
+        document.getElementById('pynn-wn-dismiss')?.addEventListener('click', closeSpotlight);
+        document.getElementById('pynn-wn-try')?.addEventListener('click', () => {
+          closeSpotlight();
+          target.click();
+        });
+        target.addEventListener('click', () => {
+          if (!root.classList.contains('hidden')) closeSpotlight();
+          else markSeenToday();
+        });
+
+        // Show gently after initial page paint (~900ms)
+        setTimeout(openSpotlight, 900);
       })();
     </script>
   </body>
