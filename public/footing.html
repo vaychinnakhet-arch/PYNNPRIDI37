@@ -749,6 +749,17 @@
             <div class="ribbon-group-label">การแสดงผล</div>
           </div>
 
+          <!-- Group 3.5: วิศวกรรม (ACI 318-25 Dowel Calculator & 21-Footing Schedule) -->
+          <div class="ribbon-group">
+            <div class="ribbon-group-controls">
+              <button type="button" id="btn-open-dowel-calc" class="ribbon-btn-lg min-w-[96px] border border-[#1D1D1F]/25 bg-[#F5F5F7] hover:bg-white hover:border-[#1D1D1F]" title="เครื่องคำนวณเหล็ก Dowel หัวเสาเข็ม (ACI 318-25) & ตารางสรุปครบ 21 ฐาน">
+                <i data-lucide="calculator" class="size-[19px] text-[#059669]"></i>
+                <span>คำนวณ Dowel</span>
+              </button>
+            </div>
+            <div class="ribbon-group-label">วิศวกรรม</div>
+          </div>
+
           <!-- Group 4: รายงาน (Anchored right on wide screens for visual balance) -->
           <div class="ribbon-group ribbon-group-end">
             <div class="ribbon-group-controls relative">
@@ -6189,6 +6200,531 @@
           }, 180);
         };
         setTimeout(waitScene, 250);
+      })();
+    </script>
+
+    <!-- ==================== ACI 318-25 PILE DOWEL CALCULATOR & 21-FOOTING SCHEDULE MODAL ==================== -->
+    <div id="dowel-calc-modal" class="hidden fixed inset-0 z-[120] flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-3 sm:p-5">
+      <div class="bg-white rounded-2xl shadow-2xl border border-[#1D1D1F]/15 w-full max-w-[1060px] max-h-[92vh] flex flex-col overflow-hidden">
+        <!-- Header -->
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#1D1D1F]/12 bg-[#FAFAFA]">
+          <div class="flex items-center gap-3">
+            <div class="size-9 rounded-xl bg-[#059669]/12 text-[#059669] flex items-center justify-center shrink-0">
+              <i data-lucide="calculator" class="size-5"></i>
+            </div>
+            <div>
+              <h2 class="text-[15.5px] font-bold text-[#1D1D1F] leading-tight">เครื่องคำนวณเหล็ก Dowel หัวเสาเข็ม (ACI 318-25 &amp; แบบ S-01)</h2>
+              <p class="text-[11.5px] text-[#6E6E73]">โครงการ PYNN EKKAMAI 12 · ฐานราก f'c ≥ 280 ksc (Cyl) / 320 ksc (Cube) · SD40 · Covering 7.5 ซม.</p>
+            </div>
+          </div>
+          <button type="button" id="btn-close-dowel-calc" class="size-8 rounded-lg hover:bg-black/8 flex items-center justify-center text-[#1D1D1F]/70 hover:text-[#1D1D1F] cursor-pointer" title="ปิดหน้าต่าง">
+            <i data-lucide="x" class="size-4"></i>
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center justify-between px-5 pt-2.5 pb-0 border-b border-[#1D1D1F]/10 bg-white gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="dc-tab-calc" class="px-4 py-2 text-[13px] font-semibold border-b-2 border-[#059669] text-[#059669] cursor-pointer">
+              1. เครื่องคำนวณสูตร ACI 318-25
+            </button>
+            <button type="button" id="dc-tab-table" class="px-4 py-2 text-[13px] font-semibold border-b-2 border-transparent text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer">
+              2. ตารางสรุปครบทุกฐาน (21 ฐาน)
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5 pb-2">
+            <button type="button" id="dc-btn-copy-summary" class="px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-[#F5F5F7] hover:bg-[#E5E7EB] text-[#1D1D1F] border border-[#1D1D1F]/15 inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="copy" class="size-3.5 text-[#059669]"></i>
+              <span>คัดลอกสรุปส่ง LINE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="flex-1 overflow-y-auto p-5 bg-[#F8FAFC]">
+          <!-- TAB 1: CALCULATOR -->
+          <div id="dc-pane-calc" class="space-y-4">
+            <!-- Quick Presets -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11.5px] font-semibold text-[#6E6E73]">โหลดค่ามาตรฐานโครงการ:</span>
+              <button type="button" data-dc-preset="f20a" class="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-white hover:bg-[#059669]/10 text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">F20A (H=100, DB16)</button>
+              <button type="button" data-dc-preset="f18a" class="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-white hover:bg-[#D97706]/10 text-[#92400E] border border-[#D97706]/40 cursor-pointer">F18A ฐานเครน (H=140, 8-DB16)</button>
+              <button type="button" data-dc-preset="f1c0" class="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-white hover:bg-[#0071E3]/10 text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">F1:C0 ในบ่อ (H=70, อม 20)</button>
+              <button type="button" data-dc-preset="f1out" class="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-white hover:bg-[#0071E3]/10 text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">F1 นอกบ่อ (H=70, อม 7.5)</button>
+              <button type="button" data-dc-preset="f6out" class="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-white hover:bg-[#0071E3]/10 text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">F6 นอกบ่อ (H=120, DB16)</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Left: Inputs -->
+              <div class="lg:col-span-5 bg-white rounded-xl border border-[#1D1D1F]/12 p-4 space-y-3 shadow-xs">
+                <div class="text-[12.5px] font-bold text-[#1D1D1F] border-b border-[#1D1D1F]/10 pb-2">พารามิเตอร์คำนวณ (แก้ตัวเลขได้ทันที)</div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">กำลังอัด f'c ทรงกระบอก (ksc)</label>
+                    <input id="dc-fc" type="number" value="280" min="180" max="500" step="10" class="w-full h-9 px-2.5 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold pynn-mono-id bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#059669]" />
+                    <div id="dc-fc-equiv" class="text-[10.5px] text-[#059669] mt-0.5 font-medium">= 28.0 MPa (≈ Cube 350 ksc)</div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">ชั้นเหล็กเสริม (f_y)</label>
+                    <select id="dc-fy" class="w-full h-9 px-2 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#059669]">
+                      <option value="400" selected>SD40 (4,000 ksc / 400 MPa)</option>
+                      <option value="500">SD50 (5,000 ksc / 500 MPa)</option>
+                      <option value="240">SR24 (2,400 ksc / 240 MPa)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">ขนาดเหล็ก Dowel (d_b)</label>
+                    <select id="dc-db" class="w-full h-9 px-2 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold pynn-mono-id bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#059669]">
+                      <option value="12">DB12 (12 มม.)</option>
+                      <option value="16" selected>DB16 (16 มม.)</option>
+                      <option value="20">DB20 (20 มม.)</option>
+                      <option value="25">DB25 (25 มม.)</option>
+                      <option value="28">DB28 (28 มม.)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">จำนวนเหล็กต่อหัวเข็ม</label>
+                    <select id="dc-nbars" class="w-full h-9 px-2 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#059669]">
+                      <option value="4" selected>4 เส้น / เข็ม (ฐานทั่วไป)</option>
+                      <option value="6">6 เส้น / เข็ม</option>
+                      <option value="8">8 เส้น / เข็ม (ฐานเครน F18A)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">หนาฐาน H (ซม.)</label>
+                    <input id="dc-h" type="number" value="100" min="20" max="250" step="5" class="w-full h-9 px-2.5 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold pynn-mono-id bg-[#F8FAFC] focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">อมหัวเข็ม (ซม.)</label>
+                    <input id="dc-embed" type="number" value="7.5" min="5" max="40" step="0.5" class="w-full h-9 px-2.5 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold pynn-mono-id bg-[#F8FAFC] focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">Covering บน (ซม.)</label>
+                    <input id="dc-cov" type="number" value="7.5" min="3" max="15" step="0.5" class="w-full h-9 px-2.5 rounded-lg border border-[#1D1D1F]/25 text-[13px] font-bold pynn-mono-id bg-[#F8FAFC] focus:bg-white" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">เจาะเสียบเคมีลงเข็ม (Epoxy)</label>
+                    <select id="dc-epoxy-mult" class="w-full h-9 px-2 rounded-lg border border-[#1D1D1F]/25 text-[12.5px] font-bold bg-[#F8FAFC] focus:bg-white">
+                      <option value="10">10d (ขั้นต่ำเคมี)</option>
+                      <option value="12.5" selected>12.5d ≈ 20 ซม. (มาตรฐาน)</option>
+                      <option value="15">15d ≈ 25 ซม. (รับแรงถอน/เครน)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col justify-end">
+                    <label class="inline-flex items-center gap-2 h-9 px-2.5 rounded-lg border border-[#D97706]/35 bg-[#FFFBEB] cursor-pointer text-[12px] font-semibold text-[#92400E]">
+                      <input id="dc-crane-mode" type="checkbox" class="accent-[#D97706] size-4 cursor-pointer" />
+                      <span>โหมดฐานเครน (ยึดถึงบน+งอ 90°)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Results + Formula + SVG Diagram -->
+              <div class="lg:col-span-7 space-y-3">
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="bg-white rounded-xl border border-[#059669]/30 p-3 shadow-xs">
+                    <div class="text-[10.5px] font-semibold text-[#6E6E73]">1. โผล่เหนือหัวเข็ม</div>
+                    <div id="dc-res-proj" class="text-[22px] font-black text-[#059669] pynn-mono-id leading-tight mt-0.5">60 ซม.</div>
+                    <div id="dc-res-proj-sub" class="text-[10.5px] text-[#6E6E73] mt-0.5">เหลือใช้สูงสุด 85 ซม.</div>
+                  </div>
+                  <div class="bg-white rounded-xl border border-[#1D1D1F]/15 p-3 shadow-xs">
+                    <div class="text-[10.5px] font-semibold text-[#6E6E73]">2. งอฉาก 90° (12d)</div>
+                    <div id="dc-res-hook" class="text-[18px] font-black text-[#1D1D1F] leading-tight mt-1">ไม่ต้องงอ</div>
+                    <div id="dc-res-hook-sub" class="text-[10.5px] text-[#6E6E73] mt-0.5">ฝังตรง ≥ l_d แล้ว</div>
+                  </div>
+                  <div class="bg-white rounded-xl border border-[#0284C7]/30 p-3 shadow-xs">
+                    <div class="text-[10.5px] font-semibold text-[#6E6E73]">3. เจาะเสียบลงเข็ม</div>
+                    <div id="dc-res-epoxy" class="text-[22px] font-black text-[#0284C7] pynn-mono-id leading-tight mt-0.5">20 ซม.</div>
+                    <div id="dc-res-epoxy-sub" class="text-[10.5px] text-[#6E6E73] mt-0.5">Epoxy 12.5d (DB16)</div>
+                  </div>
+                  <div class="bg-[#1D1D1F] text-white rounded-xl p-3 shadow-xs">
+                    <div class="text-[10.5px] font-semibold text-white/70">ความยาวตัดรวม/เส้น</div>
+                    <div id="dc-res-cut" class="text-[22px] font-black text-[#34D399] pynn-mono-id leading-tight mt-0.5">80 ซม.</div>
+                    <div id="dc-res-cut-sub" class="text-[10.5px] text-white/75 mt-0.5">4-DB16 · 0.80 ม./เส้น</div>
+                  </div>
+                </div>
+
+                <!-- Formula & Visual Diagram -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div class="sm:col-span-7 bg-white rounded-xl border border-[#1D1D1F]/12 p-3.5 space-y-2.5 shadow-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[12px] font-bold text-[#1D1D1F]">สูตรคำนวณ ACI 318-25 (แทนค่าสด)</span>
+                      <span id="dc-verdict-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#059669]/12 text-[#059669]">✓ ใช้เหล็กตรงได้</span>
+                    </div>
+                    <div id="dc-formula-ld" class="p-2.5 rounded-lg bg-[#111827] text-white pynn-mono-id text-[11.5px] leading-relaxed"></div>
+                    <div id="dc-formula-ldh" class="p-2.5 rounded-lg bg-[#F1F5F9] text-[#1E293B] pynn-mono-id text-[11px] leading-relaxed border border-[#CBD5E1]"></div>
+                    <div id="dc-formula-note" class="text-[11px] text-[#475569] leading-snug"></div>
+                  </div>
+
+                  <div class="sm:col-span-5 bg-white rounded-xl border border-[#1D1D1F]/12 p-3 flex flex-col items-center justify-center shadow-xs">
+                    <div class="text-[11px] font-bold text-[#6E6E73] mb-1">รูปตัดระยะเหล็ก Dowel (สเกลจริง)</div>
+                    <svg id="dc-svg-diagram" viewBox="0 0 220 210" class="w-full max-w-[220px] h-auto"></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 21-FOOTING SUMMARY TABLE -->
+          <div id="dc-pane-table" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-dc-filter="all" class="dc-flt-btn px-3 py-1 rounded-full text-[11.5px] font-bold bg-[#1D1D1F] text-white cursor-pointer">ทั้งหมด (21 ฐาน)</button>
+                <button type="button" data-dc-filter="pit" class="dc-flt-btn px-3 py-1 rounded-full text-[11.5px] font-semibold bg-white text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">ในบ่อ Sheet Pile (5)</button>
+                <button type="button" data-dc-filter="out" class="dc-flt-btn px-3 py-1 rounded-full text-[11.5px] font-semibold bg-white text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">นอกบ่อ (14)</button>
+                <button type="button" data-dc-filter="wwtp" class="dc-flt-btn px-3 py-1 rounded-full text-[11.5px] font-semibold bg-white text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer">ถังบำบัด WWT (2)</button>
+              </div>
+              <div class="text-[11px] text-[#6E6E73]">💡 คลิกแถวใดก็ได้เพื่อส่งค่าไปคำนวณในแท็บ 1</div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-[#1D1D1F]/15 overflow-x-auto shadow-xs">
+              <table class="w-full text-left border-collapse text-[12px]">
+                <thead>
+                  <tr class="bg-[#F1F5F9] text-[#334155] border-b border-[#CBD5E1] text-[11px]">
+                    <th class="py-2.5 px-2.5 font-bold text-center">#</th>
+                    <th class="py-2.5 px-2.5 font-bold">ฐานราก (Grid)</th>
+                    <th class="py-2.5 px-2 font-bold text-center">โซน</th>
+                    <th class="py-2.5 px-2 font-bold text-center">เข็ม</th>
+                    <th class="py-2.5 px-2 font-bold text-center">หนา H</th>
+                    <th class="py-2.5 px-2 font-bold text-center">อมเข็ม</th>
+                    <th class="py-2.5 px-2 font-bold text-center">เหล็ก/เข็ม</th>
+                    <th class="py-2.5 px-2.5 font-bold text-center text-[#059669]">1. โผล่จากเข็ม</th>
+                    <th class="py-2.5 px-2.5 font-bold text-center text-[#D97706]">2. งอ 90° ที่จำเป็น</th>
+                    <th class="py-2.5 px-2.5 font-bold text-center text-[#0284C7]">3. เจาะเสียบลงเข็ม</th>
+                    <th class="py-2.5 px-2.5 font-bold text-center">ตัดรวม/เส้น</th>
+                  </tr>
+                </thead>
+                <tbody id="dc-table-body" class="divide-y divide-[#E2E8F0]"></tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11.5px]">
+              <div class="bg-white rounded-xl border border-[#059669]/25 p-3">
+                <div class="font-bold text-[#059669]">กลุ่มที่ 1 · ฐานหนา 0.80–1.20 ม. (13 ฐาน)</div>
+                <div class="text-[#475569] mt-0.5">ใช้ <b>4-DB16 เหล็กตรง</b> โผล่ <b>60 ซม.</b> + เจาะเสียบลงเข็ม <b>20 ซม.</b> = ตัดยาว <b>80 ซม./เส้น</b></div>
+              </div>
+              <div class="bg-white rounded-xl border border-[#D97706]/30 p-3">
+                <div class="font-bold text-[#B45309]">กลุ่มที่ 2 · ฐานบาง 0.70 ม. (F1 / F1:C0 · 5 ฐาน)</div>
+                <div class="text-[#475569] mt-0.5">ฝังตรงไม่พอ 60 ซม. → ใช้ <b>4-DB16 งอฉาก 90° (ขา 20 ซม.)</b> โผล่ <b>42–52 ซม.</b> + เสียบ <b>20 ซม.</b></div>
+              </div>
+              <div class="bg-white rounded-xl border border-[#0284C7]/30 p-3">
+                <div class="font-bold text-[#0369A1]">กลุ่มที่ 3 · ฐานเครน F18A (หนา 1.40 ม. · 18 เข็ม)</div>
+                <div class="text-[#475569] mt-0.5">รับแรงถอน Tower Crane → ใช้ <b>8-DB16 งอฉาก 90° (ขา 20 ซม.)</b> โผล่ <b>112 ซม.</b> + เสียบ <b>25 ซม.</b> = <b>157 ซม.</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function initDowelCalculatorModule() {
+        const FOOTINGS_DOWEL_DATA = [
+          { no: 17, id: 'F20A',    mark: 'F20A : CORE 1A', grid: '4–5/B–E',   zone: 'pit',  piles: 20, h: 100, embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d (57.6 ซม.)' },
+          { no: 21, id: 'F18A',    mark: 'F18A : CORE 2A', grid: '5–6/B–E',   zone: 'pit',  piles: 18, h: 140, embed: 7.5,  bars: 8, db: 16, proj: 112, hook: 20, epoxy: 25, crane: true,  note: 'ฐาน Tower Crane (รับแรงถอนสูง)' },
+          { no: 18, id: 'F1C0_B',  mark: 'F1 : C0 (B)',    grid: '6–7/B',     zone: 'pit',  piles: 1,  h: 70,  embed: 20.0, bars: 4, db: 16, proj: 42,  hook: 20, epoxy: 20, crane: false, note: 'ฐานบาง+อมเข็ม 20 ซม. ต้องงอ 90°' },
+          { no: 19, id: 'F1C0_C',  mark: 'F1 : C0 (C)',    grid: '6–7/C',     zone: 'pit',  piles: 1,  h: 70,  embed: 20.0, bars: 4, db: 16, proj: 42,  hook: 20, epoxy: 20, crane: false, note: 'ฐานบาง+อมเข็ม 20 ซม. ต้องงอ 90°' },
+          { no: 20, id: 'F1C0_E',  mark: 'F1 : C0 (E)',    grid: '6–7/E',     zone: 'pit',  piles: 1,  h: 70,  embed: 20.0, bars: 4, db: 16, proj: 42,  hook: 20, epoxy: 20, crane: false, note: 'ฐานบาง+อมเข็ม 20 ซม. ต้องงอ 90°' },
+          { no: 1,  id: 'F3_2A',   mark: 'F3 : C3',        grid: '2-A',       zone: 'out',  piles: 3,  h: 90,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 2,  id: 'F6_3A',   mark: 'F6 : C2',        grid: '3-A',       zone: 'out',  piles: 6,  h: 120, embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 3,  id: 'F5_5A',   mark: 'F5 : C3',        grid: '5-A',       zone: 'out',  piles: 5,  h: 90,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 4,  id: 'F6_6A',   mark: 'F6 : C3',        grid: '6-A',       zone: 'out',  piles: 6,  h: 120, embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 5,  id: 'F6_7A',   mark: 'F6 : C3A',       grid: '7-A',       zone: 'out',  piles: 6,  h: 120, embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 6,  id: 'F3_9A',   mark: 'F3 : C3B',       grid: '9-A',       zone: 'out',  piles: 3,  h: 90,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 7,  id: 'F6_1BC',  mark: 'F6 : C4',        grid: '1-B/C',     zone: 'out',  piles: 6,  h: 120, embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 8,  id: 'F2_1D',   mark: 'F2 : C1C',       grid: '1-D',       zone: 'out',  piles: 2,  h: 80,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงพอดี (L_max=65 ซม.)' },
+          { no: 9,  id: 'F1_3B',   mark: 'F1 (3-B)',       grid: '3-B',       zone: 'out',  piles: 1,  h: 70,  embed: 7.5,  bars: 4, db: 16, proj: 52,  hook: 20, epoxy: 20, crane: false, note: 'ฐานบาง (L_max=55 ซม.) ต้องงอ 90°' },
+          { no: 10, id: 'F1_3D',   mark: 'F1 (3-D)',       grid: '3-D',       zone: 'out',  piles: 1,  h: 70,  embed: 7.5,  bars: 4, db: 16, proj: 52,  hook: 20, epoxy: 20, crane: false, note: 'ฐานบาง (L_max=55 ซม.) ต้องงอ 90°' },
+          { no: 11, id: 'F6A_8BC', mark: 'F6A : C1A,C3',   grid: '8-B/C',     zone: 'out',  piles: 6,  h: 120, embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 12, id: 'F3_10C',  mark: 'F3 : C3B (10C)', grid: '10-C',      zone: 'out',  piles: 3,  h: 90,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงผ่าน l_d' },
+          { no: 13, id: 'F2_8E',   mark: 'F2 : C1',        grid: '8-E',       zone: 'out',  piles: 2,  h: 80,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงพอดี (L_max=65 ซม.)' },
+          { no: 14, id: 'F2_10E',  mark: 'F2 : C1B',       grid: '10-E',      zone: 'out',  piles: 2,  h: 80,  embed: 7.5,  bars: 4, db: 16, proj: 60,  hook: 0,  epoxy: 20, crane: false, note: 'เหล็กตรงพอดี (L_max=65 ซม.)' },
+          { no: 15, id: 'WWT_1',   mark: 'WWT 1 (ถังบำบัด)', grid: '4–6/A–B', zone: 'wwtp', piles: 90, h: 25,  embed: 5.0,  bars: 0, db: 0,  proj: 0,   hook: 0,  epoxy: 0,  crane: false, note: 'พื้นบาง 25 ซม. อมเข็มกลุ่ม 5 ซม. ไม่ใช้ DB16' },
+          { no: 16, id: 'WWT_2',   mark: 'WWT 2 (ถังบำบัด)', grid: '6–7/A–B', zone: 'wwtp', piles: 25, h: 20,  embed: 5.0,  bars: 0, db: 0,  proj: 0,   hook: 0,  epoxy: 0,  crane: false, note: 'พื้นบาง 20 ซม. อมเข็มกลุ่ม 5 ซม. ไม่ใช้ DB16' }
+        ];
+
+        const modal = document.getElementById('dowel-calc-modal');
+        const btnOpen = document.getElementById('btn-open-dowel-calc');
+        const btnClose = document.getElementById('btn-close-dowel-calc');
+        const tabCalc = document.getElementById('dc-tab-calc');
+        const tabTable = document.getElementById('dc-tab-table');
+        const paneCalc = document.getElementById('dc-pane-calc');
+        const paneTable = document.getElementById('dc-pane-table');
+
+        if (!modal || !btnOpen) return;
+
+        function setTab(which) {
+          const isCalc = which === 'calc';
+          paneCalc.classList.toggle('hidden', !isCalc);
+          paneTable.classList.toggle('hidden', isCalc);
+          tabCalc.className = isCalc
+            ? 'px-4 py-2 text-[13px] font-semibold border-b-2 border-[#059669] text-[#059669] cursor-pointer'
+            : 'px-4 py-2 text-[13px] font-semibold border-b-2 border-transparent text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer';
+          tabTable.className = !isCalc
+            ? 'px-4 py-2 text-[13px] font-semibold border-b-2 border-[#059669] text-[#059669] cursor-pointer'
+            : 'px-4 py-2 text-[13px] font-semibold border-b-2 border-transparent text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer';
+        }
+
+        function computeAndRender() {
+          const fcKsc = Math.max(150, Number(document.getElementById('dc-fc').value) || 280);
+          const fcMpa = fcKsc / 10.0; // approx 280 ksc -> 28.0 MPa (ACI metric)
+          const fyMpa = Number(document.getElementById('dc-fy').value) || 400;
+          const db = Number(document.getElementById('dc-db').value) || 16;
+          const nBars = Number(document.getElementById('dc-nbars').value) || 4;
+          const H = Math.max(20, Number(document.getElementById('dc-h').value) || 100);
+          const embed = Math.max(5, Number(document.getElementById('dc-embed').value) || 7.5);
+          const cov = Math.max(3, Number(document.getElementById('dc-cov').value) || 7.5);
+          const epMult = Number(document.getElementById('dc-epoxy-mult').value) || 12.5;
+          const isCrane = document.getElementById('dc-crane-mode').checked;
+
+          document.getElementById('dc-fc-equiv').textContent = `= ${fcMpa.toFixed(1)} MPa (≈ Cube ${Math.round(fcKsc / 0.8)} ksc)`;
+
+          // ACI 318-25 Sec. 25.4.2.3 straight tension development length ld
+          const divisor = db <= 19 ? 2.1 : 1.7;
+          const ldMm = (fyMpa / (divisor * Math.sqrt(fcMpa))) * db;
+          const ldCm = Math.ceil(ldMm / 10.0); // rounded up to cm
+          const ldRecCm = Math.max(30, Math.ceil(ldMm / 50.0) * 5); // round to nearest 5 cm (e.g. 57.6 -> 60 cm)
+          const ld40dCm = Math.round((40 * db) / 10.0);
+
+          // ACI 318-25 Sec. 25.4.3.1 standard 90-deg hook ldh (psi_r = 1.6 unconfined, psi_o = 1.0)
+          const ldhMm = Math.max(8 * db, 150, (fyMpa * 1.6 / (23 * Math.sqrt(fcMpa))) * Math.pow(db, 1.5));
+          const ldhCm = Math.ceil(ldhMm / 10.0);
+          const hookLegCm = Math.ceil((12 * db) / 10.0); // 12db (e.g. 19.2 -> 20 cm)
+
+          const availAbovePco = Math.max(0, H - embed);
+          const lMax = Math.max(0, availAbovePco - cov);
+
+          let needHook = isCrane || (lMax < ldRecCm);
+          let projCm;
+          if (isCrane) {
+            projCm = Math.max(ldhCm, Math.round(availAbovePco - 20)); // up to top mat under crane cap
+            if (projCm > lMax) projCm = Math.floor(lMax);
+          } else if (!needHook) {
+            projCm = ldRecCm;
+          } else {
+            projCm = Math.floor(lMax);
+          }
+
+          const epoxyCm = Math.ceil((epMult * db) / 10.0);
+          const hookUsedCm = needHook ? hookLegCm : 0;
+          const totalCutCm = projCm + hookUsedCm + epoxyCm;
+
+          document.getElementById('dc-res-proj').textContent = `${projCm} ซม.`;
+          document.getElementById('dc-res-proj-sub').textContent = `เหลือใต้ Covering ${lMax.toFixed(1)} ซม.`;
+
+          document.getElementById('dc-res-hook').textContent = needHook ? `งอ 90° (${hookLegCm} ซม.)` : 'ไม่ต้องงอ';
+          document.getElementById('dc-res-hook').className = needHook
+            ? 'text-[17px] font-black text-[#D97706] leading-tight mt-1'
+            : 'text-[18px] font-black text-[#1D1D1F] leading-tight mt-1';
+          document.getElementById('dc-res-hook-sub').textContent = needHook
+            ? `12d = ${(12 * db / 10).toFixed(1)} ซม. (l_dh = ${ldhCm} ซม.)`
+            : `ฝังตรง ≥ l_d (${(ldMm / 10).toFixed(1)} ซม.)`;
+
+          document.getElementById('dc-res-epoxy').textContent = `${epoxyCm} ซม.`;
+          document.getElementById('dc-res-epoxy-sub').textContent = `Epoxy ${epMult}d (DB${db})`;
+
+          document.getElementById('dc-res-cut').textContent = `${totalCutCm} ซม.`;
+          document.getElementById('dc-res-cut-sub').textContent = `${nBars}-DB${db} · ${(totalCutCm / 100).toFixed(2)} ม./เส้น`;
+
+          const badge = document.getElementById('dc-verdict-badge');
+          if (isCrane) {
+            badge.textContent = '🏗️ โหมดฐานเครน (ยึดเต็ม + งอ 90°)';
+            badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#92400E]';
+          } else if (!needHook) {
+            badge.textContent = '✓ ใช้เหล็กตรงได้';
+            badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#059669]/12 text-[#059669]';
+          } else if (projCm >= ldhCm) {
+            badge.textContent = '⚠️ ต้องงอฉาก 90° (ผ่าน l_dh)';
+            badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#B45309]';
+          } else {
+            badge.textContent = '❌ ฐานบางกว่า l_dh (ตรวจสอบพิเศษ)';
+            badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700';
+          }
+
+          document.getElementById('dc-formula-ld').innerHTML =
+            `<div class="text-[#94A3B8] text-[10px] mb-0.5">ACI 318-25 Sec. 25.4.2.3 (เหล็กตรงรับแรงดึง · ${db <= 19 ? '≤ DB19 ใช้ 2.1' : '≥ DB20 ใช้ 1.7'})</div>` +
+            `l_d = (f_y / (${divisor} × √f'c)) × d_b = (${fyMpa} / (${divisor} × √${fcMpa.toFixed(1)})) × ${db} = <span class="text-[#34D399] font-black">${ldMm.toFixed(0)} มม. (≈ ${ldRecCm} ซม.)</span>`;
+
+          document.getElementById('dc-formula-ldh').innerHTML =
+            `<b>งอฉาก 90° (Sec. 25.4.3.1):</b> l_dh = <b>${ldhCm} ซม.</b> + ขางอ 12d = <b>${hookLegCm} ซม.</b><br/>` +
+            `<b>เทียบแบบ S-01 ข้อ 2.7 (40d):</b> 40 × ${db} = <b>${ld40dCm} ซม.</b> · <b>L_max ในฐาน:</b> (${H} − ${embed}) − ${cov} = <b>${lMax.toFixed(1)} ซม.</b>`;
+
+          document.getElementById('dc-formula-note').textContent = needHook
+            ? `เนื่องจากระยะโผล่ได้จริง (${lMax.toFixed(1)} ซม.) ${isCrane ? 'อยู่ในโหมดรับแรงถอนฐานเครน' : 'น้อยกว่า l_d (' + ldRecCm + ' ซม.)'} จึงต้องงอฉาก 90° ขายาว ${hookLegCm} ซม. และเจาะเสียบเคมีลงหัวเข็มอีก ${epoxyCm} ซม.`
+            : `ความหนาฐาน H = ${H} ซม. เพียงพอสำหรับฝังเหล็กตรง ${projCm} ซม. (มากกว่า l_d = ${(ldMm / 10).toFixed(1)} ซม.) และเจาะเสียบเคมีลงหัวเข็มอีก ${epoxyCm} ซม. (รวมตัด ${totalCutCm} ซม./เส้น)`;
+
+          // Render crisp SVG cross-section
+          const svg = document.getElementById('dc-svg-diagram');
+          const topY = 22;
+          const ftgHpx = Math.min(108, Math.max(46, H * 0.8));
+          const botY = topY + ftgHpx;
+          const pcoY = botY - Math.max(8, (embed / H) * ftgHpx);
+          const dowelTopY = Math.max(topY + 6, pcoY - (projCm / H) * ftgHpx);
+          const epoxyBotY = Math.min(198, pcoY + Math.max(22, (epoxyCm / 30) * 32));
+          const hookPx = needHook ? 22 : 0;
+
+          svg.innerHTML = `
+            <rect x="28" y="${topY}" width="164" height="${ftgHpx}" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" rx="2"/>
+            <rect x="78" y="${pcoY}" width="64" height="${202 - pcoY}" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+            <line x1="20" y1="${pcoY}" x2="200" y2="${pcoY}" stroke="#0F172A" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="196" y="${pcoY - 3}" text-anchor="end" font-size="8.5" font-weight="700" fill="#334155">PCO</text>
+            <text x="32" y="${topY + 11}" font-size="8.5" font-weight="700" fill="#475569">ฐาน H=${H} ซม.</text>
+            <!-- Left & Right Dowel Bars -->
+            <path d="M 94 ${epoxyBotY} L 94 ${dowelTopY} ${needHook ? 'L ' + (94 - hookPx) + ' ' + dowelTopY : ''}" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 126 ${epoxyBotY} L 126 ${dowelTopY} ${needHook ? 'L ' + (126 + hookPx) + ' ' + dowelTopY : ''}" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Epoxy Highlight -->
+            <line x1="94" y1="${pcoY}" x2="94" y2="${epoxyBotY}" stroke="#0284C7" stroke-width="4.5" stroke-opacity="0.55"/>
+            <line x1="126" y1="${pcoY}" x2="126" y2="${epoxyBotY}" stroke="#0284C7" stroke-width="4.5" stroke-opacity="0.55"/>
+            <!-- Callout Dimensions -->
+            <text x="150" y="${(pcoY + dowelTopY) / 2 + 3}" font-size="9" font-weight="800" fill="#059669">โผล่ ${projCm} ซม.</text>
+            ${needHook ? `<text x="110" y="${dowelTopY - 5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#D97706">งอ 90° (${hookLegCm} ซม.)</text>` : ''}
+            <text x="150" y="${(pcoY + epoxyBotY) / 2 + 4}" font-size="9" font-weight="800" fill="#0284C7">เสียบ ${epoxyCm} ซม.</text>
+            <text x="110" y="198" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">เสาเข็ม I-0.40</text>
+          `;
+        }
+
+        function renderTable(filter = 'all') {
+          const tbody = document.getElementById('dc-table-body');
+          const rows = FOOTINGS_DOWEL_DATA.filter(r => filter === 'all' ? true : r.zone === filter);
+          tbody.innerHTML = rows.map(r => {
+            const zBadge = r.zone === 'pit'
+              ? '<span class="px-1.5 py-0.5 rounded bg-[#059669]/12 text-[#059669] text-[10px] font-bold">ในบ่อ SP</span>'
+              : (r.zone === 'wwtp'
+                ? '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">WWT</span>'
+                : '<span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">นอกบ่อ</span>');
+            const isWwt = r.bars === 0;
+            const cutTotal = isWwt ? '—' : `${r.proj + r.hook + r.epoxy} ซม.`;
+            const hookCell = isWwt
+              ? '<span class="text-slate-400">—</span>'
+              : (r.hook > 0
+                ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] font-bold text-[11px]">งอ 90° (${r.hook} ซม.)</span>`
+                : '<span class="text-slate-500 font-medium">ไม่ต้องงอ</span>');
+            return `
+              <tr data-dc-row="${r.id}" class="hover:bg-[#F0FDF4] cursor-pointer transition-colors ${r.crane ? 'bg-[#FFFBEB]/60' : ''}">
+                <td class="py-2 px-2.5 text-center pynn-mono-id text-[#6E6E73]">${r.no}</td>
+                <td class="py-2 px-2.5">
+                  <div class="font-bold text-[#1D1D1F]">${r.mark}</div>
+                  <div class="text-[10.5px] text-[#6E6E73]">Grid ${r.grid} · ${r.note}</div>
+                </td>
+                <td class="py-2 px-2 text-center">${zBadge}</td>
+                <td class="py-2 px-2 text-center pynn-mono-id font-semibold">${r.piles}</td>
+                <td class="py-2 px-2 text-center pynn-mono-id">${r.h} ซม.</td>
+                <td class="py-2 px-2 text-center pynn-mono-id">${r.embed} ซม.</td>
+                <td class="py-2 px-2 text-center pynn-mono-id font-bold ${r.crane ? 'text-[#B45309]' : 'text-[#1D1D1F]'}">${isWwt ? '—' : `${r.bars}-DB${r.db}`}</td>
+                <td class="py-2 px-2.5 text-center pynn-mono-id font-black text-[#059669]">${isWwt ? '—' : `${r.proj} ซม.`}</td>
+                <td class="py-2 px-2.5 text-center">${hookCell}</td>
+                <td class="py-2 px-2.5 text-center pynn-mono-id font-bold text-[#0284C7]">${isWwt ? '—' : `${r.epoxy} ซม.`}</td>
+                <td class="py-2 px-2.5 text-center pynn-mono-id font-bold text-[#1D1D1F]">${cutTotal}</td>
+              </tr>
+            `;
+          }).join('');
+
+          tbody.querySelectorAll('tr[data-dc-row]').forEach(tr => {
+            tr.addEventListener('click', () => {
+              const item = FOOTINGS_DOWEL_DATA.find(x => x.id === tr.dataset.dcRow);
+              if (!item || item.bars === 0) return;
+              document.getElementById('dc-fc').value = 280;
+              document.getElementById('dc-fy').value = 400;
+              document.getElementById('dc-db').value = item.db;
+              document.getElementById('dc-nbars').value = item.bars;
+              document.getElementById('dc-h').value = item.h;
+              document.getElementById('dc-embed').value = item.embed;
+              document.getElementById('dc-cov').value = 7.5;
+              document.getElementById('dc-epoxy-mult').value = item.crane ? '15' : '12.5';
+              document.getElementById('dc-crane-mode').checked = !!item.crane;
+              computeAndRender();
+              setTab('calc');
+            });
+          });
+        }
+
+        // Event bindings
+        btnOpen.addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          computeAndRender();
+          renderTable('all');
+          if (window.lucide) window.lucide.createIcons();
+        });
+        btnClose.addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) modal.classList.add('hidden'); });
+
+        tabCalc.addEventListener('click', () => setTab('calc'));
+        tabTable.addEventListener('click', () => setTab('table'));
+
+        ['dc-fc', 'dc-fy', 'dc-db', 'dc-nbars', 'dc-h', 'dc-embed', 'dc-cov', 'dc-epoxy-mult', 'dc-crane-mode'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', computeAndRender);
+            el.addEventListener('change', computeAndRender);
+          }
+        });
+
+        const PRESETS = {
+          f20a:  { fc: 280, fy: 400, db: 16, nbars: 4, h: 100, embed: 7.5, cov: 7.5, ep: '12.5', crane: false },
+          f18a:  { fc: 280, fy: 400, db: 16, nbars: 8, h: 140, embed: 7.5, cov: 7.5, ep: '15',   crane: true  },
+          f1c0:  { fc: 280, fy: 400, db: 16, nbars: 4, h: 70,  embed: 20,  cov: 7.5, ep: '12.5', crane: false },
+          f1out: { fc: 280, fy: 400, db: 16, nbars: 4, h: 70,  embed: 7.5, cov: 7.5, ep: '12.5', crane: false },
+          f6out: { fc: 280, fy: 400, db: 16, nbars: 4, h: 120, embed: 7.5, cov: 7.5, ep: '12.5', crane: false }
+        };
+        document.querySelectorAll('[data-dc-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.dataset.dcPreset];
+            if (!p) return;
+            document.getElementById('dc-fc').value = p.fc;
+            document.getElementById('dc-fy').value = p.fy;
+            document.getElementById('dc-db').value = p.db;
+            document.getElementById('dc-nbars').value = p.nbars;
+            document.getElementById('dc-h').value = p.h;
+            document.getElementById('dc-embed').value = p.embed;
+            document.getElementById('dc-cov').value = p.cov;
+            document.getElementById('dc-epoxy-mult').value = p.ep;
+            document.getElementById('dc-crane-mode').checked = p.crane;
+            computeAndRender();
+          });
+        });
+
+        document.querySelectorAll('.dc-flt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.dc-flt-btn').forEach(b => {
+              b.className = 'dc-flt-btn px-3 py-1 rounded-full text-[11.5px] font-semibold bg-white text-[#1D1D1F] border border-[#1D1D1F]/20 cursor-pointer';
+            });
+            btn.className = 'dc-flt-btn px-3 py-1 rounded-full text-[11.5px] font-bold bg-[#1D1D1F] text-white cursor-pointer';
+            renderTable(btn.dataset.dcFilter);
+          });
+        });
+
+        document.getElementById('dc-btn-copy-summary')?.addEventListener('click', () => {
+          const lines = [
+            '📐 สรุปมาตรฐานเหล็ก Dowel หัวเสาเข็ม — PYNN EKKAMAI 12',
+            "อ้างอิงแบบ S-01 (f'c ≥ 280 ksc Cyl / SD40 / Cov 7.5 ซม.) & ACI 318-25",
+            '────────────────────────',
+            '1) ฐาน F20A, F6, F6A, F5, F3, F2 (หนา 0.80–1.20 ม.)',
+            '   • 4-DB16 เหล็กตรง | โผล่ 60 ซม. | เสียบลงเข็ม 20 ซม. (ตัด 80 ซม.)',
+            '2) ฐาน F1:C0 ในบ่อ (หนา 0.70 ม., อมเข็ม 20 ซม.)',
+            '   • 4-DB16 งอฉาก 90° (ขา 20 ซม.) | โผล่ 42 ซม. | เสียบลงเข็ม 20 ซม. (ตัด 82 ซม.)',
+            '3) ฐาน F1 นอกบ่อ 3-B, 3-D (หนา 0.70 ม., อมเข็ม 7.5 ซม.)',
+            '   • 4-DB16 งอฉาก 90° (ขา 20 ซม.) | โผล่ 52 ซม. | เสียบลงเข็ม 20 ซม. (ตัด 92 ซม.)',
+            '4) ฐานเครน F18A : CORE 2A (หนา 1.40 ม., 18 เข็ม)',
+            '   • 8-DB16 งอฉาก 90° (ขา 20 ซม.) | โผล่ 112 ซม. | เสียบลงเข็ม 25 ซม. (ตัด 157 ซม.)',
+            '5) ถังบำบัด WWT 1–2 (หนา 20–25 ซม.): อมเข็มกลุ่ม 5 ซม. (ไม่ใช้ Dowel DB16)'
+          ];
+          navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+            const sp = document.querySelector('#dc-btn-copy-summary span');
+            if (sp) { sp.textContent = '✓ คัดลอกแล้ว!'; setTimeout(() => { sp.textContent = 'คัดลอกสรุปส่ง LINE'; }, 1800); }
+          });
+        });
       })();
     </script>
   </body>
